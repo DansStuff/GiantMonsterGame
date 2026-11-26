@@ -74,7 +74,9 @@
             "value": [
               {
                 "entity": 0,
-                "children": [],
+                "children": [
+                  512
+                ],
                 "open": true
               },
               {
@@ -83,6 +85,10 @@
               },
               {
                 "entity": 2,
+                "children": []
+              },
+              {
+                "entity": 512,
                 "children": []
               }
             ]
@@ -1073,7 +1079,7 @@
             "skyboxConfig": {},
             "creator": "",
             "disableNearbyVoiceChat": false,
-            "hideLandscapeTerrain": false,
+            "hideLandscapeTerrain": true,
             "multiplayerServer": false,
             "logsPermissions": []
           }
@@ -1388,6 +1394,64 @@
           "json": {
             "id": 0,
             "value": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "core::Transform",
+      "data": {
+        "512": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0,
+              "z": 96
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "core::GltfContainer",
+      "data": {
+        "512": {
+          "json": {
+            "src": "assets/models/stages/start/ground.gltf",
+            "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "core-schema::Name",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "serializationType": "utf8-string"
+          }
+        },
+        "serializationType": "map"
+      },
+      "data": {
+        "512": {
+          "json": {
+            "value": "Sand Ground"
           }
         }
       }

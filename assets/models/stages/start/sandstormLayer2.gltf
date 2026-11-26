@@ -15,10 +15,10 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"sandstormLayer2",
+			"name":"sandstormLayer1.001",
 			"scale":[
 				1,
-				1.2825491428375244,
+				2.1049211025238037,
 				1
 			]
 		}
@@ -37,7 +37,7 @@
 	],
 	"meshes":[
 		{
-			"name":"sandstormLayer2",
+			"name":"sandstormLayer1.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -68,61 +68,61 @@
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":245,
+			"count":588,
 			"max":[
+				21.805326461791992,
 				10,
-				14,
-				10
+				21.805326461791992
 			],
 			"min":[
-				-10,
+				-21.805326461791992,
 				0,
-				-10
+				-21.805326461791992
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":245,
+			"count":588,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":245,
+			"count":588,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":1152,
+			"count":3168,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":2940,
+			"byteLength":7056,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2940,
-			"byteOffset":2940,
+			"byteLength":7056,
+			"byteOffset":7056,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1960,
-			"byteOffset":5880,
+			"byteLength":4704,
+			"byteOffset":14112,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2304,
-			"byteOffset":7840,
+			"byteLength":6336,
+			"byteOffset":18816,
 			"target":34963
 		}
 	],
@@ -134,7 +134,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":10144,
+			"byteLength":25152,
 			"uri":"sandstormLayer2.bin"
 		}
 	]

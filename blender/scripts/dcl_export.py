@@ -1,10 +1,12 @@
 """Export the open .blend's models into the Decentraland scene.
 
 Convention: blender/<path>/<file>.blend exports to assets/models/<path>/.
-Every visible top-level object (with its children) in an active collection becomes its own .gltf named after
-the object, because the scene code places and animates each one as a separate entity.
-Skipped: objects whose name starts with "_" (scratch / reference objects), hidden objects, and objects whose
-collections are all excluded (unchecked) or hidden in the outliner.
+Every active collection becomes one model: <collectionName>.gltf, holding the visible objects directly in it.
+The scene code places and animates each model as a separate entity, so build one model per collection.
+The model's origin is Blender's world origin.
+Skipped: objects directly in the top-level Scene Collection, collections that are excluded (unchecked) or hidden
+in the outliner (and everything nested in them), hidden objects, cameras, lights, and any collection or object
+whose name starts with "_" (scratch / reference). A nested collection exports as its own model.
 Textures are referenced from where they are saved, so keep them inside assets/models/.
 
 Use it three ways:
@@ -16,10 +18,10 @@ Use it three ways:
 bl_info = {
     "name": "Decentraland scene export",
     "author": "GiantMonsterGame",
-    "version": (1, 0, 0),
+    "version": (2, 0, 0),
     "blender": (4, 2, 0),
     "location": "File > Export > Decentraland scene models (Ctrl+Shift+E)",
-    "description": "Export each top-level object of the open .blend to the matching assets/models folder",
+    "description": "Export each collection of the open .blend as one model to the matching assets/models folder",
     "category": "Import-Export",
 }
 
@@ -55,26 +57,34 @@ def output_dir_for(blend_path):
 
 
 def active_collections(view_layer):
-    """Collections that are included in the view layer and not hidden, including all their parents."""
-    active = set()
+    """Collections (not the top-level Scene Collection) that are included in the view layer and not hidden.
+    An inactive or "_"-prefixed collection disables everything nested in it."""
+    active = []
 
-    def walk(layer_coll):
-        if layer_coll.exclude or layer_coll.hide_viewport or layer_coll.collection.hide_viewport:
-            return  # an inactive collection disables everything nested in it
-        active.add(layer_coll.collection)
+    def walk(layer_coll, is_root):
+        coll = layer_coll.collection
+        if layer_coll.exclude or layer_coll.hide_viewport or coll.hide_viewport:
+            return
+        if not is_root:
+            if coll.name.startswith(SKIP_PREFIX):
+                return
+            active.append(coll)
         for child in layer_coll.children:
-            walk(child)
+            walk(child, False)
 
-    walk(view_layer.layer_collection)
+    walk(view_layer.layer_collection, True)
     return active
 
 
-def exportable_objects(context):
-    active = active_collections(context.view_layer)
-    return [o for o in context.view_layer.objects
-            if o.parent is None and not o.name.startswith(SKIP_PREFIX) and o.visible_get()
-            and o.type not in {"CAMERA", "LIGHT"}
-            and any(c in active for c in o.users_collection)]
+def exportable_models(context):
+    """[(collection, objects)] for every active collection that has something to export."""
+    models = []
+    for coll in active_collections(context.view_layer):
+        objs = [o for o in coll.objects
+                if not o.name.startswith(SKIP_PREFIX) and o.visible_get() and o.type not in {"CAMERA", "LIGHT"}]
+        if objs:
+            models.append((coll, objs))
+    return models
 
 
 def check_textures(objs, root):
@@ -103,10 +113,11 @@ def export_all(context):
         raise RuntimeError("Save the .blend first.")
     root, out_dir = output_dir_for(blend)
     scene = context.scene
-    objs = exportable_objects(context)
-    if not objs:
-        raise RuntimeError("Nothing to export: no visible top-level objects in active collections.")
-    bad = check_textures(objs, root)
+    models = exportable_models(context)
+    if not models:
+        raise RuntimeError("Nothing to export: no active collection holds visible objects "
+                           "(objects directly in the Scene Collection are not exported).")
+    bad = check_textures([o for _, objs in models for o in objs], root)
     if bad:
         raise RuntimeError("Save these images as files inside assets/models/ first (not packed): " + ", ".join(bad))
 
@@ -117,15 +128,14 @@ def export_all(context):
     active = context.view_layer.objects.active
     exported = []
     try:
-        for obj in objs:
+        for coll, objs in models:
             for o in context.view_layer.objects:
                 o.select_set(False)
-            for o in [obj, *obj.children_recursive]:
-                if o.name in context.view_layer.objects:
-                    o.select_set(True)
-            context.view_layer.objects.active = obj
+            for o in objs:
+                o.select_set(True)
+            context.view_layer.objects.active = objs[0]
             bpy.ops.export_scene.gltf(
-                filepath=os.path.join(out_dir, obj.name + ".gltf"),
+                filepath=os.path.join(out_dir, coll.name + ".gltf"),
                 export_format="GLTF_SEPARATE",
                 use_selection=True,
                 export_yup=True,
@@ -135,7 +145,7 @@ def export_all(context):
                 export_keep_originals=True,
                 export_animation_mode="ACTIVE_ACTIONS",
             )
-            exported.append(obj.name)
+            exported.append(coll.name)
     finally:
         scene.frame_set(frame)
         for o in context.view_layer.objects:
@@ -147,7 +157,7 @@ def export_all(context):
 class DCL_OT_export_scene_models(bpy.types.Operator):
     bl_idname = "export_scene.dcl_models"
     bl_label = "Decentraland scene models"
-    bl_description = "Export each top-level object to the matching assets/models folder"
+    bl_description = "Export each active collection as one model to the matching assets/models folder"
 
     def execute(self, context):
         try:

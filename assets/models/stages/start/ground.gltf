@@ -15,12 +15,13 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"sandstormLayer3"
+			"name":"ground"
 		}
 	],
 	"materials":[
 		{
-			"name":"sandstormOpaque",
+			"doubleSided":true,
+			"name":"sandGround",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
 					"index":0
@@ -31,7 +32,7 @@
 	],
 	"meshes":[
 		{
-			"name":"sandstormLayer3",
+			"name":"ground",
 			"primitives":[
 				{
 					"attributes":{
@@ -54,69 +55,69 @@
 	"images":[
 		{
 			"mimeType":"image/png",
-			"name":"sandstorm_streaks",
-			"uri":"sandstormStreaks.png"
+			"name":"sandGround",
+			"uri":"sandGround.png"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":245,
+			"count":4,
 			"max":[
-				12.5,
-				18,
-				12.5
+				96,
+				0,
+				96
 			],
 			"min":[
-				-12.5,
+				-96,
 				0,
-				-12.5
+				-96
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":245,
+			"count":4,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":245,
+			"count":4,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":1152,
+			"count":6,
 			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":2940,
+			"byteLength":48,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2940,
-			"byteOffset":2940,
+			"byteLength":48,
+			"byteOffset":48,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":1960,
-			"byteOffset":5880,
+			"byteLength":32,
+			"byteOffset":96,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":2304,
-			"byteOffset":7840,
+			"byteLength":12,
+			"byteOffset":128,
 			"target":34963
 		}
 	],
@@ -128,8 +129,8 @@
 	],
 	"buffers":[
 		{
-			"byteLength":10144,
-			"uri":"sandstormLayer3.bin"
+			"byteLength":140,
+			"uri":"ground.bin"
 		}
 	]
 }

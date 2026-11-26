@@ -82,7 +82,8 @@ scene play their own independent session.
 
 Custom models are made in Blender through the Blender MCP (see the `add-3d-models` skill).
 
-- Save the working `.blend` file in `blender/<domain>/<name>.blend`.
+- Work in the `.blend` the user has open in Blender (currently `blender/stages/start/sandstorm.blend`). A new asset is
+  a **new collection** in that file, not a new `.blend`; never open another file in the user's session.
 - Export with `blender/scripts/dcl_export.py` (Blender add-on, Ctrl+Shift+E; or
   `blender -b <file>.blend --python blender/scripts/dcl_export.py`). It writes each visible top-level object of the
   `.blend` to `assets/models/<same path as the .blend under blender/>/<object>.gltf`, sharing textures saved there.

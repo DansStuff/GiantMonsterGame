@@ -34,19 +34,21 @@ export function spawnSandstorm(ctx: StageContext<string>) {
       visibleMeshesCollisionMask: 0,
       invisibleMeshesCollisionMask: 0
     })
-    GltfNodeModifiers.create(wall, { modifiers: [{ path: '', material: sandMaterial(layer) }] })
-    TextureScroll.create(wall, { direction: SANDSTORM_SCROLL_DIRECTION, speed: SANDSTORM_SCROLL_SPEED })
+    if (layer.scroll) {
+      GltfNodeModifiers.create(wall, { modifiers: [{ path: '', material: scrollingSandMaterial(layer.scroll) }] })
+      TextureScroll.create(wall, { direction: SANDSTORM_SCROLL_DIRECTION, speed: SANDSTORM_SCROLL_SPEED })
+    }
   }
 }
 
-/** Code-side copy of the layer's Blender material, so its texture can be scrolled. */
-function sandMaterial(layer: SandstormLayer) {
+/** Code-side replacement for the layer's Blender material, so its texture can be scrolled. */
+function scrollingSandMaterial(scroll: NonNullable<SandstormLayer['scroll']>) {
   return {
     material: {
       $case: 'pbr' as const,
       pbr: {
         texture: Material.Texture.Common({ src: SANDSTORM_TEXTURE, wrapMode: TextureWrapMode.TWM_REPEAT }),
-        transparencyMode: layer.translucent
+        transparencyMode: scroll.translucent
           ? MaterialTransparencyMode.MTM_ALPHA_BLEND
           : MaterialTransparencyMode.MTM_OPAQUE,
         metallic: 0,
