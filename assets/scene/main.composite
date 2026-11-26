@@ -75,7 +75,10 @@
               {
                 "entity": 0,
                 "children": [
-                  512
+                  512,
+                  513,
+                  514,
+                  515
                 ],
                 "open": true
               },
@@ -89,6 +92,18 @@
               },
               {
                 "entity": 512,
+                "children": []
+              },
+              {
+                "entity": 513,
+                "children": []
+              },
+              {
+                "entity": 514,
+                "children": []
+              },
+              {
+                "entity": 515,
                 "children": []
               }
             ]
@@ -1421,6 +1436,69 @@
             },
             "parent": 0
           }
+        },
+        "513": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0,
+              "z": 20
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
+        },
+        "514": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0,
+              "z": 22.5
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
+        },
+        "515": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0.325,
+              "z": 22.165
+            },
+            "rotation": {
+              "x": 0.7071067811865476,
+              "y": 0,
+              "z": 0,
+              "w": 0.7071067811865476
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
         }
       }
     },
@@ -1431,6 +1509,27 @@
           "json": {
             "src": "assets/models/stages/start/ground.gltf",
             "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "513": {
+          "json": {
+            "src": "assets/models/stages/start/standingStones.gltf",
+            "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "514": {
+          "json": {
+            "src": "assets/models/stages/start/swordSlab.gltf",
+            "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "515": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 1,
             "invisibleMeshesCollisionMask": 0
           }
         }
@@ -1452,6 +1551,21 @@
         "512": {
           "json": {
             "value": "Sand Ground"
+          }
+        },
+        "513": {
+          "json": {
+            "value": "Standing Stones"
+          }
+        },
+        "514": {
+          "json": {
+            "value": "Sword Slab"
+          }
+        },
+        "515": {
+          "json": {
+            "value": "Sword"
           }
         }
       }

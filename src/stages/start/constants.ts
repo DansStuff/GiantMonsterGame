@@ -8,6 +8,13 @@ export const VORTEX_RADIUS = 10
 
 const MODEL_DIR = 'assets/models/stages/start'
 
+/** Name of the sword entity in main.composite (it rests on the "Sword Slab" in front of the spawn point). */
+export const SWORD_ENTITY_NAME = 'Sword'
+/** Hover text of the interaction that equips the sword. */
+export const SWORD_EQUIP_HOVER_TEXT = 'Face Your Destiny'
+/** How close the player must be to pick up the sword (metres). */
+export const SWORD_EQUIP_MAX_DISTANCE = 4
+
 /** Sand texture for the scrolling layers (generated in blender/stages/start/sandstorm.blend). Tiles in U and V. */
 export const SANDSTORM_TEXTURE = `${MODEL_DIR}/sandstormStreaks.png`
 
