@@ -85,12 +85,6 @@
       "skillPath": "creator-hub-mcp/SKILL.md",
       "computedHash": "7623dc2adaf2ec9eaf012b0f32516b9e84366d667a09fe8f8731b7e02b869366"
     },
-    "dcl-gdd": {
-      "source": "decentraland/sdk-skills",
-      "sourceType": "github",
-      "skillPath": "dcl-gdd/SKILL.md",
-      "computedHash": "edd4c1e5b289f55e2d02bdb7ae5c9889220e76591e9c83f84fdce68969df833d"
-    },
     "dcl-prototype": {
       "source": "decentraland/sdk-skills",
       "sourceType": "github",

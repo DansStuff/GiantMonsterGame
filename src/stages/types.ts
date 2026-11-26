@@ -1,0 +1,33 @@
+import { Entity } from '@dcl/sdk/ecs'
+import { CameraRules } from '../camera'
+
+/** What a stage can do while it is active. `F` is the stage's own set of progression flags. */
+export interface StageContext<F extends string> {
+  readonly stageId: string
+  /** Mark a progression flag as done. The stage completes once all its flags are set. */
+  setFlag(flag: F): void
+  hasFlag(flag: F): boolean
+  /** Create an entity owned by this stage; it is removed automatically when the stage exits. */
+  spawn(): Entity
+}
+
+export interface Stage<F extends string = string> {
+  id: string
+  /** Shown to the player, e.g. in the HUD. */
+  title: string
+  /** Progression flags; all must be set for the stage to complete. */
+  flags: readonly F[]
+  /** Camera behaviour, applied just before enter(). */
+  camera: CameraRules
+  /** Set up the stage: spawn entities, register handlers. */
+  enter(ctx: StageContext<F>): void
+  /** Called every frame while the stage is active. */
+  update?(dt: number, ctx: StageContext<F>): void
+  /** Tear down anything enter() created that spawn() does not track (systems, handlers). */
+  exit?(ctx: StageContext<F>): void
+}
+
+/** Declare a stage with its flag names type-checked: ctx.setFlag('typo') is a compile error. */
+export function defineStage<F extends string>(stage: Stage<F>): Stage<F> {
+  return stage
+}
