@@ -6,9 +6,10 @@ import {
   Material,
   MaterialTransparencyMode,
   TextureWrapMode,
-  Transform
+  Transform,
+  Tween
 } from '@dcl/sdk/ecs'
-import { Color4 } from '@dcl/sdk/math'
+import { Color4, Vector2 } from '@dcl/sdk/math'
 import { Spin, TextureScroll } from '../../motion'
 import {
   SANDSTORM_FADE_EASE_POWER,
@@ -20,7 +21,15 @@ import {
   VORTEX_CENTER
 } from './constants'
 
-type Ring = { ring: Entity; wall: Entity; layer: SandstormLayer }
+type Ring = {
+  ring: Entity
+  wall: Entity
+  layer: SandstormLayer
+  /** When the texture started scrolling (Date.now()), to work out the scroll offset when the fade begins. */
+  scrollStartedAt: number
+  /** Texture offset held still during the fade; undefined for layers that don't scroll. */
+  frozenOffset?: Vector2
+}
 
 /** Rings of the live sandstorm. Not stage-owned entities: they must outlive the stage to fade out. */
 let active: Ring[] = []
@@ -51,13 +60,31 @@ export function spawnSandstorm() {
       // Keeps the Blender material; only switch its shadows off (see setWallMaterial).
       GltfNodeModifiers.create(wall, { modifiers: [{ path: '', castShadows: false }] })
     }
-    active.push({ ring, wall, layer })
+    active.push({ ring, wall, layer, scrollStartedAt: Date.now() })
   }
 }
 
-/** Fade the current sand walls out over SANDSTORM_FADE_SECONDS, then remove them. */
+/**
+ * Fade the current sand walls out over SANDSTORM_FADE_SECONDS, then remove them.
+ *
+ * The fade rewrites the wall materials every frame, which resets a texture-move tween's offset (the texture
+ * snaps back), and a material offset that changes every frame never renders (Explorer, 2026-11). So scrolling
+ * walls stop their tween and hold the offset it had reached, computed from elapsed time, for the whole fade.
+ */
 export function fadeOutSandstorm() {
   if (active.length === 0) return
+  const now = Date.now()
+  for (const r of active) {
+    if (!r.layer.scroll) continue
+    const travelled = (SANDSTORM_SCROLL_SPEED * (now - r.scrollStartedAt)) / 1000
+    r.frozenOffset = Vector2.create(
+      wrap01(SANDSTORM_SCROLL_DIRECTION.x * travelled),
+      wrap01(SANDSTORM_SCROLL_DIRECTION.y * travelled)
+    )
+    // TextureScroll first, or the motion system would start a new tween.
+    TextureScroll.deleteFrom(r.wall)
+    Tween.deleteFrom(r.wall)
+  }
   if (fading.length === 0) engine.addSystem(sandstormFadeSystem, undefined, 'start-sandstorm-fade')
   fading.push({ rings: active, elapsed: 0 })
   active = []
@@ -68,9 +95,9 @@ function sandstormFadeSystem(dt: number) {
     fade.elapsed += dt
     const t = Math.min(1, fade.elapsed / SANDSTORM_FADE_SECONDS)
     const alpha = 1 - Math.pow(t, SANDSTORM_FADE_EASE_POWER)
-    for (const { ring, wall, layer } of fade.rings) {
+    for (const { ring, wall, layer, frozenOffset } of fade.rings) {
       if (alpha > 0) {
-        setWallMaterial(wall, layer, alpha)
+        setWallMaterial(wall, layer, alpha, frozenOffset)
       } else {
         engine.removeEntity(wall)
         engine.removeEntity(ring)
@@ -81,12 +108,16 @@ function sandstormFadeSystem(dt: number) {
   if (fading.length === 0) engine.removeSystem('start-sandstorm-fade')
 }
 
+function wrap01(v: number): number {
+  return v - Math.floor(v)
+}
+
 /**
  * Code-side replacement for the layer's Blender material, so its texture can be scrolled and faded.
  * The texture's own alpha is multiplied by the layer's opacity and `alpha`; an opaque layer switches to alpha
  * blend while fading. Walls never cast shadows: a solid shadow under a wall that is fading out looks wrong.
  */
-function setWallMaterial(wall: Entity, layer: SandstormLayer, alpha: number) {
+function setWallMaterial(wall: Entity, layer: SandstormLayer, alpha: number, offset?: Vector2) {
   const translucent = alpha < 1 || layer.scroll?.translucent !== false
   GltfNodeModifiers.createOrReplace(wall, {
     modifiers: [
@@ -97,7 +128,7 @@ function setWallMaterial(wall: Entity, layer: SandstormLayer, alpha: number) {
           material: {
             $case: 'pbr',
             pbr: {
-              texture: Material.Texture.Common({ src: layer.texture, wrapMode: TextureWrapMode.TWM_REPEAT }),
+              texture: Material.Texture.Common({ src: layer.texture, wrapMode: TextureWrapMode.TWM_REPEAT, offset }),
               albedoColor: Color4.create(1, 1, 1, (layer.opacity ?? 1) * alpha),
               transparencyMode: translucent
                 ? MaterialTransparencyMode.MTM_ALPHA_BLEND
