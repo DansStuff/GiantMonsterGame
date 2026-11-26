@@ -8,3 +8,6 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .editor
+# Blender autosaves / backups
+*.blend1
+*.blend2

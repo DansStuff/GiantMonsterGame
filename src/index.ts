@@ -1,12 +1,11 @@
-import {} from '@dcl/sdk/math'
-import { engine } from '@dcl/sdk/ecs'
+import { setupCore } from './core'
+import { setupPlayer } from './player'
+import { setupMonster } from './monster'
 import { setupUi } from './ui'
 
-
 export function main() {
-    // uncomment the line below to initialize UI from src/ui/index.tsx
-    //setupUi()
-
-    // your scene code here
+  setupCore()
+  setupPlayer()
+  setupMonster()
+  setupUi()
 }
-

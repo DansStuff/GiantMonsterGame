@@ -1,7 +1,7 @@
 {
-  "name": "dcl-project",
+  "name": "giant-monster-game",
   "version": "1.0.0",
-  "description": "SDK7 Template scene",
+  "description": "Single-player giant monster game for Decentraland",
   "scripts": {
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",
