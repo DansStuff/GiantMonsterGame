@@ -7,5 +7,6 @@ export const revealStage = defineStage({
   // Placeholder: what completes this stage is not designed yet.
   flags: ['revealComplete'],
   camera: { kind: 'free' },
-  enter(ctx) {}
+  // Collision test: the colossus walks in place from load (src/monster), so Reveal doesn't start its walk for now.
+  enter() {}
 })

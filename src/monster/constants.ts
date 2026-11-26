@@ -10,3 +10,20 @@ export const COLOSSUS_POSITION = Vector3.create(96, 0, 172)
 
 /** Turned 180 degrees so its front (+Z in the model) faces the player at the south edge. */
 export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
+
+/** Animation clip names in the .glb (the Blender action names). */
+export const COLOSSUS_CLIP_IDLE = 'TPose'
+export const COLOSSUS_CLIP_WALK = 'Walk'
+
+/**
+ * Ground speed in m/s that matches the Walk clip, so planted feet don't slide:
+ * each foot travels 12 m back while planted, over 62% of the 5 s cycle (12 / 3.1 s).
+ * Change it together with the Blender walk (stride S=6, CONTACT=0.62, 120 frames at 24 fps).
+ */
+export const COLOSSUS_WALK_SPEED = 3.87
+
+/** The colossus stops walking when it is this close to the player (metres, ground distance). */
+export const COLOSSUS_STOP_DISTANCE = 30
+
+/** How fast it turns to face the player, in degrees per second (slow: it is huge). */
+export const COLOSSUS_TURN_SPEED = 20
