@@ -23,23 +23,57 @@ export const SANDSTORM_SCROLL_DIRECTION = { x: 0, y: 1 }
 /** UV units per second; 1 UV unit = one full wall height. */
 export const SANDSTORM_SCROLL_SPEED = 0.05
 
+/** How long the sand walls take to fade out once the Start stage ends (seconds). */
+export const SANDSTORM_FADE_SECONDS = 2
+/**
+ * Ease-in of the fade: opacity = 1 - t^power, with t going from 0 to 1 over the fade.
+ * 1 is linear; higher values start more gently (a near-solid wall shows the first drops most) and finish faster.
+ */
+export const SANDSTORM_FADE_EASE_POWER = 3
+
 export type SandstormLayer = {
   /** Model exported from blender/stages/start/sandstorm.blend (one collection = one layer). */
   model: string
+  /**
+   * The layer's colour texture. Re-applied in code for scrolling and for the fade-out, so for a layer that keeps
+   * its Blender material it must be the same image that material uses.
+   */
+  texture: string
   /** Spin rate; the sign sets the direction, so alternate it for counter-rotation. */
   degreesPerSecond: number
   /**
-   * Set to scroll the texture upward. Scrolling needs the material re-applied in code (SANDSTORM_TEXTURE),
+   * Set to scroll the texture upward. Scrolling needs the material re-applied in code (`texture`),
    * replacing the model's own, so `translucent` must match the look you want.
    * Leave unset to keep the material exactly as authored in Blender (no scroll).
    */
   scroll?: { translucent: boolean }
+  /** Multiplies the texture's alpha on a translucent scrolling layer (default 1). */
+  opacity?: number
 }
 
 /** Innermost to outermost. Shape and look live in Blender; spin and scroll live here. */
 export const SANDSTORM_LAYERS: SandstormLayer[] = [
   // Own texture with a baked alpha fade, so it must not scroll (the fade would move).
-  { model: `${MODEL_DIR}/sandstormLayer0.gltf`, degreesPerSecond: -24 },
-  { model: `${MODEL_DIR}/sandstormLayer1.gltf`, degreesPerSecond: 24, scroll: { translucent: true } },
-  { model: `${MODEL_DIR}/sandstormLayer2.gltf`, degreesPerSecond: -16, scroll: { translucent: false } }
+  {
+    model: `${MODEL_DIR}/sandstormLayer0.gltf`,
+    texture: `${MODEL_DIR}/sandstormStreaksFade.png`,
+    degreesPerSecond: -24
+  },
+  {
+    model: `${MODEL_DIR}/sandstormLayer1.gltf`,
+    texture: SANDSTORM_TEXTURE,
+    degreesPerSecond: 24,
+    scroll: { translucent: true }
+  },
+  {
+    model: `${MODEL_DIR}/sandstormLayer2.gltf`,
+    // SANDSTORM_TEXTURE with alpha forced to 1 (the streaks' own ~23% alpha would make this wall see-through).
+    // Regenerate it if SANDSTORM_TEXTURE changes.
+    texture: `${MODEL_DIR}/sandstormStreaksOpaque.png`,
+    degreesPerSecond: -16,
+    // Near-solid but alpha-blended from the start: switching from opaque to blend when the fade begins
+    // causes a visible jump.
+    scroll: { translucent: true },
+    opacity: 1
+  }
 ]

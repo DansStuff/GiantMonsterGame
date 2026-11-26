@@ -2,6 +2,190 @@
   "version": 1,
   "components": [
     {
+      "name": "core::Transform",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            }
+          },
+          "scale": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            }
+          },
+          "rotation": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              },
+              "w": {
+                "type": "number"
+              }
+            }
+          },
+          "parent": {
+            "type": "integer"
+          }
+        },
+        "serializationType": "transform"
+      },
+      "data": {
+        "512": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0.10000000149011612,
+              "z": 96
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
+        },
+        "514": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0.22549118101596832,
+              "z": 27
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 0
+          }
+        },
+        "515": {
+          "json": {
+            "position": {
+              "x": 0.25,
+              "y": 0.44999998807907104,
+              "z": -0.25
+            },
+            "rotation": {
+              "x": -0.5,
+              "y": 0.5,
+              "z": -0.5,
+              "w": -0.5
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "parent": 514
+          }
+        }
+      }
+    },
+    {
+      "name": "core::GltfContainer",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {},
+        "serializationType": "protocol-buffer",
+        "protocolBuffer": "PBGltfContainer"
+      },
+      "data": {
+        "512": {
+          "json": {
+            "src": "assets/models/stages/start/ground.gltf",
+            "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "514": {
+          "json": {
+            "src": "assets/models/stages/start/swordSlab.gltf",
+            "visibleMeshesCollisionMask": 3,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "515": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 1,
+            "invisibleMeshesCollisionMask": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "core-schema::Name",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "serializationType": "utf8-string"
+          }
+        },
+        "serializationType": "map"
+      },
+      "data": {
+        "512": {
+          "json": {
+            "value": "Sand Ground"
+          }
+        },
+        "514": {
+          "json": {
+            "value": "Sword Slab"
+          }
+        },
+        "515": {
+          "json": {
+            "value": "Sword"
+          }
+        }
+      }
+    },
+    {
       "name": "core-schema::Tags",
       "jsonSchema": {
         "type": "object",
@@ -74,13 +258,11 @@
             "value": [
               {
                 "entity": 0,
+                "open": true,
                 "children": [
                   512,
-                  513,
-                  514,
-                  515
-                ],
-                "open": true
+                  514
+                ]
               },
               {
                 "entity": 1,
@@ -95,12 +277,11 @@
                 "children": []
               },
               {
-                "entity": 513,
-                "children": []
-              },
-              {
                 "entity": 514,
-                "children": []
+                "open": true,
+                "children": [
+                  515
+                ]
               },
               {
                 "entity": 515,
@@ -108,6 +289,34 @@
               }
             ]
           }
+        }
+      }
+    },
+    {
+      "name": "inspector::TransformConfig",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "porportionalScaling": {
+            "type": "boolean",
+            "serializationType": "optional",
+            "optionalJsonSchema": {
+              "type": "boolean",
+              "serializationType": "boolean"
+            }
+          }
+        },
+        "serializationType": "map"
+      },
+      "data": {
+        "512": {
+          "json": {}
+        },
+        "514": {
+          "json": {}
+        },
+        "515": {
+          "json": {}
         }
       }
     },
@@ -1409,163 +1618,6 @@
           "json": {
             "id": 0,
             "value": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "core::Transform",
-      "data": {
-        "512": {
-          "json": {
-            "position": {
-              "x": 96,
-              "y": 0,
-              "z": 96
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 1
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parent": 0
-          }
-        },
-        "513": {
-          "json": {
-            "position": {
-              "x": 96,
-              "y": 0,
-              "z": 20
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 1
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parent": 0
-          }
-        },
-        "514": {
-          "json": {
-            "position": {
-              "x": 96,
-              "y": 0,
-              "z": 22.5
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 1
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parent": 0
-          }
-        },
-        "515": {
-          "json": {
-            "position": {
-              "x": 96,
-              "y": 0.325,
-              "z": 22.165
-            },
-            "rotation": {
-              "x": 0.7071067811865476,
-              "y": 0,
-              "z": 0,
-              "w": 0.7071067811865476
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parent": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "core::GltfContainer",
-      "data": {
-        "512": {
-          "json": {
-            "src": "assets/models/stages/start/ground.gltf",
-            "visibleMeshesCollisionMask": 3,
-            "invisibleMeshesCollisionMask": 0
-          }
-        },
-        "513": {
-          "json": {
-            "src": "assets/models/stages/start/standingStones.gltf",
-            "visibleMeshesCollisionMask": 3,
-            "invisibleMeshesCollisionMask": 0
-          }
-        },
-        "514": {
-          "json": {
-            "src": "assets/models/stages/start/swordSlab.gltf",
-            "visibleMeshesCollisionMask": 3,
-            "invisibleMeshesCollisionMask": 0
-          }
-        },
-        "515": {
-          "json": {
-            "src": "assets/models/stages/start/sword.gltf",
-            "visibleMeshesCollisionMask": 1,
-            "invisibleMeshesCollisionMask": 0
-          }
-        }
-      }
-    },
-    {
-      "name": "core-schema::Name",
-      "jsonSchema": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string",
-            "serializationType": "utf8-string"
-          }
-        },
-        "serializationType": "map"
-      },
-      "data": {
-        "512": {
-          "json": {
-            "value": "Sand Ground"
-          }
-        },
-        "513": {
-          "json": {
-            "value": "Standing Stones"
-          }
-        },
-        "514": {
-          "json": {
-            "value": "Sword Slab"
-          }
-        },
-        "515": {
-          "json": {
-            "value": "Sword"
           }
         }
       }
