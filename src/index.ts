@@ -1,5 +1,6 @@
 import { setupCore } from './core'
 import { setupCamera } from './camera'
+import { setupMotion } from './motion'
 import { setupPlayer } from './player'
 import { setupMonster } from './monster'
 import { setupStages } from './stages'
@@ -8,6 +9,7 @@ import { setupUi } from './ui'
 export function main() {
   setupCore()
   setupCamera()
+  setupMotion()
   setupPlayer()
   setupMonster()
   setupUi()

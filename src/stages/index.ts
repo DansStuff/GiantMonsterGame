@@ -3,14 +3,13 @@
 import { startStages } from './stageManager'
 import { STAGE_ORDER } from './stageList'
 import { registerStageHud } from './stageHud'
+import { START_AT } from './constants'
 
 export { restartStage, getStageProgress } from './stageManager'
 export type { StageProgress } from './stageManager'
 export { defineStage } from './types'
 export type { Stage, StageContext } from './types'
-
-/** Set a stage id here to jump straight to it while building it. */
-const START_AT: string | undefined = undefined
+export * from './constants'
 
 export function setupStages() {
   registerStageHud()

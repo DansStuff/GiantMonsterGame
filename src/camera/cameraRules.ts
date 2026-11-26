@@ -1,6 +1,7 @@
 import { engine, Entity, Transform, CameraModeArea, CameraType, VirtualCamera, MainCamera } from '@dcl/sdk/ecs'
 import { Vector3, Quaternion } from '@dcl/sdk/math'
 import { SCENE_BOUNDS } from '../core'
+import { DEFAULT_FOV, DEFAULT_TRANSITION_SECONDS, RELEASE_DELAY_SECONDS } from './constants'
 
 /**
  * How the camera behaves during a stage.
@@ -26,9 +27,6 @@ export type FixedCameraRules = {
   /** Seconds to blend into this camera. */
   transitionSeconds?: number
 }
-
-/** Delay before deleting a released virtual camera, so the renderer can blend back. */
-const RELEASE_DELAY_SECONDS = 1
 
 let modeArea: Entity | undefined
 let activeRig: Entity[] = []
@@ -101,8 +99,10 @@ function activateFixedCamera(rules: FixedCameraRules) {
   Transform.create(cam, { position: rules.position, rotation: rules.rotation ?? Quaternion.Identity() })
   VirtualCamera.create(cam, {
     lookAtEntity,
-    fov: rules.fov ?? 60,
-    defaultTransition: { transitionMode: VirtualCamera.Transition.Time(rules.transitionSeconds ?? 1) }
+    fov: rules.fov ?? DEFAULT_FOV,
+    defaultTransition: {
+      transitionMode: VirtualCamera.Transition.Time(rules.transitionSeconds ?? DEFAULT_TRANSITION_SECONDS)
+    }
   })
 
   const previousRig = activeRig

@@ -1,0 +1,2 @@
+// Monster domain constants.
+export {}

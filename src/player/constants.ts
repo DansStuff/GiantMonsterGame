@@ -1,0 +1,2 @@
+// Player domain constants.
+export {}

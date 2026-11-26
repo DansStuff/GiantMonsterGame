@@ -25,22 +25,32 @@ not split by technical type (no top-level `systems/`, `components/`, `utils/` fo
 ```
 src/
   index.ts          entry point: main() only calls each domain's setupX()
-  core/             global game state, config, shared helpers (imports no other domain)
+  core/             global game state, scene constants (bounds, spawn point), shared helpers (imports no other domain)
   camera/           camera rules (free / forced first or third person / fixed scripted camera)
+  motion/           generic movement components and their systems (e.g. Spin)
   player/           local player state, input, abilities
   monster/          the stone colossus itself: model, animation, behaviour shared across stages
   stages/           the boss fight's stage machine; one sub-folder per stage (example/ is the template)
-  ui/               screen UI (React-ECS), see note belowassets/
+  ui/               screen UI (React-ECS), see note below
+assets/
   scene/main.composite   static entities placed at load
-  models/<domain>/       exported .glb files, grouped by the same domains (plus environment/, props/)
-blender/<domain>/        Blender source files (.blend); not deployed, kept in git
+  models/<domain>/       exported .glb files, mirroring the src/ folders (e.g. models/stages/start/)
+blender/<domain>/        Blender source files (.blend), same layout as models/; not deployed, kept in git
 scene.json               scene metadata (parcels, spawn points, permissions)
 ```
+
+The scene is **12x12 parcels (192 x 192 m)**. The spawn point is fixed at (96, 0, 20), near the south edge, facing the
+centre. These values are mirrored in `src/core/constants.ts` (`SCENE_BOUNDS`, `SPAWN_POINT`): update both together.
 
 Rules:
 
 - Each domain folder has an `index.ts` that exports a single `setup<Domain>()` function, called from `main()`.
-  Everything else in the folder (components, systems, constants, helpers) is internal to that domain.
+  Everything else in the folder (components, systems, helpers) is internal to that domain.
+- **Every domain folder (and every stage folder) has a `constants.ts`** holding all of its tunable values: sizes,
+  positions, speeds, timings, asset paths. No magic numbers elsewhere in the folder. A domain's `index.ts`
+  re-exports its constants (`export * from './constants'`).
+- Behaviour is data-driven ECS: put a component on the entity describing what it does (e.g. `Spin` with its rate) and
+  let a system query for that component, rather than keeping lists of entities in module variables.
 - Add a new domain folder when a new concept appears (e.g. `combat/`, `buildings/`, `audio/`) rather than growing an
   existing one with unrelated code.
 - Cross-domain imports go through the other domain's `index.ts`. `core/` must not import from other domains.
@@ -59,8 +69,8 @@ flags, camera, enter, update?, exit? })` in its own folder and listed in order i
   `enter()` sets up (systems, event handlers) must be torn down in `exit()`.
 - Camera behaviour is declared per stage in `camera` and applied before `enter()`; do not touch `MainCamera` or
   `CameraModeArea` from stage code.
-- Set `START_AT` in `src/stages/index.ts` to jump to a stage while building it. With `DEBUG` on
-  (`src/core/config.ts`), key 4 completes the current stage.
+- Set `START_AT` in `src/stages/constants.ts` to jump to a stage while building it. With `DEBUG` on
+  (`src/core/constants.ts`), key 4 completes the current stage.
 
 ## Single player
 
@@ -73,7 +83,13 @@ scene play their own independent session.
 Custom models are made in Blender through the Blender MCP (see the `add-3d-models` skill).
 
 - Save the working `.blend` file in `blender/<domain>/<name>.blend`.
-- Export the `.glb` to `assets/models/<domain>/<name>.glb` and reference it from that path.
+- Export with `blender/scripts/dcl_export.py` (Blender add-on, Ctrl+Shift+E; or
+  `blender -b <file>.blend --python blender/scripts/dcl_export.py`). It writes each visible top-level object of the
+  `.blend` to `assets/models/<same path as the .blend under blender/>/<object>.gltf`, sharing textures saved there.
+  Only visible objects in active collections (included and not hidden in the outliner) are exported; objects
+  named `_...` are skipped. Reference the exported files from that domain's `constants.ts`.
+- Scene GLBs render single-sided (back faces are culled). Model only the side the player sees (e.g. the sandstorm
+  rings have inward-facing faces only); anything seen from both sides needs its faces duplicated with reversed winding.
 - Keep within the scene's triangle, material and texture budgets (see the `optimize-scene` skill).
 
 ## Key constraints

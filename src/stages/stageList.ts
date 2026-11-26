@@ -1,5 +1,5 @@
 import { Stage } from './types'
-import { exampleStage } from './example'
+import { startStage } from './start'
 
-/** The fight's stages, in play order. Add, reorder or insert stages here. */
-export const STAGE_ORDER: Stage[] = [exampleStage]
+/** The fight's stages, in play order. Add, reorder or insert stages here (stages/example/ is a template). */
+export const STAGE_ORDER: Stage[] = [startStage]
