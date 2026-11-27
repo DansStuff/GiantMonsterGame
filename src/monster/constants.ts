@@ -16,8 +16,9 @@ export const COLOSSUS_CLIP_IDLE = 'TPose'
 export const COLOSSUS_CLIP_WALK = 'Walk'
 
 /**
- * Ground speed in m/s that matches the Walk clip, so planted feet don't slide:
- * each foot travels 12 m back while planted, over 62% of the 5 s cycle (12 / 3.1 s).
+ * Average ground speed in m/s that matches the Walk clip: each foot travels 12 m back while planted,
+ * over 62% of the 5 s cycle (12 / 3.1 s). The clip slows almost to a stop around each footfall
+ * (a "moving hold") and speeds up between, so at this constant speed the planted foot slips a little.
  * Change it together with the Blender walk (stride S=6, CONTACT=0.62, 120 frames at 24 fps).
  */
 export const COLOSSUS_WALK_SPEED = 3.87
