@@ -14,6 +14,11 @@ export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
 /** Animation clip names in the .glb (the Blender action names). */
 export const COLOSSUS_CLIP_IDLE = 'TPose'
 export const COLOSSUS_CLIP_WALK = 'Walk'
+export const COLOSSUS_CLIP_RAISE_FIST = 'RaiseFist'
+export const COLOSSUS_CLIP_FIST_SLAM = 'FistSlam'
+
+/** Every clip the Animator knows. All play once (non-looping); a clip must be listed here to be played. */
+export const COLOSSUS_CLIPS = [COLOSSUS_CLIP_IDLE, COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_RAISE_FIST, COLOSSUS_CLIP_FIST_SLAM]
 
 /**
  * Average ground speed in m/s that matches the Walk clip: each foot travels 12 m back while planted,

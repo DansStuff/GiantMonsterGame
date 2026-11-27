@@ -9,6 +9,11 @@ in the outliner (and everything nested in them), hidden objects, cameras, lights
 whose name starts with "_" (scratch / reference). A nested collection exports as its own model.
 Textures are referenced from where they are saved, so keep them inside assets/models/.
 
+Rigged models (a collection holding an armature) export every action in the file as its own clip, using each
+action's own frame range (set a manual frame range on an action to fix its length), and only the armature's deform
+bones (Rigify's DEF-* bones), so control and mechanism bones stay out of the model.
+A collection listed in MODEL_PATHS exports to that path instead; a .glb path exports one binary file.
+
 Use it three ways:
   - Blender add-on: Ctrl+Shift+E, or File > Export > Decentraland scene models
   - Scripting tab: open this file and Run Script
@@ -18,7 +23,7 @@ Use it three ways:
 bl_info = {
     "name": "Decentraland scene export",
     "author": "GiantMonsterGame",
-    "version": (2, 0, 0),
+    "version": (2, 1, 0),
     "blender": (4, 2, 0),
     "location": "File > Export > Decentraland scene models (Ctrl+Shift+E)",
     "description": "Export each collection of the open .blend as one model to the matching assets/models folder",
@@ -31,6 +36,12 @@ import sys
 import bpy
 
 SKIP_PREFIX = "_"
+
+# Collections whose model lives somewhere other than the .blend's mirrored folder, as paths under assets/models/.
+# The scene code loads these exact files (e.g. COLOSSUS_MODEL in src/monster/constants.ts).
+MODEL_PATHS = {
+    "colossus": "colossus/colossus.glb",
+}
 
 
 def find_scene_root(start):
@@ -107,6 +118,14 @@ def check_textures(objs, root):
     return sorted(problems)
 
 
+def model_path(coll, root, out_dir):
+    """Where a collection's model is written: its MODEL_PATHS entry, else <out_dir>/<name>.gltf."""
+    rel = MODEL_PATHS.get(coll.name)
+    if rel:
+        return os.path.normpath(os.path.join(root, "assets", "models", rel))
+    return os.path.join(out_dir, coll.name + ".gltf")
+
+
 def export_all(context):
     blend = bpy.data.filepath
     if not blend:
@@ -121,7 +140,6 @@ def export_all(context):
     if bad:
         raise RuntimeError("Save these images as files inside assets/models/ first (not packed): " + ", ".join(bad))
 
-    os.makedirs(out_dir, exist_ok=True)
     frame = scene.frame_current
     scene.frame_set(scene.frame_start)  # rest pose
     selected = list(context.selected_objects)
@@ -133,17 +151,23 @@ def export_all(context):
                 o.select_set(False)
             for o in objs:
                 o.select_set(True)
-            context.view_layer.objects.active = objs[0]
+            rigs = [o for o in objs if o.type == "ARMATURE"]
+            context.view_layer.objects.active = rigs[0] if rigs else objs[0]
+            path = model_path(coll, root, out_dir)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
             bpy.ops.export_scene.gltf(
-                filepath=os.path.join(out_dir, coll.name + ".gltf"),
-                export_format="GLTF_SEPARATE",
+                filepath=path,
+                export_format="GLB" if path.lower().endswith(".glb") else "GLTF_SEPARATE",
                 use_selection=True,
                 export_yup=True,
                 export_apply=True,
                 export_cameras=False,
                 export_lights=False,
                 export_keep_originals=True,
-                export_animation_mode="ACTIVE_ACTIONS",
+                # Rigged: every action as a clip, each over its own frame range, deform bones only.
+                export_animation_mode="ACTIONS" if rigs else "ACTIVE_ACTIONS",
+                export_def_bones=bool(rigs),
+                export_frame_range=False,
             )
             exported.append(coll.name)
     finally:

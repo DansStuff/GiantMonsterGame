@@ -11,3 +11,4 @@ yarn-error.log*
 # Blender autosaves / backups
 *.blend1
 *.blend2
+__pycache__/

@@ -2,10 +2,12 @@
 // Model: assets/models/colossus/colossus.glb (Blender source: colossus collection in blender/stages/start/sandstorm.blend).
 
 import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
-import { ColossusWalk } from './components'
+import { ColossusAnimSequence, ColossusWalk } from './components'
 import { colossusWalkSystem } from './walkSystem'
+import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import {
   COLOSSUS_CLIP_IDLE,
+  COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
   COLOSSUS_MODEL,
   COLOSSUS_POSITION,
@@ -27,13 +29,11 @@ export function setupMonster() {
     invisibleMeshesCollisionMask: 0
   })
   Animator.create(colossus, {
-    states: [
-      { clip: COLOSSUS_CLIP_IDLE, playing: false, loop: true },
-      // Collision test: walks in place, forever, from load.
-      { clip: COLOSSUS_CLIP_WALK, playing: true, loop: true }
-    ]
+    // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
+    states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_IDLE, loop: false }))
   })
   engine.addSystem(colossusWalkSystem, undefined, 'monster-colossus-walk')
+  engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
 }
 
 /** Start the colossus walking toward the player; it stops on its own once close. */
@@ -48,4 +48,16 @@ export function stopColossusWalk() {
   if (!colossus || !ColossusWalk.has(colossus)) return
   ColossusWalk.deleteFrom(colossus)
   Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_IDLE)
+}
+
+/** Play `clips` in order, each once, starting the next as soon as the previous one ends. Replaces any running sequence. */
+export function playColossusSequence(clips: string[]) {
+  if (!colossus || clips.length === 0) return
+  ColossusAnimSequence.createOrReplace(colossus, { clips, index: 0 })
+  Animator.playSingleAnimation(colossus, clips[0])
+}
+
+/** Stop a running sequence; the current clip plays out and the colossus holds its last frame. */
+export function stopColossusSequence() {
+  if (colossus) ColossusAnimSequence.deleteFrom(colossus)
 }
