@@ -12,7 +12,9 @@ export const COLOSSUS_POSITION = Vector3.create(96, 0, 172)
 export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
 
 /** Animation clip names in the .glb (the Blender action names). */
-export const COLOSSUS_CLIP_IDLE = 'TPose'
+export const COLOSSUS_CLIP_TPOSE = 'TPose'
+/** Subtle breathing/sway loop (48 frames, 2 s) that starts and ends on Walk's last frame. */
+export const COLOSSUS_CLIP_IDLE = 'Idle'
 export const COLOSSUS_CLIP_WALK = 'Walk'
 /** Carries the colossus from Walk's last frame to RaiseFist's first frame. */
 export const COLOSSUS_CLIP_WALK_TO_RAISE = 'WalkToRaise'
@@ -21,7 +23,15 @@ export const COLOSSUS_CLIP_FIST_SLAM = 'FistSlam'
 export const COLOSSUS_CLIP_FIST_LIFT = 'FistLift'
 
 /** Every clip the Animator knows. All play once (non-looping); a clip must be listed here to be played. */
-export const COLOSSUS_CLIPS = [COLOSSUS_CLIP_IDLE, COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_WALK_TO_RAISE, COLOSSUS_CLIP_RAISE_FIST, COLOSSUS_CLIP_FIST_SLAM, COLOSSUS_CLIP_FIST_LIFT]
+export const COLOSSUS_CLIPS = [
+  COLOSSUS_CLIP_TPOSE,
+  COLOSSUS_CLIP_WALK,
+  COLOSSUS_CLIP_IDLE,
+  COLOSSUS_CLIP_WALK_TO_RAISE,
+  COLOSSUS_CLIP_RAISE_FIST,
+  COLOSSUS_CLIP_FIST_SLAM,
+  COLOSSUS_CLIP_FIST_LIFT
+]
 
 /**
  * Average ground speed in m/s that matches the Walk clip: each foot travels 12 m back while planted,

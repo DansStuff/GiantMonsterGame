@@ -6,7 +6,7 @@ import { ColossusAnimSequence, ColossusWalk } from './components'
 import { colossusWalkSystem } from './walkSystem'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import {
-  COLOSSUS_CLIP_IDLE,
+  COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
   COLOSSUS_MODEL,
@@ -30,7 +30,7 @@ export function setupMonster() {
   })
   Animator.create(colossus, {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
-    states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_IDLE, loop: false }))
+    states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
   })
   engine.addSystem(colossusWalkSystem, undefined, 'monster-colossus-walk')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
@@ -47,7 +47,7 @@ export function startColossusWalk() {
 export function stopColossusWalk() {
   if (!colossus || !ColossusWalk.has(colossus)) return
   ColossusWalk.deleteFrom(colossus)
-  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_IDLE)
+  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_TPOSE)
 }
 
 /**

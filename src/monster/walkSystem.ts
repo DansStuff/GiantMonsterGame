@@ -1,7 +1,7 @@
 import { engine, Transform, Animator } from '@dcl/sdk/ecs'
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { ColossusWalk } from './components'
-import { COLOSSUS_CLIP_IDLE, COLOSSUS_TURN_SPEED } from './constants'
+import { COLOSSUS_CLIP_TPOSE, COLOSSUS_TURN_SPEED } from './constants'
 
 /** Moves every walking colossus toward the player on the ground plane, turning to face them. */
 export function colossusWalkSystem(dt: number) {
@@ -15,7 +15,7 @@ export function colossusWalkSystem(dt: number) {
 
     if (dist <= walk.stopDistance) {
       ColossusWalk.deleteFrom(entity)
-      Animator.playSingleAnimation(entity, COLOSSUS_CLIP_IDLE)
+      Animator.playSingleAnimation(entity, COLOSSUS_CLIP_TPOSE)
       continue
     }
 
