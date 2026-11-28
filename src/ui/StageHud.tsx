@@ -20,58 +20,67 @@ export const state: State = {
 }
 
 export function StageHud() {
+  // Full-screen, pointer-transparent root (no listeners) that centres the panel vertically against the right edge.
   return (
     <UiEntity
       uiTransform={{
         width: '100%',
         height: '100%',
         flexDirection: 'column',
-        justifyContent: 'flex-start',
-        alignItems: 'center'
+        justifyContent: 'center',
+        alignItems: 'flex-end'
       }}
     >
       <UiEntity
         uiTransform={{
           width: 460,
-          height: 200,
-          margin: { top: 24 },
-          padding: { top: 16, bottom: 16, left: 20, right: 20 },
-          flexDirection: 'column',
-          borderRadius: 12
+          height: 252,
+          margin: { right: 24 },
+          flexDirection: 'column'
         }}
-        uiBackground={{ color: { r: 0.08, g: 0.08, b: 0.1, a: 0.75 } }}
       >
-        <Label
-          uiTransform={{ width: '100%', height: 36 }}
-          value={state.heading}
-          fontSize={24}
-          textAlign="middle-left"
-          textWrap="nowrap"
-          color={{ r: 1, g: 0.9, b: 0.7, a: 1 }}
-        />
-        <Label
-          uiTransform={{ width: '100%', height: 130, margin: { top: 4 } }}
-          value={state.flagsText}
-          fontSize={18}
-          textAlign="top-left"
-          textWrap="wrap"
-          color={{ r: 1, g: 1, b: 1, a: 1 }}
-        />
-      </UiEntity>
-      {state.flagButtons.length > 0 && (
-        <UiEntity uiTransform={{ width: 460, height: 44, margin: { top: 8 }, flexDirection: 'row' }}>
-          {state.flagButtons.map((flag) => (
-            <Button
-              key={flag}
-              uiTransform={{ height: 40, margin: { right: 8 }, padding: { left: 14, right: 14 } }}
-              value={`Set ${flag}`}
-              fontSize={16}
-              variant="primary"
-              onMouseDown={() => state.setFlag(flag)}
-            />
-          ))}
+        <UiEntity
+          uiTransform={{
+            width: 460,
+            height: 200,
+            padding: { top: 16, bottom: 16, left: 20, right: 20 },
+            flexDirection: 'column',
+            borderRadius: 12
+          }}
+          uiBackground={{ color: { r: 0.08, g: 0.08, b: 0.1, a: 0.75 } }}
+        >
+          <Label
+            uiTransform={{ width: '100%', height: 36 }}
+            value={state.heading}
+            fontSize={24}
+            textAlign="middle-left"
+            textWrap="nowrap"
+            color={{ r: 1, g: 0.9, b: 0.7, a: 1 }}
+          />
+          <Label
+            uiTransform={{ width: '100%', height: 130, margin: { top: 4 } }}
+            value={state.flagsText}
+            fontSize={18}
+            textAlign="top-left"
+            textWrap="wrap"
+            color={{ r: 1, g: 1, b: 1, a: 1 }}
+          />
         </UiEntity>
-      )}
+        {state.flagButtons.length > 0 && (
+          <UiEntity uiTransform={{ width: 460, height: 44, margin: { top: 8 }, flexDirection: 'row' }}>
+            {state.flagButtons.map((flag) => (
+              <Button
+                key={flag}
+                uiTransform={{ height: 40, margin: { right: 8 }, padding: { left: 14, right: 14 } }}
+                value={`Set ${flag}`}
+                fontSize={16}
+                variant="primary"
+                onMouseDown={() => state.setFlag(flag)}
+              />
+            ))}
+          </UiEntity>
+        )}
+      </UiEntity>
     </UiEntity>
   )
 }
