@@ -108,6 +108,11 @@ export function colossusSequenceDone(): boolean {
   return !colossus || !ColossusAnimSequence.has(colossus)
 }
 
+/** The colossus's entity, to parent things that move with it (undefined before setupMonster). */
+export function getColossusEntity(): Entity | undefined {
+  return colossus
+}
+
 /** True while the colossus's Animator is playing `clip`. Read-only (Animator.get), safe to call every frame. */
 export function isColossusClipPlaying(clip: string): boolean {
   if (!colossus) return false

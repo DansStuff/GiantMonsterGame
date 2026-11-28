@@ -45,3 +45,6 @@ export const SHOCKWAVE_HIT_MARGIN = 0.4
 /** Knockback impulse: pushed out from the impact point, tilted up by SHOCKWAVE_KNOCKBACK_UP. Tune in-world. */
 export const SHOCKWAVE_KNOCKBACK = 30
 export const SHOCKWAVE_KNOCKBACK_UP = 0.4
+
+/** Debug view of the pinky trigger box (only with DEBUG on): a see-through yellow box. */
+export const PINKY_TRIGGER_DEBUG_COLOR = { r: 1, g: 0.85, b: 0.1, a: 0.3 }
