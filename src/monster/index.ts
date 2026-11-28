@@ -2,8 +2,8 @@
 // Model: assets/models/colossus/colossus.glb (Blender source: colossus collection in blender/stages/start/sandstorm.blend).
 
 import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
-import { ColossusAnimSequence, ColossusWalk } from './components'
-import { colossusWalkSystem } from './walkSystem'
+import { ColossusAnimSequence, WalkForward } from './components'
+import { walkForwardSystem } from './walkSystem'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import {
   COLOSSUS_CLIP_TPOSE,
@@ -12,7 +12,6 @@ import {
   COLOSSUS_MODEL,
   COLOSSUS_POSITION,
   COLOSSUS_ROTATION,
-  COLOSSUS_STOP_DISTANCE,
   COLOSSUS_WALK_SPEED
 } from './constants'
 
@@ -32,22 +31,10 @@ export function setupMonster() {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
     states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
   })
-  engine.addSystem(colossusWalkSystem, undefined, 'monster-colossus-walk')
+  // The Walk clip is in place; this carries the colossus forward while it plays.
+  WalkForward.create(colossus, { clip: COLOSSUS_CLIP_WALK, speed: COLOSSUS_WALK_SPEED })
+  engine.addSystem(walkForwardSystem, undefined, 'monster-walk-forward')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
-}
-
-/** Start the colossus walking toward the player; it stops on its own once close. */
-export function startColossusWalk() {
-  if (!colossus) return
-  ColossusWalk.createOrReplace(colossus, { speed: COLOSSUS_WALK_SPEED, stopDistance: COLOSSUS_STOP_DISTANCE })
-  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_WALK)
-}
-
-/** Stop walking where it stands. */
-export function stopColossusWalk() {
-  if (!colossus || !ColossusWalk.has(colossus)) return
-  ColossusWalk.deleteFrom(colossus)
-  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_TPOSE)
 }
 
 /**

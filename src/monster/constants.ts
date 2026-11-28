@@ -34,15 +34,18 @@ export const COLOSSUS_CLIPS = [
 ]
 
 /**
- * Average ground speed in m/s that matches the Walk clip: each foot travels 12 m back while planted,
- * over 62% of the 5 s cycle (12 / 3.1 s). The clip slows almost to a stop around each footfall
- * (a "moving hold") and speeds up between, so at this constant speed the planted foot slips a little.
- * Change it together with the Blender walk (stride S=6, CONTACT=0.62, 120 frames at 24 fps).
+ * Where the right fist lands in FistSlam (impact frame 48), on the ground under the fist's centre, in the colossus
+ * model's own space (+Z is its front, +X its left). Measured in Blender; re-measure if FistSlam's impact pose changes.
+ * The FistRing in main.composite sits on this point for where the colossus stands after Reveal's two walks:
+ * (96 + 8.6, 0, 172 - 2 x 5 s x COLOSSUS_WALK_SPEED - 57.22) = (104.6, 0, 77.58). Move it if any of those change.
  */
-export const COLOSSUS_WALK_SPEED = 3.87
+export const COLOSSUS_FIST_SLAM_POINT = Vector3.create(-8.6, 0, 57.22)
 
-/** The colossus stops walking when it is this close to the player (metres, ground distance). */
-export const COLOSSUS_STOP_DISTANCE = 30
-
-/** How fast it turns to face the player, in degrees per second (slow: it is huge). */
-export const COLOSSUS_TURN_SPEED = 20
+/**
+ * Ground speed in m/s while the Walk clip plays (it walks in place; the scene moves it forward).
+ * Measured from the Blender Walk: each planted foot slides 11.9 m back over its 77 grounded frames
+ * at 24 fps (11.9 / 3.21 s). The clip slows almost to a stop around each footfall (a "moving hold")
+ * and speeds up between, so at this constant speed the planted foot slips a little.
+ * Re-measure it whenever the Walk's stride or timing changes.
+ */
+export const COLOSSUS_WALK_SPEED = 3.72

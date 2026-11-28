@@ -1,9 +1,12 @@
 import { engine, Schemas } from '@dcl/sdk/ecs'
 
-/** While present, the colossus walks toward the player and plays its walk clip. Removed when it arrives. */
-export const ColossusWalk = engine.defineComponent('monster:ColossusWalk', {
-  speed: Schemas.Number,
-  stopDistance: Schemas.Number
+/**
+ * Moves the entity straight ahead (its own +Z) at `speed` m/s while its Animator is playing `clip`, so an in-place
+ * walk cycle carries it over the ground. It stops as soon as the clip stops.
+ */
+export const WalkForward = engine.defineComponent('monster:WalkForward', {
+  clip: Schemas.String,
+  speed: Schemas.Number
 })
 
 /**
