@@ -21,6 +21,11 @@ export interface Stage<F extends string = string> {
   camera: CameraRules
   /** Set up the stage: spawn entities, register handlers. */
   enter(ctx: StageContext<F>): void
+  /**
+   * Called each frame once all flags are set; the stage exits only when this returns true. Use it to wait for a
+   * clean moment to hand over, e.g. the end of the colossus's current animation clip. Omitted: exit immediately.
+   */
+  readyToExit?(ctx: StageContext<F>): boolean
   /** Called every frame while the stage is active. */
   update?(dt: number, ctx: StageContext<F>): void
   /** Tear down anything enter() created that spawn() does not track (systems, handlers). */

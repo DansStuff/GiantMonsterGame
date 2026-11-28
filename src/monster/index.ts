@@ -50,11 +50,27 @@ export function stopColossusWalk() {
   Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_IDLE)
 }
 
-/** Play `clips` in order, each once, starting the next as soon as the previous one ends. Replaces any running sequence. */
-export function playColossusSequence(clips: string[]) {
+/**
+ * Play `clips` in order, each once, starting the next as soon as the previous one ends. Replaces any running sequence.
+ * With `loopFrom` (an index into `clips`), it repeats from that clip forever after the last one instead of stopping.
+ */
+export function playColossusSequence(clips: string[], loopFrom = -1) {
   if (!colossus || clips.length === 0) return
-  ColossusAnimSequence.createOrReplace(colossus, { clips, index: 0 })
+  ColossusAnimSequence.createOrReplace(colossus, { clips, index: 0, loopFrom, stopAtClipEnd: false })
   Animator.playSingleAnimation(colossus, clips[0])
+}
+
+/**
+ * Ask the running sequence to stop when its current clip ends, so the colossus rests on that clip's last frame.
+ * Returns true once nothing is playing (straight away if no sequence is running). Call it each frame until true,
+ * then start what comes next: switching only between clips means the colossus never snaps mid-clip.
+ */
+export function finishColossusClip(): boolean {
+  if (!colossus) return true
+  const seq = ColossusAnimSequence.getOrNull(colossus)
+  if (!seq) return true
+  if (!seq.stopAtClipEnd) ColossusAnimSequence.getMutable(colossus).stopAtClipEnd = true
+  return false
 }
 
 /** Stop a running sequence; the current clip plays out and the colossus holds its last frame. */

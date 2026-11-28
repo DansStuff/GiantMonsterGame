@@ -1,17 +1,22 @@
 /** @jsx ReactEcs.createElement */
-import ReactEcs, { UiEntity, Label } from '@dcl/sdk/react-ecs'
+import ReactEcs, { UiEntity, Label, Button } from '@dcl/sdk/react-ecs'
 
 // Stage HUD: current stage and its progression flags.
-// Text is formatted by the driver in src/stages/stageHud.ts; this file holds layout and style only.
+// Text and buttons are set by the driver in src/stages/stageHud.ts; this file holds layout and style only.
 
 export interface State {
   heading: string
   flagsText: string
+  /** Flags shown as buttons (debug); clicking one calls setFlag with its name. */
+  flagButtons: string[]
+  setFlag: (flag: string) => void
 }
 
 export const state: State = {
   heading: '',
-  flagsText: ''
+  flagsText: '',
+  flagButtons: [],
+  setFlag: () => {}
 }
 
 export function StageHud() {
@@ -53,6 +58,20 @@ export function StageHud() {
           color={{ r: 1, g: 1, b: 1, a: 1 }}
         />
       </UiEntity>
+      {state.flagButtons.length > 0 && (
+        <UiEntity uiTransform={{ width: 460, height: 44, margin: { top: 8 }, flexDirection: 'row' }}>
+          {state.flagButtons.map((flag) => (
+            <Button
+              key={flag}
+              uiTransform={{ height: 40, margin: { right: 8 }, padding: { left: 14, right: 14 } }}
+              value={`Set ${flag}`}
+              fontSize={16}
+              variant="primary"
+              onMouseDown={() => state.setFlag(flag)}
+            />
+          ))}
+        </UiEntity>
+      )}
     </UiEntity>
   )
 }

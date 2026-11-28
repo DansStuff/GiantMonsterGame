@@ -8,10 +8,13 @@ export const ColossusWalk = engine.defineComponent('monster:ColossusWalk', {
 
 /**
  * Plays `clips` one after another, each once (non-looping). The current clip is `clips[index]`;
- * when the engine reports it has stopped playing, the next one starts. Removed after the last clip,
- * which then holds its final frame.
+ * when the engine reports it has stopped playing, the next one starts. After the last clip it jumps
+ * back to `loopFrom` and repeats; with `loopFrom` -1 it is removed and the last clip holds its final frame.
+ * With `stopAtClipEnd` set, it is removed when the current clip ends instead of starting the next one.
  */
 export const ColossusAnimSequence = engine.defineComponent('monster:ColossusAnimSequence', {
   clips: Schemas.Array(Schemas.String),
-  index: Schemas.Number
+  index: Schemas.Number,
+  loopFrom: Schemas.Number,
+  stopAtClipEnd: Schemas.Boolean
 })

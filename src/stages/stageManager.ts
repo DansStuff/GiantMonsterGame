@@ -86,7 +86,7 @@ function stageSystem(dt: number) {
   }
 
   stage.update?.(dt, ctx)
-  if (isComplete(stage)) enterIndex(currentIndex + 1)
+  if (isComplete(stage) && (stage.readyToExit?.(ctx) ?? true)) enterIndex(currentIndex + 1)
 }
 
 /** Start the fight. `startAt` (a stage id) jumps straight to that stage, for building it. */
@@ -108,6 +108,11 @@ export function startStages(order: Stage[], startAt?: string) {
 /** Restart the current stage from scratch (e.g. after the player falls off). */
 export function restartStage() {
   if (current()) enterIndex(currentIndex)
+}
+
+/** Set a flag on the current stage from outside it (e.g. the debug HUD buttons). Unknown flags are ignored. */
+export function setCurrentStageFlag(flag: string) {
+  ctx?.setFlag(flag)
 }
 
 /** Snapshot for the UI. Undefined before the fight starts or after it ends. */

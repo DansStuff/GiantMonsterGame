@@ -12,10 +12,17 @@ export function colossusAnimSequenceSystem() {
     const state = Animator.get(entity).states.find((s) => s.clip === clip)
     if (state?.playing) continue
 
-    const next = seq.index + 1
-    if (next >= seq.clips.length) {
+    if (seq.stopAtClipEnd) {
       ColossusAnimSequence.deleteFrom(entity)
       continue
+    }
+    let next = seq.index + 1
+    if (next >= seq.clips.length) {
+      if (seq.loopFrom < 0) {
+        ColossusAnimSequence.deleteFrom(entity)
+        continue
+      }
+      next = seq.loopFrom
     }
     ColossusAnimSequence.getMutable(entity).index = next
     Animator.playSingleAnimation(entity, seq.clips[next])
