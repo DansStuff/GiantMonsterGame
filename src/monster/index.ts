@@ -2,6 +2,8 @@
 // Model: assets/models/colossus/colossus.glb (Blender source: colossus collection in blender/stages/start/sandstorm.blend).
 
 import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
+import { Quaternion, Vector3 } from '@dcl/sdk/math'
+import { onGameReset } from '../core'
 import { ColossusAnimSequence, WalkForward } from './components'
 import { walkForwardSystem } from './walkSystem'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
@@ -35,6 +37,17 @@ export function setupMonster() {
   WalkForward.create(colossus, { clip: COLOSSUS_CLIP_WALK, speed: COLOSSUS_WALK_SPEED })
   engine.addSystem(walkForwardSystem, undefined, 'monster-walk-forward')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
+  onGameReset(resetColossus)
+}
+
+/** Back to how it loads: at its start position, no sequence running, resting in the TPose. */
+function resetColossus() {
+  if (!colossus) return
+  ColossusAnimSequence.deleteFrom(colossus)
+  const t = Transform.getMutable(colossus)
+  t.position = Vector3.clone(COLOSSUS_POSITION)
+  t.rotation = Quaternion.create(COLOSSUS_ROTATION.x, COLOSSUS_ROTATION.y, COLOSSUS_ROTATION.z, COLOSSUS_ROTATION.w)
+  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_TPOSE)
 }
 
 /**

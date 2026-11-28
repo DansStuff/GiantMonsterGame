@@ -90,6 +90,18 @@ export function fadeOutSandstorm() {
   active = []
 }
 
+/** Remove every sand wall at once, live or fading (for a game reset; the Start stage then spawns a fresh one). */
+export function clearSandstorm() {
+  for (const { rings } of fading) active.push(...rings)
+  for (const { ring, wall } of active) {
+    engine.removeEntity(wall)
+    engine.removeEntity(ring)
+  }
+  if (fading.length > 0) engine.removeSystem('start-sandstorm-fade')
+  active = []
+  fading = []
+}
+
 function sandstormFadeSystem(dt: number) {
   for (const fade of fading) {
     fade.elapsed += dt

@@ -17,3 +17,6 @@ export const SWORD_GRIP_ROTATION = Quaternion.multiply(
   Quaternion.fromEulerDegrees(90, -30, 0),
   Quaternion.fromEulerDegrees(0, 90, 0)
 )
+
+/** Hits the player can take; the last one sends them back to the start (see damagePlayer). */
+export const PLAYER_MAX_HEALTH = 3

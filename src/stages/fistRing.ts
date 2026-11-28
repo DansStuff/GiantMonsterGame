@@ -10,6 +10,12 @@ import { FIST_RING_CENTER, FIST_RING_MODEL, FIST_RING_RADIUS, FIST_RING_WALL_MAR
  */
 let ring: Entity | undefined
 let wallOn = false
+/**
+ * The wall may only switch on after the player has been seen outside the ring. After a reset the teleport to the
+ * spawn takes a few frames to show up in the player's Transform; without this the wall would switch straight back on
+ * around their old position inside the ring.
+ */
+let armed = false
 
 export function setupFistRing() {
   ring = engine.addEntity()
@@ -17,6 +23,13 @@ export function setupFistRing() {
   GltfContainer.create(ring, { src: FIST_RING_MODEL, visibleMeshesCollisionMask: 0, invisibleMeshesCollisionMask: 0 })
   GltfNodeModifiers.create(ring, { modifiers: [{ path: '', castShadows: false }] })
   engine.addSystem(fistRingWallSystem, undefined, 'stages-fist-ring-wall')
+}
+
+/** Wall off again, waiting for the player to step in (game reset). */
+export function resetFistRing() {
+  wallOn = false
+  armed = false
+  if (ring) GltfContainer.getMutable(ring).invisibleMeshesCollisionMask = 0
 }
 
 /** Player's ground distance from the ring's centre (height ignored), or undefined before the player loads. */
@@ -34,12 +47,13 @@ export function isPlayerInFistRing(): boolean {
   return d !== undefined && d <= FIST_RING_RADIUS
 }
 
-/** Turns the wall on once the player is clearly inside, so it never switches on around them. */
+/** Turns the wall on once the player, having been outside, is clearly inside, so it never switches on around them. */
 function fistRingWallSystem() {
   if (wallOn || !ring) return
   const d = playerDistance()
-  if (d === undefined || d > FIST_RING_RADIUS - FIST_RING_WALL_MARGIN) return
+  if (d === undefined) return
+  if (d > FIST_RING_RADIUS) armed = true
+  if (!armed || d > FIST_RING_RADIUS - FIST_RING_WALL_MARGIN) return
   wallOn = true
   GltfContainer.getMutable(ring).invisibleMeshesCollisionMask = ColliderLayer.CL_PHYSICS
-  engine.removeSystem('stages-fist-ring-wall')
 }

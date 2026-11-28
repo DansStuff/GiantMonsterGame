@@ -105,6 +105,19 @@ export function startStages(order: Stage[], startAt?: string) {
   enterIndex(start)
 }
 
+/** Leave the current stage (running its exit) without entering another: the fight stops until restarted. */
+export function stopStages() {
+  exitCurrent()
+  currentIndex = -1
+}
+
+/** Start the fight again from the first stage (after stopStages and the other domains' resets). */
+export function restartStagesFromBeginning() {
+  if (stages.length === 0) return
+  setPhase('playing')
+  enterIndex(0)
+}
+
 /** Restart the current stage from scratch (e.g. after the player falls off). */
 export function restartStage() {
   if (current()) enterIndex(currentIndex)

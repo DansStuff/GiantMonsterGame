@@ -11,6 +11,7 @@ import {
 } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
 import { COLOSSUS_CLIP_FIST_SLAM, isColossusClipPlaying } from '../../monster'
+import { damagePlayer } from '../../player'
 import { FIST_RING_CENTER, FIST_RING_RADIUS } from '../constants'
 import { StageContext } from '../types'
 import {
@@ -122,7 +123,8 @@ export function updateShockwave(dt: number) {
   const radius = radiusAt(waveAge)
   if (!hitThisWave && touchesPlayer(lastRadius, radius)) {
     hitThisWave = true
-    knockBack()
+    // Costs a heart. The last one resets the game instead: no knockback then, or it would fling them at the spawn.
+    if (damagePlayer()) knockBack()
   }
   lastRadius = radius
   if (waveAge >= SHOCKWAVE_DURATION) endWave()

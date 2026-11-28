@@ -1,8 +1,20 @@
 // Player domain: the local player's state, input handling and abilities.
 
+import { movePlayerTo } from '~system/RestrictedActions'
+import { onGameReset, SCENE_CENTER, SPAWN_POINT } from '../core'
+import { resetPlayerHealth } from './health'
+import { unequipSword } from './sword'
+
 export * from './constants'
 export { equipSword, isSwordEquipped } from './sword'
+export { damagePlayer, getPlayerHealth } from './health'
 
 export function setupPlayer() {
-  // register player systems and input handlers here
+  resetPlayerHealth()
+  onGameReset(() => {
+    resetPlayerHealth()
+    unequipSword()
+    // Back to the spawn point (scene.json "SpawnArea1"), facing the middle like a fresh arrival.
+    void movePlayerTo({ newRelativePosition: SPAWN_POINT, cameraTarget: SCENE_CENTER })
+  })
 }
