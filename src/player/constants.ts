@@ -20,3 +20,11 @@ export const SWORD_GRIP_ROTATION = Quaternion.multiply(
 
 /** Hits the player can take; the last one sends them back to the start (see damagePlayer). */
 export const PLAYER_MAX_HEALTH = 3
+
+/**
+ * Sword swing: the "Sword Attack" clip from the Creator Hub Avatar Animations pack.
+ * Path from the project root; the file name must end in _emote.glb.
+ */
+export const SWORD_SWING_EMOTE = 'assets/animations/player/sword_attack_emote.glb'
+/** Clip length (20 frames at 30 fps). A new swing can't start until the previous one has played out. */
+export const SWORD_SWING_DURATION = 0.67

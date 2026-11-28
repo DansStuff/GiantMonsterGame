@@ -1,9 +1,11 @@
 // Player domain: the local player's state, input handling and abilities.
 
+import { engine } from '@dcl/sdk/ecs'
 import { movePlayerTo } from '~system/RestrictedActions'
 import { onGameReset, SCENE_CENTER, SPAWN_POINT } from '../core'
 import { resetPlayerHealth } from './health'
 import { unequipSword } from './sword'
+import { swordSwingSystem } from './swordSwing'
 
 export * from './constants'
 export { equipSword, isSwordEquipped } from './sword'
@@ -11,6 +13,7 @@ export { damagePlayer, getPlayerHealth } from './health'
 
 export function setupPlayer() {
   resetPlayerHealth()
+  engine.addSystem(swordSwingSystem, undefined, 'player-sword-swing')
   onGameReset(() => {
     resetPlayerHealth()
     unequipSword()
