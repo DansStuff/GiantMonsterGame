@@ -5,7 +5,7 @@ import { restartStagesFromBeginning, startStages, stopStages } from './stageMana
 import { STAGE_ORDER } from './stageList'
 import { registerStageHud } from './stageHud'
 import { START_AT } from './constants'
-import { resetFistRing, setupFistRing } from './fistRing'
+import { setupFistRing } from './fistRing'
 import { clearSandstorm } from './start/sandstorm'
 
 export { restartStage, getStageProgress } from './stageManager'
@@ -24,7 +24,6 @@ export function setupStages() {
     stopStages()
     // After stopStages: the Start stage's exit begins a sandstorm fade; drop it so enter() spawns a fresh storm.
     clearSandstorm()
-    resetFistRing()
     restartStagesFromBeginning()
   })
 }

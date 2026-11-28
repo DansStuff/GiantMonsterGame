@@ -13,8 +13,3 @@ export const FIST_RING_CENTER = { x: 87.4, y: 0, z: 109.58 }
 export const FIST_RING_MODEL = 'assets/models/stages/start/fistRing.gltf'
 /** Radius of the ring's dashes (metres, to their centre line). Must match the fistRing model. */
 export const FIST_RING_RADIUS = 22
-/**
- * The ring's invisible wall (fistRingWall_collider in the model, 10 m tall, on FIST_RING_RADIUS) turns on once the
- * player is this far inside it (metres), so it never switches on while they are touching it.
- */
-export const FIST_RING_WALL_MARGIN = 1

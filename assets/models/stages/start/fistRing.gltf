@@ -11,8 +11,7 @@
 		{
 			"name":"Scene",
 			"nodes":[
-				0,
-				1
+				0
 			]
 		}
 	],
@@ -20,10 +19,6 @@
 		{
 			"mesh":0,
 			"name":"fistRing"
-		},
-		{
-			"mesh":1,
-			"name":"fistRingWall_collider"
 		}
 	],
 	"materials":[
@@ -64,18 +59,6 @@
 					"material":0
 				}
 			]
-		},
-		{
-			"name":"fistRingWall_collider",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":3,
-						"NORMAL":4
-					},
-					"indices":5
-				}
-			]
 		}
 	],
 	"accessors":[
@@ -106,34 +89,6 @@
 			"componentType":5123,
 			"count":1296,
 			"type":"SCALAR"
-		},
-		{
-			"bufferView":3,
-			"componentType":5126,
-			"count":768,
-			"max":[
-				22.5,
-				10,
-				22.5
-			],
-			"min":[
-				-22.5,
-				0,
-				-22.5
-			],
-			"type":"VEC3"
-		},
-		{
-			"bufferView":4,
-			"componentType":5126,
-			"count":768,
-			"type":"VEC3"
-		},
-		{
-			"bufferView":5,
-			"componentType":5123,
-			"count":1536,
-			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
@@ -154,29 +109,11 @@
 			"byteLength":2592,
 			"byteOffset":20736,
 			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":9216,
-			"byteOffset":23328,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":9216,
-			"byteOffset":32544,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":3072,
-			"byteOffset":41760,
-			"target":34963
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":44832,
+			"byteLength":23328,
 			"uri":"fistRing.bin"
 		}
 	]
