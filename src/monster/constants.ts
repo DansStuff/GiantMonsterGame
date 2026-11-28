@@ -13,7 +13,7 @@ export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
 
 /** Animation clip names in the .glb (the Blender action names). */
 export const COLOSSUS_CLIP_TPOSE = 'TPose'
-/** Subtle side-to-side weight sway loop (48 frames, 2 s) that starts and ends on Walk's last frame. */
+/** Subtle side-to-side weight sway loop (72 frames, 3 s) that starts and ends on Walk's last frame. */
 export const COLOSSUS_CLIP_IDLE = 'Idle'
 export const COLOSSUS_CLIP_WALK = 'Walk'
 /** Carries the colossus from Walk's last frame to RaiseFist's first frame. */
