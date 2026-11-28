@@ -60,6 +60,21 @@ export function finishColossusClip(): boolean {
   return false
 }
 
+/**
+ * True once a non-looping sequence has played every clip (or none is running), without cutting it short:
+ * the colossus then rests on the last clip's final frame. Use it as a stage's readyToExit to let the whole
+ * sequence finish whatever the player does.
+ */
+export function colossusSequenceDone(): boolean {
+  return !colossus || !ColossusAnimSequence.has(colossus)
+}
+
+/** True while the colossus's Animator is playing `clip`. Read-only (Animator.get), safe to call every frame. */
+export function isColossusClipPlaying(clip: string): boolean {
+  if (!colossus) return false
+  return Animator.get(colossus).states.some((s) => s.clip === clip && s.playing)
+}
+
 /** Stop a running sequence; the current clip plays out and the colossus holds its last frame. */
 export function stopColossusSequence() {
   if (colossus) ColossusAnimSequence.deleteFrom(colossus)

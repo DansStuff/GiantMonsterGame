@@ -1,4 +1,5 @@
-import { finishColossusClip, playColossusSequence, stopColossusSequence } from '../../monster'
+import { colossusSequenceDone, playColossusSequence, stopColossusSequence } from '../../monster'
+import { isPlayerInFistRing } from '../fistRing'
 import { defineStage } from '../types'
 import { REVEAL_COLOSSUS_SEQUENCE } from './constants'
 
@@ -6,14 +7,18 @@ import { REVEAL_COLOSSUS_SEQUENCE } from './constants'
 export const revealStage = defineStage({
   id: 'reveal',
   title: 'Reveal',
-  // Nothing sets PlayerInRange yet (use the debug HUD button).
+  // PlayerInRange: set once the player runs inside the fist ring.
   flags: ['PlayerInRange'],
   camera: { kind: 'free' },
   enter() {
     playColossusSequence(REVEAL_COLOSSUS_SEQUENCE)
   },
-  // Hand over only when the colossus's current clip ends, so the next stage's animation starts from a rest pose.
-  readyToExit: finishColossusClip,
+  update(_dt, ctx) {
+    if (isPlayerInFistRing()) ctx.setFlag('PlayerInRange')
+  },
+  // Hand over only after the colossus has finished all its walks, so it always reaches the fist ring
+  // (FIST_RING_CENTER assumes every walk cycle plays) and the next stage starts from a rest pose.
+  readyToExit: colossusSequenceDone,
   exit() {
     stopColossusSequence()
   }
