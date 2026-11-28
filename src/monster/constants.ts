@@ -41,7 +41,7 @@ export const COLOSSUS_CLIPS = [
  * model's own space in the scene (+Z is its front, +X its right). Measured in Blender, where it is at x -8.6: the
  * glTF loader mirrors X into the scene's left-handed space, so it is +8.6 here. Re-measure if FistSlam's impact pose changes.
  * FIST_RING_CENTER (src/stages/constants.ts) sits on this point for where the colossus stands once it has walked
- * Reveal's two Walks and Fist Slamming's WalkToRaise (rotated 180 degrees, so both signs flip):
+ * Reveal's two Walks and its WalkToRaise (rotated 180 degrees, so both signs flip):
  * (96 - 8.6, 0, 216 - 2 x COLOSSUS_WALK_DISTANCE - COLOSSUS_WALK_TO_RAISE_DISTANCE - 57.22) = (87.4, 0, 109.58).
  * Move it if any of those change.
  */

@@ -4,10 +4,11 @@ import { DEBUG, setPhase } from '../core'
 import { Stage, StageContext } from './types'
 
 /**
- * Runs the boss fight as an ordered sequence of stages.
- * Each frame: update the active stage, then advance once all of its flags are set.
- * Advancing happens only here (never inside setFlag), so a stage is never torn down
- * in the middle of one of its own callbacks.
+ * Runs the boss fight as a set of stages, one active at a time.
+ * Each frame: update the active stage, then move on if it has somewhere to go: the next stage in order once all of
+ * its flags are set, or any stage it asked for with ctx.goTo (e.g. back to an earlier one when the player falls).
+ * Either way the stage's readyToExit is waited for first. Switching happens only here (never inside setFlag or
+ * goTo), so a stage is never torn down in the middle of one of its own callbacks.
  */
 
 export type StageProgress = {
@@ -23,6 +24,8 @@ let currentIndex = -1
 let flags = new Set<string>()
 let owned: Entity[] = []
 let ctx: StageContext<string> | undefined
+/** Index of the stage the active one asked to go to with ctx.goTo, if any. */
+let goToIndex: number | undefined
 
 function current(): Stage | undefined {
   return stages[currentIndex]
@@ -43,6 +46,14 @@ function makeContext(stage: Stage): StageContext<string> {
       const e = engine.addEntity()
       owned.push(e)
       return e
+    },
+    goTo: (stageId) => {
+      const index = stages.findIndex((s) => s.id === stageId)
+      if (index < 0) {
+        console.log(`[stages] goTo: unknown stage "${stageId}" (from "${stage.id}")`)
+        return
+      }
+      goToIndex = index
     }
   }
 }
@@ -54,6 +65,7 @@ function exitCurrent() {
   owned = []
   flags = new Set()
   ctx = undefined
+  goToIndex = undefined
 }
 
 function enterIndex(index: number) {
@@ -86,7 +98,8 @@ function stageSystem(dt: number) {
   }
 
   stage.update?.(dt, ctx)
-  if (isComplete(stage) && (stage.readyToExit?.(ctx) ?? true)) enterIndex(currentIndex + 1)
+  const target = goToIndex ?? (isComplete(stage) ? currentIndex + 1 : undefined)
+  if (target !== undefined && (stage.readyToExit?.(ctx) ?? true)) enterIndex(target)
 }
 
 /** Start the fight. `startAt` (a stage id) jumps straight to that stage, for building it. */

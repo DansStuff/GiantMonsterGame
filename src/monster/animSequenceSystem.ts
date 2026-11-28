@@ -13,10 +13,6 @@ export function colossusAnimSequenceSystem(dt: number) {
     const state = Animator.get(entity).states.find((s) => s.clip === clip)
     if (state?.playing) continue
 
-    if (seq.stopAtClipEnd) {
-      ColossusAnimSequence.deleteFrom(entity)
-      continue
-    }
     // Hold on this clip's last frame before moving on, if it has a hold.
     const hold = seq.holds[seq.index] ?? 0
     if (seq.holdLeft < 0 && hold > 0) {
@@ -27,6 +23,11 @@ export function colossusAnimSequenceSystem(dt: number) {
       const left = seq.holdLeft - dt
       ColossusAnimSequence.getMutable(entity).holdLeft = Math.max(left, 0)
       if (left > 0) continue
+    }
+    // Asked to stop at the end of this clip: its hold counts as part of it, so it stops only once the hold is over.
+    if (seq.stopAtClipEnd) {
+      ColossusAnimSequence.deleteFrom(entity)
+      continue
     }
     let next = seq.index + 1
     if (next >= seq.clips.length) {

@@ -62,10 +62,16 @@ Rules:
 ## Stages
 
 The game is one boss fight split into stages (`src/stages/`). Each stage is declared with `defineStage({ id, title,
-flags, camera, enter, update?, exit? })` in its own folder and listed in order in `src/stages/stageList.ts`.
+flags, camera, enter, update?, readyToExit?, exit? })` in its own folder and listed in order in `src/stages/stageList.ts`.
 
 - A stage completes when every one of its `flags` has been set with `ctx.setFlag()`; the manager then exits it and
   enters the next. After the last stage the game phase becomes `won`.
+- A stage can also leave for any stage by id with `ctx.goTo(id)`, e.g. falling back to an earlier stage when the
+  player falls off (Fist Raised → Fist Slamming). Both ways out wait for the stage's `readyToExit`, which is where a
+  stage waits for the colossus's current clip to end (`finishColossusClip`).
+- The colossus's pose carries over from one stage to the next, so each stage starts from a known pose and every stage
+  that can lead into it (in order or by `goTo`) must end on that pose. Say both in the stage's comments. Example: Fist
+  Slamming starts with the fist raised, which Reveal (RaiseFist) and Fist Raised (FistLift) both end on.
 - Create a stage's runtime entities with `ctx.spawn()` so they are removed when the stage exits. Anything else
   `enter()` sets up (systems, event handlers) must be torn down in `exit()`.
 - Camera behaviour is declared per stage in `camera` and applied before `enter()`; do not touch `MainCamera` or

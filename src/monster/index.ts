@@ -88,6 +88,7 @@ export function playColossusSequence(clips: string[], loopFrom = -1, holds: numb
 
 /**
  * Ask the running sequence to stop when its current clip ends, so the colossus rests on that clip's last frame.
+ * A hold on that clip still plays out first (also if the hold is already under way).
  * Returns true once nothing is playing (straight away if no sequence is running). Call it each frame until true,
  * then start what comes next: switching only between clips means the colossus never snaps mid-clip.
  */

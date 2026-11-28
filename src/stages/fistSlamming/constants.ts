@@ -1,30 +1,20 @@
 // Constants for the Fist Slamming stage (positions, sizes, timings, asset paths).
-import {
-  COLOSSUS_CLIP_FIST_LIFT,
-  COLOSSUS_CLIP_FIST_SLAM,
-  COLOSSUS_CLIP_RAISE_FIST,
-  COLOSSUS_CLIP_WALK_TO_RAISE
-} from '../../monster'
+import { COLOSSUS_CLIP_FIST_LIFT, COLOSSUS_CLIP_FIST_SLAM } from '../../monster'
 
 /**
- * Once: step out of the walk (Reveal ends on Walk's last frame) and raise the fist to the pose FistSlam starts from.
- * Then slam down and lift back up forever.
+ * Slam down and lift back up, forever. Starts from the raised-fist pose, which both stages that lead here end on
+ * (Reveal's RaiseFist, Fist Raised's FistLift).
  */
-export const FIST_SLAMMING_SEQUENCE = [
-  COLOSSUS_CLIP_WALK_TO_RAISE,
-  COLOSSUS_CLIP_RAISE_FIST,
-  COLOSSUS_CLIP_FIST_SLAM,
-  COLOSSUS_CLIP_FIST_LIFT
-]
+export const FIST_SLAMMING_SEQUENCE = [COLOSSUS_CLIP_FIST_SLAM, COLOSSUS_CLIP_FIST_LIFT]
 
 /**
  * Seconds each clip in FIST_SLAMMING_SEQUENCE holds its last frame before the next starts: the fist stays down on
  * the ground after FistSlam so the player has time to climb onto it.
  */
-export const FIST_SLAMMING_HOLDS = [0, 0, 4, 0]
+export const FIST_SLAMMING_HOLDS = [4, 0]
 
-/** Index in FIST_SLAMMING_SEQUENCE the loop restarts from: FistSlam. */
-export const FIST_SLAMMING_LOOP_FROM = 2
+/** Index in FIST_SLAMMING_SEQUENCE the loop restarts from: the whole sequence repeats. */
+export const FIST_SLAMMING_LOOP_FROM = 0
 
 /** Seconds into FistSlam when the fist hits the ground: frame 48 of a clip starting at frame 1, at 24 fps. */
 export const FIST_SLAM_IMPACT_TIME = (48 - 1) / 24

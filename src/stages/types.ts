@@ -9,6 +9,11 @@ export interface StageContext<F extends string> {
   hasFlag(flag: F): boolean
   /** Create an entity owned by this stage; it is removed automatically when the stage exits. */
   spawn(): Entity
+  /**
+   * Leave this stage for the stage with id `stageId` (any stage, earlier or later), instead of the next one in
+   * order. Like completing the flags, it waits for readyToExit before switching. Unknown ids are ignored.
+   */
+  goTo(stageId: string): void
 }
 
 export interface Stage<F extends string = string> {
@@ -22,7 +27,8 @@ export interface Stage<F extends string = string> {
   /** Set up the stage: spawn entities, register handlers. */
   enter(ctx: StageContext<F>): void
   /**
-   * Called each frame once all flags are set; the stage exits only when this returns true. Use it to wait for a
+   * Called each frame once the stage has somewhere to go (all flags set, or ctx.goTo called); it exits only when
+   * this returns true. Use it to wait for a
    * clean moment to hand over, e.g. the end of the colossus's current animation clip. Omitted: exit immediately.
    */
   readyToExit?(ctx: StageContext<F>): boolean

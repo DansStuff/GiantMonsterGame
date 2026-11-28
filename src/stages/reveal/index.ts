@@ -16,8 +16,8 @@ export const revealStage = defineStage({
   update(_dt, ctx) {
     if (isPlayerInFistRing()) ctx.setFlag('PlayerInRange')
   },
-  // Hand over only after the colossus has finished all its walks, so it always reaches the fist ring
-  // (FIST_RING_CENTER assumes every walk cycle plays) and the next stage starts from a rest pose.
+  // Hand over only after the colossus has finished its whole sequence, so it always reaches the fist ring
+  // (FIST_RING_CENTER assumes every walk cycle plays) and Fist Slamming starts from the raised-fist pose.
   readyToExit: colossusSequenceDone,
   exit() {
     stopColossusSequence()

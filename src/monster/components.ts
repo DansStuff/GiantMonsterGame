@@ -23,7 +23,8 @@ export const RootMotion = engine.defineComponent('monster:RootMotion', {
  * Plays `clips` one after another, each once (non-looping). The current clip is `clips[index]`;
  * when the engine reports it has stopped playing, the next one starts. After the last clip it jumps
  * back to `loopFrom` and repeats; with `loopFrom` -1 it is removed and the last clip holds its final frame.
- * With `stopAtClipEnd` set, it is removed when the current clip ends instead of starting the next one.
+ * With `stopAtClipEnd` set, it is removed when the current clip ends (after that clip's hold, if it has one)
+ * instead of starting the next one.
  * `holds[i]` (seconds, optional) keeps the colossus on clip i's last frame that long before the next clip starts;
  * `holdLeft` counts the current hold down (-1: not holding).
  */
