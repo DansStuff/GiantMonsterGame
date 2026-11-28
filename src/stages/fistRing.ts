@@ -1,20 +1,14 @@
-import { engine, GltfNodeModifiers } from '@dcl/sdk/ecs'
-import { Spin } from '../motion'
-import { SANDSTORM_LAYERS } from './start/constants'
-
-/** Name of the ring in main.composite that marks where the colossus's fist lands (where the player must stand). */
-const FIST_RING_NAME = 'FistRing'
+import { engine, GltfContainer, GltfNodeModifiers, Transform } from '@dcl/sdk/ecs'
+import { Vector3 } from '@dcl/sdk/math'
+import { FIST_RING_CENTER, FIST_RING_MODEL } from './constants'
 
 /**
- * The FistRing is placed in main.composite (always present). It copies the Start stage's innermost sandstorm wall,
- * so give it that wall's spin and, like it, no shadows: a composite can't set either.
+ * A ring of glowing yellow dashes around where the colossus's fist lands: where the player must run to continue the
+ * fight. Always present. No colliders (the player runs over it) and no shadows.
  */
 export function setupFistRing() {
-  const ring = engine.getEntityOrNullByName(FIST_RING_NAME)
-  if (!ring) {
-    console.log(`[stages] no "${FIST_RING_NAME}" entity in main.composite`)
-    return
-  }
-  Spin.createOrReplace(ring, { degreesPerSecond: SANDSTORM_LAYERS[0].degreesPerSecond })
-  GltfNodeModifiers.createOrReplace(ring, { modifiers: [{ path: '', castShadows: false }] })
+  const ring = engine.addEntity()
+  Transform.create(ring, { position: Vector3.create(FIST_RING_CENTER.x, FIST_RING_CENTER.y, FIST_RING_CENTER.z) })
+  GltfContainer.create(ring, { src: FIST_RING_MODEL, visibleMeshesCollisionMask: 0, invisibleMeshesCollisionMask: 0 })
+  GltfNodeModifiers.create(ring, { modifiers: [{ path: '', castShadows: false }] })
 }

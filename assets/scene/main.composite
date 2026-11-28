@@ -63,7 +63,7 @@
             "position": {
               "x": 96,
               "y": 0.10000000149011612,
-              "z": 96
+              "z": 112
             },
             "rotation": {
               "x": 0,
@@ -120,27 +120,6 @@
             },
             "parent": 514
           }
-        },
-        "516": {
-          "json": {
-            "position": {
-              "x": 104.6,
-              "y": 0,
-              "z": 77.58
-            },
-            "rotation": {
-              "x": 0,
-              "y": 0,
-              "z": 0,
-              "w": 1
-            },
-            "scale": {
-              "x": 1,
-              "y": 1,
-              "z": 1
-            },
-            "parent": 0
-          }
         }
       }
     },
@@ -173,13 +152,6 @@
             "visibleMeshesCollisionMask": 1,
             "invisibleMeshesCollisionMask": 0
           }
-        },
-        "516": {
-          "json": {
-            "src": "assets/models/stages/start/sandstormLayer0.gltf",
-            "visibleMeshesCollisionMask": 0,
-            "invisibleMeshesCollisionMask": 0
-          }
         }
       }
     },
@@ -209,11 +181,6 @@
         "515": {
           "json": {
             "value": "Sword"
-          }
-        },
-        "516": {
-          "json": {
-            "value": "FistRing"
           }
         }
       }
@@ -294,8 +261,7 @@
                 "open": true,
                 "children": [
                   512,
-                  514,
-                  516
+                  514
                 ]
               },
               {
@@ -319,10 +285,6 @@
               },
               {
                 "entity": 515,
-                "children": []
-              },
-              {
-                "entity": 516,
                 "children": []
               }
             ]
@@ -354,9 +316,6 @@
           "json": {}
         },
         "515": {
-          "json": {}
-        },
-        "516": {
           "json": {}
         }
       }

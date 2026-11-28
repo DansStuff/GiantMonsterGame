@@ -6,7 +6,7 @@ import { Quaternion, Vector3 } from '@dcl/sdk/math'
 export const COLOSSUS_MODEL = 'assets/models/colossus/colossus.glb'
 
 /** Where the colossus stands: across the scene from the spawn point (96, 0, 20). */
-export const COLOSSUS_POSITION = Vector3.create(96, 0, 172)
+export const COLOSSUS_POSITION = Vector3.create(96, 0, 204)
 
 /** Turned 180 degrees so its front (+Z in the model) faces the player at the south edge. */
 export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
@@ -35,11 +35,13 @@ export const COLOSSUS_CLIPS = [
 
 /**
  * Where the right fist lands in FistSlam (impact frame 48), on the ground under the fist's centre, in the colossus
- * model's own space (+Z is its front, +X its left). Measured in Blender; re-measure if FistSlam's impact pose changes.
- * The FistRing in main.composite sits on this point for where the colossus stands after Reveal's two walks:
- * (96 + 8.6, 0, 172 - 2 x 5 s x COLOSSUS_WALK_SPEED - 57.22) = (104.6, 0, 77.58). Move it if any of those change.
+ * model's own space in the scene (+Z is its front, +X its right). Measured in Blender, where it is at x -8.6: the
+ * glTF loader mirrors X into the scene's left-handed space, so it is +8.6 here. Re-measure if FistSlam's impact pose changes.
+ * FIST_RING_CENTER (src/stages/constants.ts) sits on this point for where the colossus stands after Reveal's two walks
+ * (rotated 180 degrees, so both signs flip): (96 - 8.6, 0, 204 - 2 x 5 s x COLOSSUS_WALK_SPEED - 57.22) = (87.4, 0, 109.58).
+ * Move it if any of those change.
  */
-export const COLOSSUS_FIST_SLAM_POINT = Vector3.create(-8.6, 0, 57.22)
+export const COLOSSUS_FIST_SLAM_POINT = Vector3.create(8.6, 0, 57.22)
 
 /**
  * Ground speed in m/s while the Walk clip plays (it walks in place; the scene moves it forward).
