@@ -3,7 +3,7 @@ export const START_AT: string | undefined = undefined
 
 /**
  * Centre of the fist ring: under the colossus's fist when it slams, for where it stands after Reveal's two walks
- * (see COLOSSUS_FIST_SLAM_POINT): (96 - 8.6, 0, 204 - 2 x 5 s x COLOSSUS_WALK_SPEED - 57.22). Move it if any of those change.
+ * (see COLOSSUS_FIST_SLAM_POINT, which shows the sum). Move it if the colossus's start, walks or impact pose change.
  */
 export const FIST_RING_CENTER = { x: 87.4, y: 0, z: 109.58 }
 /**

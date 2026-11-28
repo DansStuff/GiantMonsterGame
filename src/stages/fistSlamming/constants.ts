@@ -17,6 +17,12 @@ export const FIST_SLAMMING_SEQUENCE = [
   COLOSSUS_CLIP_FIST_LIFT
 ]
 
+/**
+ * Seconds each clip in FIST_SLAMMING_SEQUENCE holds its last frame before the next starts: the fist stays down on
+ * the ground after FistSlam so the player has time to climb onto it.
+ */
+export const FIST_SLAMMING_HOLDS = [0, 0, 4, 0]
+
 /** Index in FIST_SLAMMING_SEQUENCE the loop restarts from: FistSlam. */
 export const FIST_SLAMMING_LOOP_FROM = 2
 

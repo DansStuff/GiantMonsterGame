@@ -1,12 +1,22 @@
 import { engine, Schemas } from '@dcl/sdk/ecs'
 
 /**
- * Moves the entity straight ahead (its own +Z) at `speed` m/s while its Animator is playing `clip`, so an in-place
- * walk cycle carries it over the ground. It stops as soon as the clip stops.
+ * Root motion for in-place clips: each entry in `moves` carries the entity `distance` metres straight ahead (its own
+ * +Z) over `duration` seconds whenever its `clip` is started (see startRootMotion), so its planted foot stays put.
+ * `smooth` eases the move in and out (smoothstep) instead of a constant speed.
+ * `current` is the index of the move under way (-1: none) and `elapsed` its seconds so far.
  */
-export const WalkForward = engine.defineComponent('monster:WalkForward', {
-  clip: Schemas.String,
-  speed: Schemas.Number
+export const RootMotion = engine.defineComponent('monster:RootMotion', {
+  moves: Schemas.Array(
+    Schemas.Map({
+      clip: Schemas.String,
+      distance: Schemas.Number,
+      duration: Schemas.Number,
+      smooth: Schemas.Boolean
+    })
+  ),
+  current: Schemas.Number,
+  elapsed: Schemas.Number
 })
 
 /**
@@ -14,10 +24,14 @@ export const WalkForward = engine.defineComponent('monster:WalkForward', {
  * when the engine reports it has stopped playing, the next one starts. After the last clip it jumps
  * back to `loopFrom` and repeats; with `loopFrom` -1 it is removed and the last clip holds its final frame.
  * With `stopAtClipEnd` set, it is removed when the current clip ends instead of starting the next one.
+ * `holds[i]` (seconds, optional) keeps the colossus on clip i's last frame that long before the next clip starts;
+ * `holdLeft` counts the current hold down (-1: not holding).
  */
 export const ColossusAnimSequence = engine.defineComponent('monster:ColossusAnimSequence', {
   clips: Schemas.Array(Schemas.String),
   index: Schemas.Number,
   loopFrom: Schemas.Number,
-  stopAtClipEnd: Schemas.Boolean
+  stopAtClipEnd: Schemas.Boolean,
+  holds: Schemas.Array(Schemas.Number),
+  holdLeft: Schemas.Number
 })

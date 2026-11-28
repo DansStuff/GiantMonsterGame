@@ -4,8 +4,8 @@
 import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { onGameReset } from '../core'
-import { ColossusAnimSequence, WalkForward } from './components'
-import { walkForwardSystem } from './walkSystem'
+import { ColossusAnimSequence, RootMotion } from './components'
+import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotion'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import {
   COLOSSUS_CLIP_TPOSE,
@@ -14,7 +14,11 @@ import {
   COLOSSUS_MODEL,
   COLOSSUS_POSITION,
   COLOSSUS_ROTATION,
-  COLOSSUS_WALK_SPEED
+  COLOSSUS_WALK_DISTANCE,
+  COLOSSUS_WALK_DURATION,
+  COLOSSUS_WALK_TO_RAISE_DISTANCE,
+  COLOSSUS_WALK_TO_RAISE_DURATION,
+  COLOSSUS_CLIP_WALK_TO_RAISE
 } from './constants'
 
 export * from './constants'
@@ -33,9 +37,21 @@ export function setupMonster() {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
     states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
   })
-  // The Walk clip is in place; this carries the colossus forward while it plays.
-  WalkForward.create(colossus, { clip: COLOSSUS_CLIP_WALK, speed: COLOSSUS_WALK_SPEED })
-  engine.addSystem(walkForwardSystem, undefined, 'monster-walk-forward')
+  // The walking clips are in place; root motion carries the colossus forward as each one plays.
+  RootMotion.create(colossus, {
+    moves: [
+      { clip: COLOSSUS_CLIP_WALK, distance: COLOSSUS_WALK_DISTANCE, duration: COLOSSUS_WALK_DURATION, smooth: false },
+      {
+        clip: COLOSSUS_CLIP_WALK_TO_RAISE,
+        distance: COLOSSUS_WALK_TO_RAISE_DISTANCE,
+        duration: COLOSSUS_WALK_TO_RAISE_DURATION,
+        smooth: true
+      }
+    ],
+    current: -1,
+    elapsed: 0
+  })
+  engine.addSystem(rootMotionSystem, undefined, 'monster-root-motion')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
   onGameReset(resetColossus)
 }
@@ -44,6 +60,7 @@ export function setupMonster() {
 function resetColossus() {
   if (!colossus) return
   ColossusAnimSequence.deleteFrom(colossus)
+  cancelRootMotion(colossus)
   const t = Transform.getMutable(colossus)
   t.position = Vector3.clone(COLOSSUS_POSITION)
   t.rotation = Quaternion.create(COLOSSUS_ROTATION.x, COLOSSUS_ROTATION.y, COLOSSUS_ROTATION.z, COLOSSUS_ROTATION.w)
@@ -53,11 +70,20 @@ function resetColossus() {
 /**
  * Play `clips` in order, each once, starting the next as soon as the previous one ends. Replaces any running sequence.
  * With `loopFrom` (an index into `clips`), it repeats from that clip forever after the last one instead of stopping.
+ * `holds[i]` (seconds) holds clip i's last frame that long before the next clip starts.
  */
-export function playColossusSequence(clips: string[], loopFrom = -1) {
+export function playColossusSequence(clips: string[], loopFrom = -1, holds: number[] = []) {
   if (!colossus || clips.length === 0) return
-  ColossusAnimSequence.createOrReplace(colossus, { clips, index: 0, loopFrom, stopAtClipEnd: false })
+  ColossusAnimSequence.createOrReplace(colossus, {
+    clips,
+    index: 0,
+    loopFrom,
+    stopAtClipEnd: false,
+    holds,
+    holdLeft: -1
+  })
   Animator.playSingleAnimation(colossus, clips[0])
+  startRootMotion(colossus, clips[0])
 }
 
 /**
