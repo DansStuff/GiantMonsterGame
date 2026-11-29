@@ -1,17 +1,18 @@
 import { engine, Animator } from '@dcl/sdk/ecs'
 import { ColossusAnimSequence } from './components'
 import { startRootMotion } from './rootMotion'
+import { clipEnded, playClip, tickClipClocks } from './clipClock'
 
 /**
- * Advances every ColossusAnimSequence. When a non-looping clip ends, the engine sets its state's
- * `playing` back to false; that is the cue to start the next clip. Reads with Animator.get() only,
- * so nothing is written while a clip is still playing.
+ * Advances every ColossusAnimSequence. The next clip starts when the current one ends: when the engine sets its
+ * `playing` back to false, or when its clip clock runs out on clients that never do (see clipClock.ts). Reads with
+ * Animator.get() only, so nothing is written to the Animator while a clip is still playing.
  */
 export function colossusAnimSequenceSystem(dt: number) {
+  tickClipClocks(dt)
   for (const [entity, seq] of engine.getEntitiesWith(ColossusAnimSequence, Animator)) {
     const clip = seq.clips[seq.index]
-    const state = Animator.get(entity).states.find((s) => s.clip === clip)
-    if (state?.playing) continue
+    if (!clipEnded(entity, clip)) continue
 
     // Hold on this clip's last frame before moving on, if it has a hold.
     const hold = seq.holds[seq.index] ?? 0
@@ -41,7 +42,7 @@ export function colossusAnimSequenceSystem(dt: number) {
     const mutable = ColossusAnimSequence.getMutable(entity)
     mutable.index = next
     mutable.holdLeft = -1
-    Animator.playSingleAnimation(entity, seq.clips[next])
+    playClip(entity, seq.clips[next])
     startRootMotion(entity, seq.clips[next])
   }
 }

@@ -20,8 +20,17 @@ export const RootMotion = engine.defineComponent('monster:RootMotion', {
 })
 
 /**
+ * The non-looping clip last started with playClip (see clipClock.ts) and the seconds left until it ends (0: ended).
+ * Counts down on the scene's side because the mobile Explorer never reports that a clip ended.
+ */
+export const ClipClock = engine.defineComponent('monster:ClipClock', {
+  clip: Schemas.String,
+  left: Schemas.Number
+})
+
+/**
  * Plays `clips` one after another, each once (non-looping). The current clip is `clips[index]`;
- * when the engine reports it has stopped playing, the next one starts. After the last clip it jumps
+ * when it ends (see clipEnded in clipClock.ts), the next one starts. After the last clip it jumps
  * back to `loopFrom` and repeats; with `loopFrom` -1 it is removed and the last clip holds its final frame.
  * With `stopAtClipEnd` set, it is removed when the current clip ends (after that clip's hold, if it has one)
  * instead of starting the next one. With `stopAfter` set to a clip name, it keeps going until that clip next ends

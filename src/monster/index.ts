@@ -7,6 +7,7 @@ import { onGameReset } from '../core'
 import { ColossusAnimSequence, RootMotion } from './components'
 import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotion'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
+import { clipEnded, playClip } from './clipClock'
 import { resetPowerCore, setupPowerCore } from './powerCore'
 import {
   COLOSSUS_CLIP_TPOSE,
@@ -86,7 +87,7 @@ function resetColossus() {
   const t = Transform.getMutable(colossus)
   t.position = Vector3.clone(COLOSSUS_POSITION)
   t.rotation = Quaternion.create(COLOSSUS_ROTATION.x, COLOSSUS_ROTATION.y, COLOSSUS_ROTATION.z, COLOSSUS_ROTATION.w)
-  Animator.playSingleAnimation(colossus, COLOSSUS_CLIP_TPOSE)
+  playClip(colossus, COLOSSUS_CLIP_TPOSE)
 }
 
 /**
@@ -105,7 +106,7 @@ export function playColossusSequence(clips: string[], loopFrom = -1, holds: numb
     holds,
     holdLeft: -1
   })
-  Animator.playSingleAnimation(colossus, clips[0])
+  playClip(colossus, clips[0])
   startRootMotion(colossus, clips[0])
 }
 
@@ -160,10 +161,10 @@ export function getColossusEntity(): Entity | undefined {
   return colossus
 }
 
-/** True while the colossus's Animator is playing `clip`. Read-only (Animator.get), safe to call every frame. */
+/** True while the colossus is playing `clip` and it hasn't reached its end (see clipEnded). Read-only, safe to call every frame. */
 export function isColossusClipPlaying(clip: string): boolean {
   if (!colossus) return false
-  return Animator.get(colossus).states.some((s) => s.clip === clip && s.playing)
+  return !clipEnded(colossus, clip)
 }
 
 /** Stop a running sequence; the current clip plays out and the colossus holds its last frame. */

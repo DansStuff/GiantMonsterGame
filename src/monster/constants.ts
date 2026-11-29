@@ -37,6 +37,21 @@ export const COLOSSUS_CLIPS = [
 ]
 
 /**
+ * Each clip's length in seconds: its last keyframe's time in colossus.glb (frame N at 24 fps is N / 24 s).
+ * Read straight from the GLB, so re-read whenever a clip's length changes. clipClock.ts uses these to tell when a clip
+ * has ended, since the mobile Explorer never says so.
+ */
+export const COLOSSUS_CLIP_DURATIONS: Record<string, number> = {
+  [COLOSSUS_CLIP_TPOSE]: 1 / 24,
+  [COLOSSUS_CLIP_WALK]: 121 / 24,
+  [COLOSSUS_CLIP_IDLE]: 73 / 24,
+  [COLOSSUS_CLIP_WALK_TO_RAISE]: 27 / 24,
+  [COLOSSUS_CLIP_RAISE_FIST]: 72 / 24,
+  [COLOSSUS_CLIP_FIST_SLAM]: 72 / 24,
+  [COLOSSUS_CLIP_FIST_LIFT]: 41 / 24
+}
+
+/**
  * Where the right fist lands in FistSlam (impact frame 48), on the ground under the fist's centre, in the colossus
  * model's own space in the scene (+Z is its front, +X its right). Measured in Blender, where it is at x -8.6: the
  * glTF loader mirrors X into the scene's left-handed space, so it is +8.6 here. Re-measure if FistSlam's impact pose changes.
