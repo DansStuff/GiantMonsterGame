@@ -24,8 +24,9 @@ export function colossusAnimSequenceSystem(dt: number) {
       ColossusAnimSequence.getMutable(entity).holdLeft = Math.max(left, 0)
       if (left > 0) continue
     }
-    // Asked to stop at the end of this clip: its hold counts as part of it, so it stops only once the hold is over.
-    if (seq.stopAtClipEnd) {
+    // Asked to stop at the end of this clip (or of this one by name): its hold counts as part of it, so it stops only
+    // once the hold is over.
+    if (seq.stopAtClipEnd || seq.stopAfter === clip) {
       ColossusAnimSequence.deleteFrom(entity)
       continue
     }

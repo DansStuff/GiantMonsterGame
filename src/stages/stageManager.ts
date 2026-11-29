@@ -31,9 +31,19 @@ function current(): Stage | undefined {
   return stages[currentIndex]
 }
 
-function makeContext(stage: Stage): StageContext<string> {
+/** Index of the stage the active one is leaving for, if it has somewhere to go (see stageSystem). */
+function targetIndex(stage: Stage): number | undefined {
+  return goToIndex ?? (isComplete(stage) ? currentIndex + 1 : undefined)
+}
+
+function makeContext(stage: Stage, enteredFrom: string | undefined): StageContext<string> {
   return {
     stageId: stage.id,
+    enteredFrom,
+    get exitingTo() {
+      const index = targetIndex(stage)
+      return index === undefined ? undefined : stages[index]?.id
+    },
     setFlag: (flag) => {
       if (!stage.flags.includes(flag)) {
         console.log(`[stages] unknown flag "${flag}" on stage "${stage.id}"`)
@@ -69,6 +79,7 @@ function exitCurrent() {
 }
 
 function enterIndex(index: number) {
+  const from = current()?.id
   exitCurrent()
   currentIndex = index
   const stage = current()
@@ -79,7 +90,7 @@ function enterIndex(index: number) {
     return
   }
   console.log(`[stages] entering "${stage.id}" (${index + 1}/${stages.length})`)
-  ctx = makeContext(stage)
+  ctx = makeContext(stage, from)
   applyCameraRules(stage.camera)
   stage.enter(ctx)
 }
@@ -98,7 +109,7 @@ function stageSystem(dt: number) {
   }
 
   stage.update?.(dt, ctx)
-  const target = goToIndex ?? (isComplete(stage) ? currentIndex + 1 : undefined)
+  const target = targetIndex(stage)
   if (target !== undefined && (stage.readyToExit?.(ctx) ?? true)) enterIndex(target)
 }
 

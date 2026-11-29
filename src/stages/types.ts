@@ -4,6 +4,16 @@ import { CameraRules } from '../camera'
 /** What a stage can do while it is active. `F` is the stage's own set of progression flags. */
 export interface StageContext<F extends string> {
   readonly stageId: string
+  /**
+   * Id of the stage that was active before this one, e.g. to tell a first visit from coming back after a goTo.
+   * Undefined when the fight (re)starts at this stage.
+   */
+  readonly enteredFrom: string | undefined
+  /**
+   * Id of the stage this one is leaving for (the next in order once the flags are set, or the goTo target), so
+   * readyToExit can hand over differently per destination. Undefined while it is staying, or when it is the last.
+   */
+  readonly exitingTo: string | undefined
   /** Mark a progression flag as done. The stage completes once all its flags are set. */
   setFlag(flag: F): void
   hasFlag(flag: F): boolean

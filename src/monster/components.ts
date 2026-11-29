@@ -24,7 +24,8 @@ export const RootMotion = engine.defineComponent('monster:RootMotion', {
  * when the engine reports it has stopped playing, the next one starts. After the last clip it jumps
  * back to `loopFrom` and repeats; with `loopFrom` -1 it is removed and the last clip holds its final frame.
  * With `stopAtClipEnd` set, it is removed when the current clip ends (after that clip's hold, if it has one)
- * instead of starting the next one.
+ * instead of starting the next one. With `stopAfter` set to a clip name, it keeps going until that clip next ends
+ * (hold included) and is removed then ('' = not set).
  * `holds[i]` (seconds, optional) keeps the colossus on clip i's last frame that long before the next clip starts;
  * `holdLeft` counts the current hold down (-1: not holding).
  */
@@ -33,6 +34,7 @@ export const ColossusAnimSequence = engine.defineComponent('monster:ColossusAnim
   index: Schemas.Number,
   loopFrom: Schemas.Number,
   stopAtClipEnd: Schemas.Boolean,
+  stopAfter: Schemas.String,
   holds: Schemas.Array(Schemas.Number),
   holdLeft: Schemas.Number
 })

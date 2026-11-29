@@ -10,5 +10,7 @@ export const FIST_RAISED_SEQUENCE = [COLOSSUS_CLIP_FIST_LIFT]
  */
 export const FIST_RAISED_FALL_HEIGHT = 0.5
 
-/** Where the player goes back to after falling off: wait for the fist to come down again. */
+/** Where the fight goes back to when the player falls off inside the fist ring: wait for the fist to come down. */
 export const FIST_RAISED_FALL_BACK_TO = 'fistSlamming'
+/** Where it goes back to when they land outside the ring: wait for them to come back in (as Fist Slamming would). */
+export const FIST_RAISED_FALL_OUT_OF_RING_TO = 'reveal'

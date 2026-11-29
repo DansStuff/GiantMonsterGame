@@ -11,3 +11,10 @@ export const REVEAL_COLOSSUS_SEQUENCE = [
   COLOSSUS_CLIP_WALK_TO_RAISE,
   COLOSSUS_CLIP_RAISE_FIST
 ]
+
+/**
+ * Reveal walks the colossus in only when entered from this stage (or when the fight starts at Reveal). Entered from
+ * anywhere else, it is a return from the fight (the player left the ring): the colossus is already at the ring with
+ * its fist raised, and holds that pose.
+ */
+export const REVEAL_WALK_IN_FROM = 'start'

@@ -79,6 +79,7 @@ export function playColossusSequence(clips: string[], loopFrom = -1, holds: numb
     index: 0,
     loopFrom,
     stopAtClipEnd: false,
+    stopAfter: '',
     holds,
     holdLeft: -1
   })
@@ -96,7 +97,30 @@ export function finishColossusClip(): boolean {
   if (!colossus) return true
   const seq = ColossusAnimSequence.getOrNull(colossus)
   if (!seq) return true
-  if (!seq.stopAtClipEnd) ColossusAnimSequence.getMutable(colossus).stopAtClipEnd = true
+  if (!seq.stopAtClipEnd || seq.stopAfter !== '') {
+    // Replaces any finishColossusAfter request: the latest request decides where it stops.
+    const mutable = ColossusAnimSequence.getMutable(colossus)
+    mutable.stopAtClipEnd = true
+    mutable.stopAfter = ''
+  }
+  return false
+}
+
+/**
+ * Ask the running sequence to keep going until `clip` next ends (its hold included), then stop, so the colossus rests
+ * on that clip's last frame: for handing over in a known pose from a looping sequence. Returns true once nothing is
+ * playing (straight away if no sequence is running). Call it each frame until true, like finishColossusClip.
+ */
+export function finishColossusAfter(clip: string): boolean {
+  if (!colossus) return true
+  const seq = ColossusAnimSequence.getOrNull(colossus)
+  if (!seq) return true
+  if (seq.stopAfter !== clip || seq.stopAtClipEnd) {
+    // Replaces any finishColossusClip request: the latest request decides where it stops.
+    const mutable = ColossusAnimSequence.getMutable(colossus)
+    mutable.stopAfter = clip
+    mutable.stopAtClipEnd = false
+  }
   return false
 }
 

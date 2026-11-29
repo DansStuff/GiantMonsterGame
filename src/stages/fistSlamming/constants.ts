@@ -38,3 +38,6 @@ export const SHOCKWAVE_KNOCKBACK_UP = 0.4
 
 /** Debug view of the pinky trigger box (only with DEBUG on): a see-through yellow box. */
 export const PINKY_TRIGGER_DEBUG_COLOR = { r: 1, g: 0.85, b: 0.1, a: 0.3 }
+
+/** Where the fight goes back to when the player leaves the fist ring: wait for them to come back in. */
+export const FIST_SLAMMING_LEFT_RING_BACK_TO = 'reveal'
