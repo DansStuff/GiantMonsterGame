@@ -18,13 +18,20 @@ let colossus: Entity | undefined
 const voices: Entity[] = []
 let nextVoice = 0
 
-/** Call once from setupMonster: the hit sounds sit at the core and move with the colossus. */
+/** Call once from setupMonster: creates the hit sound voices. */
 export function setupPowerCore(colossusEntity: Entity) {
   colossus = colossusEntity
   for (let i = 0; i < POWER_CORE_HIT_VOICES; i++) {
     const voice = engine.addEntity()
-    Transform.create(voice, { parent: colossusEntity, position: COLOSSUS_POWER_CORE_POSITION })
-    AudioSource.create(voice, { audioClipUrl: POWER_CORE_HIT_SOUND, playing: false, loop: false, volume: POWER_CORE_HIT_VOLUME })
+    Transform.create(voice, {})
+    // Global (not positional): the same volume wherever the player is. The Transform is still required for it to play.
+    AudioSource.create(voice, {
+      audioClipUrl: POWER_CORE_HIT_SOUND,
+      playing: false,
+      loop: false,
+      volume: POWER_CORE_HIT_VOLUME,
+      global: true
+    })
     voices.push(voice)
   }
   health = POWER_CORE_MAX_HEALTH

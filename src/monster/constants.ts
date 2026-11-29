@@ -65,13 +65,13 @@ export const COLOSSUS_PINKY_TRIGGER_SCALE = Vector3.create(3.539, 9.232, 5.64)
  * the fist raised: FistLift's last frame, the pose Fist Raised holds. In the colossus's local space, like
  * COLOSSUS_PINKY_TRIGGER_POSITION, and converted the same way. Re-measure if the core moves or that pose changes.
  */
-export const COLOSSUS_POWER_CORE_POSITION = Vector3.create(-0.279, 61.646, 0.672)
+export const COLOSSUS_POWER_CORE_POSITION = Vector3.create(-0.228, 61.488, 1.729)
 
 /** Sword hits the power core takes before it is destroyed. */
 export const POWER_CORE_MAX_HEALTH = 3
 
 /**
- * Played at the core on every hit: "Sc-fi Machine Power-Down" by astrand (Freesound 318782, CC0; see
+ * Played on every hit, globally (same volume anywhere): "Sc-fi Machine Power-Down" by astrand (Freesound 318782, CC0; see
  * ATTRIBUTIONS.md), loudness-normalized and converted to Ogg. 4.8 s long, so hits can overlap: each hit plays on its
  * own entity (POWER_CORE_HIT_VOICES of them, used in turn).
  */

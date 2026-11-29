@@ -1,4 +1,4 @@
-import { Billboard, BillboardMode, engine, Entity, Material, MeshRenderer, Transform } from '@dcl/sdk/ecs'
+import { engine, Entity, Material, MeshRenderer, Transform, VisibilityComponent } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
 import {
   COLOSSUS_POWER_CORE_POSITION,
@@ -35,13 +35,12 @@ export function setupPowerCoreTarget(ctx: StageContext<string>, onDestroyed: () 
   const colossus = getColossusEntity()
   if (colossus === undefined) return
 
-  // Turns about Y to face the camera; the planes are its children, so they turn with it.
+  // Unrotated in the colossus's space, so it faces the way the colossus faces (its +Z), and turns with it.
   const bar = ctx.spawn()
   Transform.create(bar, {
     parent: colossus,
     position: Vector3.add(COLOSSUS_POWER_CORE_POSITION, Vector3.create(0, POWER_CORE_BAR_HEIGHT_ABOVE, 0))
   })
-  Billboard.create(bar, { billboardMode: BillboardMode.BM_Y })
   green = makePlane(ctx, bar, POWER_CORE_BAR_GREEN)
   red = makePlane(ctx, bar, POWER_CORE_BAR_RED)
   updatePowerCoreBar()
@@ -62,25 +61,32 @@ function makePlane(ctx: StageContext<string>, parent: Entity, color: typeof POWE
   Transform.create(plane, { parent })
   MeshRenderer.setPlane(plane)
   Material.setBasicMaterial(plane, { diffuseColor: color })
+  VisibilityComponent.create(plane, { visible: false })
   return plane
 }
 
 /**
- * Size the two planes to the core's health: green on the left for the hits left, red on the right for the hits taken,
- * side by side (never overlapping, so nothing z-fights). Writes only when the health has changed.
+ * Size the two planes to the core's health: green on the left for the hits left, red on the right for the hits taken
+ * (as seen from in front of the colossus), side by side so nothing z-fights. Shown only once the core is damaged and
+ * until it is destroyed (then the colossus is gone too). Writes only when the health has changed.
  */
 function updatePowerCoreBar() {
   const health = getPowerCoreHealth()
   if (health === shownHealth || green === undefined || red === undefined) return
   shownHealth = health
+  const visible = health > 0 && health < POWER_CORE_MAX_HEALTH
+  VisibilityComponent.getMutable(green).visible = visible
+  VisibilityComponent.getMutable(red).visible = visible
+
   const greenWidth = (POWER_CORE_BAR_WIDTH * health) / POWER_CORE_MAX_HEALTH
   const redWidth = POWER_CORE_BAR_WIDTH - greenWidth
-  const left = -POWER_CORE_BAR_WIDTH / 2
+  // Facing the colossus from the front, the viewer looks along its -Z, so their left is the colossus's +X.
+  const viewerLeft = POWER_CORE_BAR_WIDTH / 2
   const g = Transform.getMutable(green)
-  g.position = Vector3.create(left + greenWidth / 2, 0, 0)
+  g.position = Vector3.create(viewerLeft - greenWidth / 2, 0, 0)
   g.scale = Vector3.create(greenWidth, POWER_CORE_BAR_HEIGHT, 1)
   const r = Transform.getMutable(red)
-  r.position = Vector3.create(left + greenWidth + redWidth / 2, 0, 0)
+  r.position = Vector3.create(viewerLeft - greenWidth - redWidth / 2, 0, 0)
   r.scale = Vector3.create(redWidth, POWER_CORE_BAR_HEIGHT, 1)
 }
 
