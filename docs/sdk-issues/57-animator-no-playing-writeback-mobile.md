@@ -55,5 +55,16 @@ Clips are now started through `playClip()`, which also starts a scene-side clock
 `playing` false or when its clock runs out, whichever comes first. The `playing` check stays in place for clients that
 do write it back.
 
+**Follow-on problem: restarting the same clip.** Because `playing` stays true on mobile, playing the same clip again
+(Walk straight after Walk in the Reveal sequence) wrote exactly the same Animator data as before. The SDK only sends
+an LWW component when its serialized bytes differ from the last ones it sent
+(`createGetCrdtMessagesForLww` in `@dcl/ecs` `lww-element-set-component-definition.js`), so the write was never
+sent. The second Walk stayed frozen while root motion slid the colossus forward. `playClip` now flips the restarted
+state's `weight` between unset and `1` (both full weight), so the data differs, the write is sent, and the client
+restarts the clip through its `shouldReset` path. Confirmed working on mobile on 2026-11-29 (commit 38ea35f).
+
+This wasn't in the report sent as #57. It follows directly from the missing write-back: on desktop `playing` is
+already false, so the restart write always differs.
+
 Once this is fixed, `clipClock.ts` and `COLOSSUS_CLIP_DURATIONS` can be removed, and `clipEnded` can go back to reading
-`playing` alone.
+`playing` alone. The weight flip in `playClip` can go at the same time.
