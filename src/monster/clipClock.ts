@@ -12,9 +12,21 @@ import { COLOSSUS_CLIP_DURATIONS } from './constants'
  * Once that's fixed, this can go and clipEnded can read `playing` alone.
  */
 
-/** Play `clip` on its own (Animator.playSingleAnimation) and start its clock. Use this instead of playSingleAnimation. */
+/**
+ * Play `clip` on its own (Animator.playSingleAnimation) and start its clock. Use this instead of playSingleAnimation.
+ *
+ * Restarting a clip whose state still says playing (always the case on mobile, e.g. Walk straight after Walk) would
+ * write the very same Animator bytes again, and the SDK sends nothing when the bytes are unchanged, so the clip would
+ * stay frozen on its last frame. Flipping that state's weight between unset and 1 (both full weight) makes the write
+ * differ, so it is sent and the engine restarts the clip (playSingleAnimation sets shouldReset).
+ */
 export function playClip(entity: Entity, clip: string) {
+  const restarting = Animator.getOrNull(entity)?.states.find((s) => s.clip === clip)?.playing === true
   Animator.playSingleAnimation(entity, clip)
+  if (restarting) {
+    const state = Animator.getMutable(entity).states.find((s) => s.clip === clip)
+    if (state) state.weight = state.weight === undefined ? 1 : undefined
+  }
   ClipClock.createOrReplace(entity, { clip, left: COLOSSUS_CLIP_DURATIONS[clip] ?? 0 })
 }
 
