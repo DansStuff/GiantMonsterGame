@@ -40,7 +40,7 @@ blender/<domain>/        Blender source files (.blend), same layout as models/; 
 scene.json               scene metadata (parcels, spawn points, permissions)
 ```
 
-The scene is **12x12 parcels (192 x 192 m)**. The spawn point is fixed at (96, 0, 20), near the south edge, facing the
+The scene is **12x15 parcels (192 x 240 m)**: 12 wide (x), 15 deep (z). The spawn point is fixed at (96, 0, 20), near the south edge, facing the
 centre. These values are mirrored in `src/core/constants.ts` (`SCENE_BOUNDS`, `SPAWN_POINT`): update both together.
 
 Rules:
