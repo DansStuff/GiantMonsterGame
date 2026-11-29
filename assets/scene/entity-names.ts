@@ -6,7 +6,6 @@
  */
 export enum EntityNames {
   Sand_Ground = "Sand Ground",
-  Standing_Stones = "Standing Stones",
   Sword = "Sword",
   Sword_Slab = "Sword Slab",
 } 
