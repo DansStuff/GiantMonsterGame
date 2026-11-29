@@ -7,6 +7,7 @@ import { onGameReset } from '../core'
 import { ColossusAnimSequence, RootMotion } from './components'
 import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotion'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
+import { resetPowerCore, setupPowerCore } from './powerCore'
 import {
   COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIPS,
@@ -22,17 +23,14 @@ import {
 } from './constants'
 
 export * from './constants'
+export { damagePowerCore, getPowerCoreHealth, getPowerCoreWorldPosition } from './powerCore'
 
 let colossus: Entity | undefined
 
 export function setupMonster() {
   colossus = engine.addEntity()
   Transform.create(colossus, { position: COLOSSUS_POSITION, rotation: COLOSSUS_ROTATION })
-  GltfContainer.create(colossus, {
-    src: COLOSSUS_MODEL,
-    visibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
-    invisibleMeshesCollisionMask: 0
-  })
+  showColossusModel(colossus)
   Animator.create(colossus, {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
     states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
@@ -53,12 +51,36 @@ export function setupMonster() {
   })
   engine.addSystem(rootMotionSystem, undefined, 'monster-root-motion')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
+  setupPowerCore(colossus)
   onGameReset(resetColossus)
 }
 
-/** Back to how it loads: at its start position, no sequence running, resting in the TPose. */
+function showColossusModel(entity: Entity) {
+  GltfContainer.createOrReplace(entity, {
+    src: COLOSSUS_MODEL,
+    visibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS,
+    invisibleMeshesCollisionMask: 0
+  })
+}
+
+/**
+ * Take the colossus's model (and with it its colliders) out of the scene, e.g. once its power core is destroyed.
+ * The entity, its Animator and anything parented to it stay. The game reset brings the model back.
+ * Placeholder until there is a destruction animation.
+ */
+export function removeColossusModel() {
+  if (colossus) GltfContainer.deleteFrom(colossus)
+}
+
+export function isColossusModelShown(): boolean {
+  return colossus !== undefined && GltfContainer.has(colossus)
+}
+
+/** Back to how it loads: model shown, power core at full health, at its start position, resting in the TPose. */
 function resetColossus() {
   if (!colossus) return
+  showColossusModel(colossus)
+  resetPowerCore()
   ColossusAnimSequence.deleteFrom(colossus)
   cancelRootMotion(colossus)
   const t = Transform.getMutable(colossus)

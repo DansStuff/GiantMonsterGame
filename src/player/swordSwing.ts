@@ -5,6 +5,8 @@ import { SWORD_SWING_DURATION, SWORD_SWING_EMOTE } from './constants'
 import { isSwordEquipped } from './sword'
 
 let cooldown = 0
+/** Called on every swing (see onSwordSwing). */
+const swingHandlers = new Set<() => void>()
 /** Whether the sword was already in hand last frame, so the E press that picks it up doesn't also swing it. */
 let wasEquipped = false
 
@@ -30,4 +32,14 @@ export function swordSwingSystem(dt: number) {
 
   cooldown = SWORD_SWING_DURATION
   void triggerSceneEmote({ src: SWORD_SWING_EMOTE, loop: false, mask: AvatarMask.AM_UPPER_BODY })
+  for (const handler of swingHandlers) handler()
+}
+
+/**
+ * Call `handler` each time the player starts a sword swing (the frame the swing emote is triggered), e.g. to test
+ * what the blade hits. Returns a function that unregisters it: call that from the stage's exit.
+ */
+export function onSwordSwing(handler: () => void): () => void {
+  swingHandlers.add(handler)
+  return () => swingHandlers.delete(handler)
 }

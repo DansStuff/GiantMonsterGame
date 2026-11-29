@@ -61,6 +61,27 @@ export const COLOSSUS_PINKY_TRIGGER_ROTATION = Quaternion.create(0.0377, -0.2099
 export const COLOSSUS_PINKY_TRIGGER_SCALE = Vector3.create(3.539, 9.232, 5.64)
 
 /**
+ * Centre of the power core (colossus_chest_core in sandstorm.blend, a 2 m block bone-parented to DEF-spine.003) with
+ * the fist raised: FistLift's last frame, the pose Fist Raised holds. In the colossus's local space, like
+ * COLOSSUS_PINKY_TRIGGER_POSITION, and converted the same way. Re-measure if the core moves or that pose changes.
+ */
+export const COLOSSUS_POWER_CORE_POSITION = Vector3.create(-0.279, 61.646, 0.672)
+
+/** Sword hits the power core takes before it is destroyed. */
+export const POWER_CORE_MAX_HEALTH = 3
+
+/**
+ * Played at the core on every hit: "Sc-fi Machine Power-Down" by astrand (Freesound 318782, CC0; see
+ * ATTRIBUTIONS.md), loudness-normalized and converted to Ogg. 4.8 s long, so hits can overlap: each hit plays on its
+ * own entity (POWER_CORE_HIT_VOICES of them, used in turn).
+ */
+export const POWER_CORE_HIT_SOUND = 'assets/audio/sfx/power_core_hit.ogg'
+export const POWER_CORE_HIT_VOLUME = 1
+export const POWER_CORE_HIT_VOICES = POWER_CORE_MAX_HEALTH
+/** Each hit's pitch is varied by up to this much either way (0.06 = 0.94 to 1.06), so repeats sound less mechanical. */
+export const POWER_CORE_HIT_PITCH_SPREAD = 0.06
+
+/**
  * Ground speed in m/s while the Walk clip plays (it walks in place; the scene moves it forward).
  * Measured from the Blender Walk: each planted foot slides 11.9 m back over its 77 grounded frames
  * at 24 fps (11.9 / 3.21 s). The clip slows almost to a stop around each footfall (a "moving hold")

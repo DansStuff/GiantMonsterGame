@@ -13,6 +13,13 @@ Note: `.dclignore` excludes `*.md`, so this file is not deployed. CC BY assets a
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Unmodified (file renamed only).
   Requested credit: "Fablefly Music".
 
+## Sound effects
+
+- `assets/audio/sfx/power_core_hit.ogg` — "Sc-fi Machine Power-Down" by astrand,
+  https://freesound.org/people/astrand/sounds/318782/, public domain
+  ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required. Modified: loudness-normalized
+  and converted from the Freesound HQ MP3 preview to Ogg Vorbis.
+
 ## Images
 
 - `assets/images/heart.png` — "Hearts" by Skoll, https://game-icons.net/1x1/skoll/hearts.html, licensed

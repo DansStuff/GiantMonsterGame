@@ -10,6 +10,7 @@ import { swordSwingSystem } from './swordSwing'
 export * from './constants'
 export { equipSword, isSwordEquipped } from './sword'
 export { damagePlayer, getPlayerHealth } from './health'
+export { onSwordSwing } from './swordSwing'
 
 export function setupPlayer() {
   resetPlayerHealth()
