@@ -51,13 +51,14 @@ export const COLOSSUS_FIST_SLAM_POINT = Vector3.create(8.6, 0, 57.22)
  * Box on top of the slamming (right) hand's pinky while the fist is down: a player inside it is standing on the pinky.
  * In the colossus's local space, like COLOSSUS_FIST_SLAM_POINT. Measured from "_pinkyTrigger" in
  * blender/stages/start/sandstorm.blend (a 1 m cube bone-parented to DEF-hand.R; its object scale is the box size) at
- * FistSlam's last frame. It holds still from the impact (frame 48) to that frame, and the hold keeps that pose.
+ * FistLift's first frame (the same pose as FistSlam's last frame: the fist holds still from FistSlam's impact, frame 48,
+ * until FistLift starts moving it).
  * Converted from Blender axes: position (-x, z, -y), scale (x, z, y), rotation mirrored to match.
- * Re-measure if the box is moved or FistSlam's impact pose changes.
+ * Re-measure if the box is moved or resized, or the fist-down pose changes.
  */
-export const COLOSSUS_PINKY_TRIGGER_POSITION = Vector3.create(7.329, 3.053, 59.977)
+export const COLOSSUS_PINKY_TRIGGER_POSITION = Vector3.create(7.793, 4.913, 58.62)
 export const COLOSSUS_PINKY_TRIGGER_ROTATION = Quaternion.create(0.0377, -0.2099, 0.0465, 0.9759)
-export const COLOSSUS_PINKY_TRIGGER_SCALE = Vector3.create(3.539, 2.266, 2.338)
+export const COLOSSUS_PINKY_TRIGGER_SCALE = Vector3.create(3.539, 9.232, 5.64)
 
 /**
  * Ground speed in m/s while the Walk clip plays (it walks in place; the scene moves it forward).

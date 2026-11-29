@@ -106,6 +106,30 @@ Custom models are made in Blender through the Blender MCP (see the `add-3d-model
   rings have inward-facing faces only); anything seen from both sides needs its faces duplicated with reversed winding.
 - Keep within the scene's triangle, material and texture budgets (see the `optimize-scene` skill).
 
+### Trigger boxes measured from Blender markers
+
+A `TriggerArea` that has to sit on part of the colossus (e.g. the pinky trigger, `src/stages/fistSlamming/pinkyTrigger.ts`)
+is placed by the user in Blender and measured from there:
+
+1. **Marker (user, in Blender):** a 1 m cube (mesh verts at ±0.5, so its *object scale* is the box size; never apply
+   scale) named `_<name>Trigger` so the exporter skips it, display Wire, in the `colossus` collection, bone-parented
+   (parent `rig`, parent type Bone) to the bone that carries that body part, e.g. `DEF-hand.R` for the hand,
+   `DEF-spine.003` for the torso. The user sizes and places it at the pose where the trigger matters and names that
+   clip and frame.
+2. **Measure (agent, Blender MCP):** set the rig's action and frame to that pose, then read the marker's transform
+   relative to the colossus root (the exported model's origin). Convert Blender axes to scene axes:
+   position (-x, z, -y), scale (x, z, y), rotation mirrored to match. Check the conversion against the existing
+   pinky constants before trusting new numbers.
+3. **Constants:** `COLOSSUS_<NAME>_TRIGGER_POSITION / _ROTATION / _SCALE` in `src/monster/constants.ts`, with a
+   comment naming the marker, bone, clip and frame so it can be re-measured if the marker or the pose changes.
+4. **Code:** an entity parented to the colossus entity (`getColossusEntity()`) with those values and
+   `TriggerArea.setBox(e, ColliderLayer.CL_PLAYER)`; under `DEBUG` also `MeshRenderer.setBox` with a see-through
+   material so the volume is visible.
+
+The box is **static in the colossus's space**: it does not follow the bone while a clip plays. It is only valid for a
+held pose, so gate it in code to the window when the pose holds (the pinky counts from FistSlam's impact until
+FistLift starts). A trigger that must track a moving bone needs another approach.
+
 ## Key constraints
 
 - Scenes are written in TypeScript using the SDK7 Entity Component System: entities are ids, components are pure data, and logic lives in systems added via `engine.addSystem()`.
