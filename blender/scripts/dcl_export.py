@@ -244,7 +244,9 @@ def export_all(context):
                     export_apply=True,
                     export_cameras=False,
                     export_lights=False,
-                    export_keep_originals=True,
+                    # .gltf: point at the textures where they are saved. A .glb must embed them: keeping the
+                    # originals there writes each image with both a uri and an embedded copy, which glTF forbids.
+                    export_keep_originals=not path.lower().endswith(".glb"),
                     # Rigged: every action as a clip, each over its own frame range, deform bones only.
                     export_animation_mode="ACTIONS" if rigs else "ACTIVE_ACTIONS",
                     export_def_bones=bool(rigs),
