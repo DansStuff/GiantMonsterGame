@@ -3,6 +3,7 @@ import ReactEcs, { UiEntity, ReactEcsRenderer, ScreenInsetArea } from '@dcl/sdk/
 import { StageHud } from './StageHud'
 import { IntroTitle } from './IntroTitle'
 import { HealthBar } from './HealthBar'
+import { DeathScreen } from './DeathScreen'
 import { engine } from '@dcl/sdk/ecs'
 
 export function setupUi() {
@@ -18,4 +19,6 @@ export function setupUi() {
   ReactEcsRenderer.addUiRenderer(engine.addEntity(), () => <HealthBar />, { screenInset: 'interactable' })
   // Debug panel on its own full-screen renderer (no inset), anchored middle-right.
   ReactEcsRenderer.addUiRenderer(engine.addEntity(), () => <StageHud />, { screenInset: 'none' })
+  // Death fade: full screen and in front of every other renderer.
+  ReactEcsRenderer.addUiRenderer(engine.addEntity(), () => <DeathScreen />, { screenInset: 'none', zIndex: 100 })
 }

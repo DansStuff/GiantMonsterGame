@@ -10,13 +10,16 @@ export interface State {
   /** Flags shown as buttons (debug); clicking one calls setFlag with its name. */
   flagButtons: string[]
   setFlag: (flag: string) => void
+  /** Debug actions shown as their own row of buttons (empty: no row). */
+  debugActions: { label: string; run: () => void }[]
 }
 
 export const state: State = {
   heading: '',
   flagsText: '',
   flagButtons: [],
-  setFlag: () => {}
+  setFlag: () => {},
+  debugActions: []
 }
 
 export function StageHud() {
@@ -34,7 +37,7 @@ export function StageHud() {
       <UiEntity
         uiTransform={{
           width: 460,
-          height: 252,
+          height: 304,
           margin: { right: 24 },
           flexDirection: 'column'
         }}
@@ -76,6 +79,20 @@ export function StageHud() {
                 fontSize={16}
                 variant="primary"
                 onMouseDown={() => state.setFlag(flag)}
+              />
+            ))}
+          </UiEntity>
+        )}
+        {state.debugActions.length > 0 && (
+          <UiEntity uiTransform={{ width: 460, height: 44, margin: { top: 8 }, flexDirection: 'row' }}>
+            {state.debugActions.map((action) => (
+              <Button
+                key={action.label}
+                uiTransform={{ height: 40, margin: { right: 8 }, padding: { left: 14, right: 14 } }}
+                value={action.label}
+                fontSize={16}
+                variant="secondary"
+                onMouseDown={() => action.run()}
               />
             ))}
           </UiEntity>

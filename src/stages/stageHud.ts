@@ -1,11 +1,14 @@
 import { engine } from '@dcl/sdk/ecs'
 import { DEBUG, gameState } from '../core'
+import { killPlayer } from '../player'
 import { state as hud } from '../ui/StageHud'
 import { getStageProgress, setCurrentStageFlag } from './stageManager'
 
 /** Drives the stage HUD text from the stage manager each frame. */
 export function registerStageHud() {
   hud.setFlag = setCurrentStageFlag
+  // Debug actions that don't depend on the stage.
+  hud.debugActions = DEBUG ? [{ label: 'Kill player', run: killPlayer }] : []
   engine.addSystem(() => {
     const progress = getStageProgress()
     if (!progress) {

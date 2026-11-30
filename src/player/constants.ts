@@ -18,8 +18,29 @@ export const SWORD_GRIP_ROTATION = Quaternion.multiply(
   Quaternion.fromEulerDegrees(0, 90, 0)
 )
 
-/** Hits the player can take; the last one sends them back to the start (see damagePlayer). */
+/** Hits the player can take; the last one kills them (see damagePlayer and death.ts). */
 export const PLAYER_MAX_HEALTH = 3
+
+/**
+ * Death: the built-in "Knock Out" emote (plays once; nothing to download), then a fade to black with "You Died",
+ * then the game reset behind the black screen, then a fade back in. Timings in seconds.
+ */
+export const DEATH_EMOTE = 'knockOut'
+/**
+ * From death until the fade to black starts. knockOut gets straight back up once it lands (about 1 s in, going by
+ * its preview), so the screen must be fully black by then: DEATH_FADE_DELAY + DEATH_FADE_SECONDS just past the
+ * landing. If the avatar is still seen rising, shorten these; if the fall is cut off, lengthen them.
+ */
+export const DEATH_FADE_DELAY = 0.5
+/** Fade to black. Eased in (opacity = t^DEATH_FADE_EASE_POWER), so the fall stays visible for most of it. */
+export const DEATH_FADE_SECONDS = 0.6
+export const DEATH_FADE_EASE_POWER = 2
+/** "You Died" fades in once the screen is black. */
+export const DEATH_TEXT_FADE_SECONDS = 0.6
+/** How long the black screen stays up (from fully black) before the reset. */
+export const DEATH_HOLD_SECONDS = 3
+/** Fade back in after the reset. */
+export const DEATH_RECOVER_SECONDS = 1
 
 /**
  * Sword swing: the "Sword Attack" clip from the Creator Hub Avatar Animations pack.
