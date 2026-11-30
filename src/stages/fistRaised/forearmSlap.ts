@@ -44,12 +44,7 @@ function impact() {
   const centre = colossusPointToWorld(COLOSSUS_FOREARM_SLAP_POINT)
   const player = Transform.getOrNull(engine.PlayerEntity)
   if (!centre || !player) return
-  const inside = playerInside(centre, player.position)
-  console.log(
-    `[forearmSlap] impact: ${inside ? 'HIT' : 'miss'}, player ${Vector3.distance(player.position, centre).toFixed(1)} m ` +
-      `from the centre (feet ${(player.position.y - centre.y).toFixed(1)} m above it, radius ${COLOSSUS_FOREARM_SLAP_RADIUS})`
-  )
-  if (!inside) return
+  if (!playerInside(centre, player.position)) return
   // Costs a heart. The last one resets the game instead: no knockback then, or it would fling them at the spawn.
   if (damagePlayer()) knockBack(centre, player.position)
 }
