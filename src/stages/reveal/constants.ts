@@ -1,16 +1,11 @@
 // Constants for the Reveal stage (positions, sizes, timings, asset paths).
-import { COLOSSUS_CLIP_RAISE_FIST, COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_WALK_TO_RAISE } from '../../monster'
+import { COLOSSUS_CLIP_RAISE_FIST, COLOSSUS_CLIP_WALK } from '../../monster'
 
 /**
- * The colossus walks in place twice as the stage starts, steps out of the walk and raises its fist, then holds
- * RaiseFist's last frame: the raised-fist pose Fist Slamming starts from.
+ * The colossus walks in place twice as the stage starts, then raises its fist straight out of the walk (Walk ends on
+ * RaiseFist's first pose) and holds RaiseFist's last frame: the raised-fist pose Fist Slamming starts from.
  */
-export const REVEAL_COLOSSUS_SEQUENCE = [
-  COLOSSUS_CLIP_WALK,
-  COLOSSUS_CLIP_WALK,
-  COLOSSUS_CLIP_WALK_TO_RAISE,
-  COLOSSUS_CLIP_RAISE_FIST
-]
+export const REVEAL_COLOSSUS_SEQUENCE = [COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_RAISE_FIST]
 
 /**
  * Reveal walks the colossus in only when entered from this stage (or when the fight starts at Reveal). Entered from

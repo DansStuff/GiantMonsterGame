@@ -22,10 +22,7 @@ import {
   COLOSSUS_POSITION,
   COLOSSUS_ROTATION,
   COLOSSUS_WALK_DISTANCE,
-  COLOSSUS_WALK_DURATION,
-  COLOSSUS_WALK_TO_RAISE_DISTANCE,
-  COLOSSUS_WALK_TO_RAISE_DURATION,
-  COLOSSUS_CLIP_WALK_TO_RAISE
+  COLOSSUS_WALK_DURATION
 } from './constants'
 
 export * from './constants'
@@ -42,16 +39,10 @@ export function setupMonster() {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
     states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
   })
-  // The walking clips are in place; root motion carries the colossus forward as each one plays.
+  // Walk is in place; root motion carries the colossus forward as it plays.
   RootMotion.create(colossus, {
     moves: [
-      { clip: COLOSSUS_CLIP_WALK, distance: COLOSSUS_WALK_DISTANCE, duration: COLOSSUS_WALK_DURATION, smooth: false },
-      {
-        clip: COLOSSUS_CLIP_WALK_TO_RAISE,
-        distance: COLOSSUS_WALK_TO_RAISE_DISTANCE,
-        duration: COLOSSUS_WALK_TO_RAISE_DURATION,
-        smooth: true
-      }
+      { clip: COLOSSUS_CLIP_WALK, distance: COLOSSUS_WALK_DISTANCE, duration: COLOSSUS_WALK_DURATION, smooth: false }
     ],
     current: -1,
     elapsed: 0

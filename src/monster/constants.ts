@@ -16,11 +16,16 @@ export const COLOSSUS_ROTATION = Quaternion.fromEulerDegrees(0, 180, 0)
 
 /** Animation clip names in the .glb (the Blender action names). */
 export const COLOSSUS_CLIP_TPOSE = 'TPose'
-/** Subtle side-to-side weight sway loop (72 frames, 3 s) that starts and ends on Walk's last frame. */
+/**
+ * Subtle side-to-side weight sway loop (72 frames, 3 s), currently unused. It starts and ends on Walk's old last frame
+ * (left foot forward), from before Walk was re-phased, so it no longer joins onto Walk without a jump.
+ */
 export const COLOSSUS_CLIP_IDLE = 'Idle'
+/**
+ * Two-step walk cycle in place (see COLOSSUS_WALK_SPEED). It starts and ends on RaiseFist's first pose: right foot
+ * planted forward, left foot at the back just as it lifts. So it loops onto itself and RaiseFist follows it directly.
+ */
 export const COLOSSUS_CLIP_WALK = 'Walk'
-/** Carries the colossus from Walk's last frame to RaiseFist's first frame. */
-export const COLOSSUS_CLIP_WALK_TO_RAISE = 'WalkToRaise'
 export const COLOSSUS_CLIP_RAISE_FIST = 'RaiseFist'
 export const COLOSSUS_CLIP_FIST_SLAM = 'FistSlam'
 export const COLOSSUS_CLIP_FIST_LIFT = 'FistLift'
@@ -47,7 +52,6 @@ export const COLOSSUS_CLIPS = [
   COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIP_WALK,
   COLOSSUS_CLIP_IDLE,
-  COLOSSUS_CLIP_WALK_TO_RAISE,
   COLOSSUS_CLIP_RAISE_FIST,
   COLOSSUS_CLIP_FIST_SLAM,
   COLOSSUS_CLIP_FIST_LIFT,
@@ -64,7 +68,6 @@ export const COLOSSUS_CLIP_DURATIONS: Record<string, number> = {
   [COLOSSUS_CLIP_TPOSE]: 1 / 24,
   [COLOSSUS_CLIP_WALK]: 121 / 24,
   [COLOSSUS_CLIP_IDLE]: 73 / 24,
-  [COLOSSUS_CLIP_WALK_TO_RAISE]: 27 / 24,
   [COLOSSUS_CLIP_RAISE_FIST]: 72 / 24,
   [COLOSSUS_CLIP_FIST_SLAM]: 72 / 24,
   [COLOSSUS_CLIP_FIST_LIFT]: 63 / 24,
@@ -87,8 +90,8 @@ export const COLOSSUS_FOREARM_SLAP_RADIUS = 4.948
  * model's own space in the scene (+Z is its front, +X its right). Measured in Blender, where it is at x -8.6: the
  * glTF loader mirrors X into the scene's left-handed space, so it is +8.6 here. Re-measure if FistSlam's impact pose changes.
  * FIST_RING_CENTER (src/stages/constants.ts) sits on this point for where the colossus stands once it has walked
- * Reveal's two Walks and its WalkToRaise (rotated 180 degrees, so both signs flip):
- * (96 - 8.6, 0, 216 - 2 x COLOSSUS_WALK_DISTANCE - COLOSSUS_WALK_TO_RAISE_DISTANCE - 57.22) = (87.4, 0, 109.58).
+ * Reveal's two Walks (rotated 180 degrees, so both signs flip):
+ * (96 - 8.6, 0, 216 - 2 x COLOSSUS_WALK_DISTANCE - 57.22) = (87.4, 0, 121.58).
  * Move it if any of those change.
  */
 export const COLOSSUS_FIST_SLAM_POINT = Vector3.create(8.6, 0, 57.22)
@@ -156,11 +159,3 @@ export const COLOSSUS_WALK_SPEED = 3.72
 export const COLOSSUS_WALK_DURATION = 120 / 24
 /** Ground covered by one Walk cycle: 18.6 m. */
 export const COLOSSUS_WALK_DISTANCE = COLOSSUS_WALK_SPEED * COLOSSUS_WALK_DURATION
-
-/**
- * WalkToRaise (frames 1-27 at 24 fps) plants the left foot and slides it 12 m back, easing in and out (smoothstep),
- * while the right foot steps forward. Root motion moves the colossus forward the same 12 m along the same curve so the
- * planted foot stays put. Measured from foot_ik.L in Blender; re-measure if the clip changes.
- */
-export const COLOSSUS_WALK_TO_RAISE_DURATION = 26 / 24
-export const COLOSSUS_WALK_TO_RAISE_DISTANCE = 12

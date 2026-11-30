@@ -5,7 +5,7 @@ export const START_AT: string | undefined = undefined
  * Centre of the fist ring: under the colossus's fist when it slams, for where it stands after Reveal's walks
  * (see COLOSSUS_FIST_SLAM_POINT, which shows the sum). Move it if the colossus's start, walks or impact pose change.
  */
-export const FIST_RING_CENTER = { x: 87.4, y: 0, z: 109.58 }
+export const FIST_RING_CENTER = { x: 87.4, y: 0, z: 121.58 }
 /**
  * The dashed ring model (collection "fistRing" in blender/stages/start/sandstorm.blend): 36 emissive yellow dashes on a
  * 22 m radius, twice the Start stage's inner sandstorm wall. Origin at its centre, on the ground.
