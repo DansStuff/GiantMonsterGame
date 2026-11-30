@@ -219,5 +219,8 @@
     "ALLOW_TO_MOVE_PLAYER_INSIDE_SCENE"
   ],
   "featureToggles": {},
-  "landscapeTerrain": false
+  "landscapeTerrain": false,
+  "skyboxConfig": {
+    "fixedTime": 26460
+  }
 }

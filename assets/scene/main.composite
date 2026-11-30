@@ -120,6 +120,27 @@
             },
             "parent": 514
           }
+        },
+        "516": {
+          "json": {
+            "position": {
+              "x": 96,
+              "y": 0,
+              "z": 120
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "parent": 0
+          }
         }
       }
     },
@@ -152,6 +173,13 @@
             "visibleMeshesCollisionMask": 1,
             "invisibleMeshesCollisionMask": 0
           }
+        },
+        "516": {
+          "json": {
+            "src": "assets/models/stages/start/arenaRocks.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 3
+          }
         }
       }
     },
@@ -181,6 +209,11 @@
         "515": {
           "json": {
             "value": "Sword"
+          }
+        },
+        "516": {
+          "json": {
+            "value": "Arena Rocks"
           }
         }
       }
@@ -261,7 +294,8 @@
                 "open": true,
                 "children": [
                   512,
-                  514
+                  514,
+                  516
                 ]
               },
               {
@@ -285,6 +319,10 @@
               },
               {
                 "entity": 515,
+                "children": []
+              },
+              {
+                "entity": 516,
                 "children": []
               }
             ]
@@ -316,6 +354,9 @@
           "json": {}
         },
         "515": {
+          "json": {}
+        },
+        "516": {
           "json": {}
         }
       }
@@ -1444,7 +1485,9 @@
                 }
               }
             ],
-            "skyboxConfig": {},
+            "skyboxConfig": {
+              "fixedTime": 26460
+            },
             "creator": "",
             "disableNearbyVoiceChat": false,
             "hideLandscapeTerrain": true,

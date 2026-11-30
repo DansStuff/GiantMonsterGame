@@ -13,3 +13,10 @@ export const SCENE_CENTER = Vector3.create(96, 0, 120)
 
 /** Enables developer shortcuts (e.g. skip stage). Turn off before deploying. */
 export const DEBUG = true
+
+/**
+ * Fixed time of day, in seconds after midnight: 7:21 AM (7 * 3600 + 21 * 60). The day/night cycle is off.
+ * Also set as skyboxConfig.fixedTime in scene.json (and the Creator Hub's scene settings in main.composite); setupCore
+ * sets it again in code because the mobile app was seen ignoring the scene.json value. Change all three together.
+ */
+export const SCENE_TIME_OF_DAY = 26460
