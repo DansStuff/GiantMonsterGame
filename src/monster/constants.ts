@@ -120,6 +120,14 @@ export const COLOSSUS_EYE_BOX_ROTATION = Quaternion.create(0.0127, -0.0385, 0.99
 export const COLOSSUS_EYE_BOX_SCALE = Vector3.create(3.946, 3.946, 3.946)
 
 /**
+ * Paths of the eye and the power core inside colossus.glb, for hiding them (hideColossusPart): each part is
+ * bone-parented in Blender, so it sits under its bone's chain of deform bones. Update if the bones or names change;
+ * a wrong path makes the Explorer log the model's whole node tree.
+ */
+export const COLOSSUS_EYE_NODE = 'rig/DEF-spine/DEF-spine.001/DEF-spine.002/DEF-spine.003/DEF-spine.006/colossus_eye'
+export const COLOSSUS_POWER_CORE_NODE = 'rig/DEF-spine/DEF-spine.001/DEF-spine.002/DEF-spine.003/colossus_chest_core'
+
+/**
  * Centre of the power core (colossus_chest_core in sandstorm.blend, a 2 m block bone-parented to DEF-spine.003) with
  * the fist raised: FistLift's last frame, the pose Fist Raised holds. In the colossus's local space, like
  * COLOSSUS_PINKY_TRIGGER_POSITION, and converted the same way. Re-measure if the core moves or that pose changes.

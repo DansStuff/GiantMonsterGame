@@ -3,14 +3,16 @@ import {
   COLOSSUS_CLIP_DEATH,
   COLOSSUS_DEATH_CHEST_IMPACT_TIME,
   COLOSSUS_DEATH_KNEES_IMPACT_TIME,
+  COLOSSUS_POWER_CORE_NODE,
   finishColossusClip,
   getColossusClipTime,
+  hideColossusPart,
   playColossusHandImpact,
   playColossusSequence
 } from '../../monster'
 
 /**
- * The colossus's death once its power core is destroyed: the clip under way plays out (every Fist Raised clip ends on
+ * The colossus's death once its power core is destroyed: the core's model is hidden straight away, then the clip under way plays out (every Fist Raised clip ends on
  * FistLift's last frame, where Death starts), then Death plays once, with the stone thud as the knees and then the
  * chest hit the ground. Timed from the clip's own clock, like the forearm slap.
  */
@@ -27,7 +29,10 @@ export function setupColossusDeath() {
 
 /** Call every frame once the core is destroyed. Returns true once the colossus lies dead (Death has played out). */
 export function updateColossusDeath(): boolean {
-  if (phase === 'idle') phase = 'finishing'
+  if (phase === 'idle') {
+    hideColossusPart(COLOSSUS_POWER_CORE_NODE)
+    phase = 'finishing'
+  }
   if (phase === 'finishing') {
     if (!finishColossusClip()) return false
     playColossusSequence([COLOSSUS_CLIP_DEATH])

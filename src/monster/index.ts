@@ -1,7 +1,16 @@
 // Monster domain: the stone colossus's spawning, behaviour, animation and health.
 // Model: assets/models/colossus/colossus.glb (Blender source: colossus collection in blender/stages/start/sandstorm.blend).
 
-import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
+import {
+  engine,
+  Entity,
+  Transform,
+  GltfContainer,
+  GltfNodeModifiers,
+  ColliderLayer,
+  Animator,
+  MaterialTransparencyMode
+} from '@dcl/sdk/ecs'
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { onGameReset } from '../core'
 import { ClipClock, ColossusAnimSequence, RootMotion } from './components'
@@ -18,6 +27,7 @@ import {
   COLOSSUS_HAND_IMPACT_VOLUME,
   COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
+  COLOSSUS_EYE_NODE,
   COLOSSUS_MODEL,
   COLOSSUS_POSITION,
   COLOSSUS_ROTATION,
@@ -83,6 +93,7 @@ export function isColossusModelShown(): boolean {
 function resetColossus() {
   if (!colossus) return
   showColossusModel(colossus)
+  GltfNodeModifiers.deleteFrom(colossus)
   resetPowerCore()
   ColossusAnimSequence.deleteFrom(colossus)
   cancelRootMotion(colossus)
@@ -90,6 +101,37 @@ function resetColossus() {
   t.position = Vector3.clone(COLOSSUS_POSITION)
   t.rotation = Quaternion.create(COLOSSUS_ROTATION.x, COLOSSUS_ROTATION.y, COLOSSUS_ROTATION.z, COLOSSUS_ROTATION.w)
   playClip(colossus, COLOSSUS_CLIP_TPOSE)
+}
+
+/**
+ * Make one part of the colossus's model invisible (`path` is its node path in the GLB, e.g. COLOSSUS_EYE_NODE): a
+ * fully transparent material override, casting no shadow. There is no way to remove a node from a loaded model, so it
+ * stays there (and keeps its collider). Hidden parts add up; the game reset shows them all again.
+ */
+export function hideColossusPart(path: string) {
+  if (!colossus) return
+  const modifiers = GltfNodeModifiers.getOrNull(colossus)?.modifiers ?? []
+  if (modifiers.some((m) => m.path === path)) return
+  GltfNodeModifiers.createOrReplace(colossus, {
+    modifiers: [
+      ...modifiers,
+      {
+        path,
+        castShadows: false,
+        material: {
+          material: {
+            $case: 'pbr',
+            pbr: { albedoColor: { r: 1, g: 1, b: 1, a: 0 }, transparencyMode: MaterialTransparencyMode.MTM_ALPHA_BLEND }
+          }
+        }
+      }
+    ]
+  })
+}
+
+/** Hide the colossus's eye (the player has claimed it). */
+export function hideColossusEye() {
+  hideColossusPart(COLOSSUS_EYE_NODE)
 }
 
 /**
