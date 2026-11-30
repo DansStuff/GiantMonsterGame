@@ -31,6 +31,16 @@ export const COLOSSUS_CLIP_FIST_LIFT = 'FistLift'
  * core (on the chest) and the right arm the player stands on stay exactly where FistLift left them.
  */
 export const COLOSSUS_CLIP_FOREARM_SLAP = 'ForearmSlap'
+/**
+ * Played once when the power core is destroyed (216 frames, 9 s): starts on FistLift's last frame. The colossus sinks
+ * to its knees, starting slowly and speeding up until they hit the ground on frame 90; its body follows through once
+ * and eases back, then it falls forward onto its chest the same way, fastest as the chest lands on frame 180, bounces
+ * once and settles still by the last frame.
+ */
+export const COLOSSUS_CLIP_DEATH = 'Death'
+/** Seconds into Death when the knees hit the ground (frame 90) and when the chest does (frame 180), at 24 fps. */
+export const COLOSSUS_DEATH_KNEES_IMPACT_TIME = (90 - 1) / 24
+export const COLOSSUS_DEATH_CHEST_IMPACT_TIME = (180 - 1) / 24
 
 /** Every clip the Animator knows. All play once (non-looping); a clip must be listed here to be played. */
 export const COLOSSUS_CLIPS = [
@@ -41,7 +51,8 @@ export const COLOSSUS_CLIPS = [
   COLOSSUS_CLIP_RAISE_FIST,
   COLOSSUS_CLIP_FIST_SLAM,
   COLOSSUS_CLIP_FIST_LIFT,
-  COLOSSUS_CLIP_FOREARM_SLAP
+  COLOSSUS_CLIP_FOREARM_SLAP,
+  COLOSSUS_CLIP_DEATH
 ]
 
 /**
@@ -57,7 +68,8 @@ export const COLOSSUS_CLIP_DURATIONS: Record<string, number> = {
   [COLOSSUS_CLIP_RAISE_FIST]: 72 / 24,
   [COLOSSUS_CLIP_FIST_SLAM]: 72 / 24,
   [COLOSSUS_CLIP_FIST_LIFT]: 63 / 24,
-  [COLOSSUS_CLIP_FOREARM_SLAP]: 96 / 24
+  [COLOSSUS_CLIP_FOREARM_SLAP]: 96 / 24,
+  [COLOSSUS_CLIP_DEATH]: 216 / 24
 }
 
 /**
@@ -105,15 +117,32 @@ export const COLOSSUS_POWER_CORE_POSITION = Vector3.create(-0.228, 61.488, 1.729
 export const POWER_CORE_MAX_HEALTH = 3
 
 /**
- * Played on every hit, globally (same volume anywhere): "Sc-fi Machine Power-Down" by astrand (Freesound 318782, CC0; see
- * ATTRIBUTIONS.md), loudness-normalized and converted to Ogg. 4.8 s long, so hits can overlap: each hit plays on its
- * own entity (POWER_CORE_HIT_VOICES of them, used in turn).
+ * Played on every hit, globally (same volume anywhere): a metallic impact, "Heavy Metal Impact 2" by magnuswaker
+ * (Freesound 614063, CC0; see ATTRIBUTIONS.md), trimmed to 0.95 s and compressed/limited to about -12 LUFS. Hits can
+ * overlap, so it has a voice per hit.
  */
 export const POWER_CORE_HIT_SOUND = 'assets/audio/sfx/power_core_hit.ogg'
 export const POWER_CORE_HIT_VOLUME = 1
 export const POWER_CORE_HIT_VOICES = POWER_CORE_MAX_HEALTH
 /** Each hit's pitch is varied by up to this much either way (0.06 = 0.94 to 1.06), so repeats sound less mechanical. */
 export const POWER_CORE_HIT_PITCH_SPREAD = 0.06
+/**
+ * Played globally when the last hit destroys the core, on top of that hit's sound: "Sc-fi Machine Power-Down" by
+ * astrand (Freesound 318782, CC0; see ATTRIBUTIONS.md). 4.8 s long.
+ */
+export const POWER_CORE_DESTROYED_SOUND = 'assets/audio/sfx/power_core_power_down.ogg'
+export const POWER_CORE_DESTROYED_VOLUME = 1
+
+/**
+ * The colossus's hand hitting stone: the fist slamming the ground (FistSlam) and the palm slapping the forearm
+ * (ForearmSlap). Played globally at the impact. A deep stone thud built from "Concrete SMASH" by magnuswaker
+ * (Freesound 522098) slowed to 70%, with "One Heavy Thud" by AVstudent (Freesound 732783) slowed to 80% underneath,
+ * low-passed, then compressed/limited to about -14 LUFS (both CC0; see ATTRIBUTIONS.md). 1.6 s long; its loudest point
+ * is about 80 ms in. Already at full volume: to make it louder still, the file has to be re-mastered.
+ */
+export const COLOSSUS_HAND_IMPACT_SOUND = 'assets/audio/sfx/stone_thud.ogg'
+export const COLOSSUS_HAND_IMPACT_VOLUME = 1
+export const COLOSSUS_HAND_IMPACT_PITCH_SPREAD = 0.05
 
 /**
  * Ground speed in m/s while the Walk clip plays (it walks in place; the scene moves it forward).

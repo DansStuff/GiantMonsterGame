@@ -15,10 +15,20 @@ Note: `.dclignore` excludes `*.md`, so this file is not deployed. CC BY assets a
 
 ## Sound effects
 
-- `assets/audio/sfx/power_core_hit.ogg` — "Sc-fi Machine Power-Down" by astrand,
+- `assets/audio/sfx/power_core_power_down.ogg` — "Sc-fi Machine Power-Down" by astrand,
   https://freesound.org/people/astrand/sounds/318782/, public domain
   ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required. Modified: loudness-normalized
   and converted from the Freesound HQ MP3 preview to Ogg Vorbis.
+- `assets/audio/sfx/power_core_hit.ogg` — "Heavy Metal Impact 2" by magnuswaker,
+  https://freesound.org/people/magnuswaker/sounds/614063/, public domain
+  ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required. Modified: trimmed to 0.95 s
+  with a short fade-out, compressed and limited (louder), and converted from the Freesound HQ MP3 preview to Ogg Vorbis.
+- `assets/audio/sfx/stone_thud.ogg` — built from two sounds, both public domain
+  ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required:
+  "Concrete SMASH" by magnuswaker, https://freesound.org/people/magnuswaker/sounds/522098/, slowed to 70%; and
+  "One Heavy Thud" by AVstudent, https://freesound.org/people/AVstudent/sounds/732783/, trimmed to its onset and
+  slowed to 80%, mixed underneath. Modified: layered, low-passed at 3.2 kHz, bass lifted, faded out,
+  compressed and limited (louder), and converted from the Freesound HQ MP3 previews to Ogg Vorbis.
 
 ## Images
 

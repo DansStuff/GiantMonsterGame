@@ -1,0 +1,46 @@
+import {
+  colossusSequenceDone,
+  COLOSSUS_CLIP_DEATH,
+  COLOSSUS_DEATH_CHEST_IMPACT_TIME,
+  COLOSSUS_DEATH_KNEES_IMPACT_TIME,
+  finishColossusClip,
+  getColossusClipTime,
+  playColossusHandImpact,
+  playColossusSequence
+} from '../../monster'
+
+/**
+ * The colossus's death once its power core is destroyed: the clip under way plays out (every Fist Raised clip ends on
+ * FistLift's last frame, where Death starts), then Death plays once, with the stone thud as the knees and then the
+ * chest hit the ground. Timed from the clip's own clock, like the forearm slap.
+ */
+type Phase = 'idle' | 'finishing' | 'dying' | 'dead'
+let phase: Phase = 'idle'
+/** Seconds into Death at the last update, or -1 before it starts. */
+let lastTime = -1
+
+/** Call from the stage's enter. */
+export function setupColossusDeath() {
+  phase = 'idle'
+  lastTime = -1
+}
+
+/** Call every frame once the core is destroyed. Returns true once the colossus lies dead (Death has played out). */
+export function updateColossusDeath(): boolean {
+  if (phase === 'idle') phase = 'finishing'
+  if (phase === 'finishing') {
+    if (!finishColossusClip()) return false
+    playColossusSequence([COLOSSUS_CLIP_DEATH])
+    phase = 'dying'
+    lastTime = -1
+  }
+  if (phase === 'dying') {
+    const time = getColossusClipTime(COLOSSUS_CLIP_DEATH)
+    for (const at of [COLOSSUS_DEATH_KNEES_IMPACT_TIME, COLOSSUS_DEATH_CHEST_IMPACT_TIME]) {
+      if (lastTime < at && time >= at) playColossusHandImpact()
+    }
+    lastTime = time
+    if (colossusSequenceDone()) phase = 'dead'
+  }
+  return phase === 'dead'
+}

@@ -9,9 +9,13 @@ import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotio
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import { clipEnded, playClip } from './clipClock'
 import { resetPowerCore, setupPowerCore } from './powerCore'
+import { createOneShot } from '../audio/oneShot'
 import {
   COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIP_DURATIONS,
+  COLOSSUS_HAND_IMPACT_PITCH_SPREAD,
+  COLOSSUS_HAND_IMPACT_SOUND,
+  COLOSSUS_HAND_IMPACT_VOLUME,
   COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
   COLOSSUS_MODEL,
@@ -28,6 +32,7 @@ export * from './constants'
 export { damagePowerCore, getPowerCoreHealth, getPowerCoreWorldPosition } from './powerCore'
 
 let colossus: Entity | undefined
+let playHandImpactSound = () => {}
 
 export function setupMonster() {
   colossus = engine.addEntity()
@@ -54,6 +59,11 @@ export function setupMonster() {
   engine.addSystem(rootMotionSystem, undefined, 'monster-root-motion')
   engine.addSystem(colossusAnimSequenceSystem, undefined, 'monster-colossus-anim-sequence')
   setupPowerCore(colossus)
+  playHandImpactSound = createOneShot(COLOSSUS_HAND_IMPACT_SOUND, {
+    volume: COLOSSUS_HAND_IMPACT_VOLUME,
+    voices: 2,
+    pitchSpread: COLOSSUS_HAND_IMPACT_PITCH_SPREAD
+  })
   onGameReset(resetColossus)
 }
 
@@ -165,6 +175,14 @@ export function colossusPointToWorld(local: Vector3): Vector3 | undefined {
   if (!colossus) return undefined
   const t = Transform.get(colossus)
   return Vector3.add(t.position, Vector3.rotate(Vector3.multiply(local, t.scale), t.rotation))
+}
+
+/**
+ * The deep stone thud of the colossus hitting stone (global): its hand landing (FistSlam, ForearmSlap) or its knees and
+ * chest hitting the ground (Death). Call at the impact moment.
+ */
+export function playColossusHandImpact() {
+  playHandImpactSound()
 }
 
 /** The colossus's entity, to parent things that move with it (undefined before setupMonster). */

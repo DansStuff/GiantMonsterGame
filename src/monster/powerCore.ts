@@ -1,7 +1,10 @@
-import { AudioSource, engine, Entity, Transform } from '@dcl/sdk/ecs'
+import { Entity, Transform } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
+import { createOneShot } from '../audio/oneShot'
 import {
   COLOSSUS_POWER_CORE_POSITION,
+  POWER_CORE_DESTROYED_SOUND,
+  POWER_CORE_DESTROYED_VOLUME,
   POWER_CORE_HIT_PITCH_SPREAD,
   POWER_CORE_HIT_SOUND,
   POWER_CORE_HIT_VOICES,
@@ -10,30 +13,24 @@ import {
 } from './constants'
 
 /**
- * The colossus's power core: how many sword hits it has left, and the sound each hit makes. Stages decide when it can
- * be hit (damagePowerCore); the game reset puts it back to full (resetPowerCore, from the monster's reset).
+ * The colossus's power core: how many sword hits it has left, and its sounds (a metallic hit on every hit, plus a
+ * power-down when it is destroyed; both global). Stages decide when it can be hit (damagePowerCore); the game reset
+ * puts it back to full (resetPowerCore, from the monster's reset).
  */
 let health = POWER_CORE_MAX_HEALTH
 let colossus: Entity | undefined
-const voices: Entity[] = []
-let nextVoice = 0
+let playHitSound = () => {}
+let playDestroyedSound = () => {}
 
-/** Call once from setupMonster: creates the hit sound voices. */
+/** Call once from setupMonster: creates the sounds. */
 export function setupPowerCore(colossusEntity: Entity) {
   colossus = colossusEntity
-  for (let i = 0; i < POWER_CORE_HIT_VOICES; i++) {
-    const voice = engine.addEntity()
-    Transform.create(voice, {})
-    // Global (not positional): the same volume wherever the player is. The Transform is still required for it to play.
-    AudioSource.create(voice, {
-      audioClipUrl: POWER_CORE_HIT_SOUND,
-      playing: false,
-      loop: false,
-      volume: POWER_CORE_HIT_VOLUME,
-      global: true
-    })
-    voices.push(voice)
-  }
+  playHitSound = createOneShot(POWER_CORE_HIT_SOUND, {
+    volume: POWER_CORE_HIT_VOLUME,
+    voices: POWER_CORE_HIT_VOICES,
+    pitchSpread: POWER_CORE_HIT_PITCH_SPREAD
+  })
+  playDestroyedSound = createOneShot(POWER_CORE_DESTROYED_SOUND, { volume: POWER_CORE_DESTROYED_VOLUME })
   health = POWER_CORE_MAX_HEALTH
 }
 
@@ -42,14 +39,16 @@ export function getPowerCoreHealth(): number {
 }
 
 /**
- * Take one sword hit, with its sound. Returns true if this hit destroyed the core. Hits on an already destroyed core
- * are ignored (and return false).
+ * Take one sword hit, with its sound (and the power-down too if it is the last). Returns true if this hit destroyed
+ * the core. Hits on an already destroyed core are ignored (and return false).
  */
 export function damagePowerCore(): boolean {
   if (health <= 0) return false
   health -= 1
   playHitSound()
-  return health === 0
+  if (health > 0) return false
+  playDestroyedSound()
+  return true
 }
 
 export function resetPowerCore() {
@@ -64,12 +63,4 @@ export function getPowerCoreWorldPosition(): Vector3 | undefined {
   if (!colossus) return undefined
   const t = Transform.get(colossus)
   return Vector3.add(t.position, Vector3.rotate(Vector3.multiply(COLOSSUS_POWER_CORE_POSITION, t.scale), t.rotation))
-}
-
-function playHitSound() {
-  const voice = voices[nextVoice]
-  if (voice === undefined) return
-  nextVoice = (nextVoice + 1) % voices.length
-  AudioSource.getMutable(voice).pitch = 1 + (Math.random() * 2 - 1) * POWER_CORE_HIT_PITCH_SPREAD
-  AudioSource.playSound(voice, POWER_CORE_HIT_SOUND)
 }

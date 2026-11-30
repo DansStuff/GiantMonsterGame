@@ -6,7 +6,8 @@ import {
   COLOSSUS_FOREARM_SLAP_RADIUS,
   colossusPointToWorld,
   getColossusClipTime,
-  getColossusEntity
+  getColossusEntity,
+  playColossusHandImpact
 } from '../../monster'
 import { damagePlayer } from '../../player'
 import {
@@ -19,7 +20,7 @@ import {
 /**
  * Each time ForearmSlap's hand lands on the right forearm, a player inside the slap sphere (COLOSSUS_FOREARM_SLAP_POINT,
  * COLOSSUS_FOREARM_SLAP_RADIUS: "_forearmRef" in the .blend) takes a heart of damage and is knocked back, away from
- * the sphere's centre.
+ * the sphere's centre. Every impact plays the colossus's stone thud (global), hit or miss.
  * The impact is timed from the clip's own clock (getColossusClipTime), not from watching it start playing: ForearmSlap
  * loops straight back into itself, and the restart happens in the same tick it ends, so it never reads as stopped.
  */
@@ -41,6 +42,7 @@ export function updateForearmSlap() {
 }
 
 function impact() {
+  playColossusHandImpact()
   const centre = colossusPointToWorld(COLOSSUS_FOREARM_SLAP_POINT)
   const player = Transform.getOrNull(engine.PlayerEntity)
   if (!centre || !player) return

@@ -10,7 +10,7 @@ import {
   VisibilityComponent
 } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
-import { COLOSSUS_CLIP_FIST_SLAM, isColossusClipPlaying } from '../../monster'
+import { COLOSSUS_CLIP_FIST_SLAM, isColossusClipPlaying, playColossusHandImpact } from '../../monster'
 import { damagePlayer } from '../../player'
 import { FIST_RING_CENTER, FIST_RING_RADIUS } from '../constants'
 import { StageContext } from '../types'
@@ -115,7 +115,10 @@ export function updateShockwave(dt: number) {
 
   if (untilImpact >= 0) {
     untilImpact -= dt
-    if (untilImpact < 0) startWave()
+    if (untilImpact < 0) {
+      playColossusHandImpact()
+      startWave()
+    }
   }
 
   if (waveAge < 0) return
