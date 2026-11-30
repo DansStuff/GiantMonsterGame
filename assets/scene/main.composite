@@ -141,6 +141,867 @@
             },
             "parent": 0
           }
+        },
+        "517": {
+          "json": {
+            "position": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "parent": 0
+          }
+        },
+        "518": {
+          "json": {
+            "position": {
+              "x": 89.1219,
+              "y": 0.7714,
+              "z": 59.8021
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.4335,
+              "y": -0.1144,
+              "z": -0.8938,
+              "w": -0.0019
+            },
+            "parent": 517
+          }
+        },
+        "519": {
+          "json": {
+            "position": {
+              "x": 107.4719,
+              "y": 0.8025,
+              "z": 81.6743
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.4792,
+              "y": -0.0171,
+              "z": -0.8681,
+              "w": 0.1287
+            },
+            "parent": 517
+          }
+        },
+        "520": {
+          "json": {
+            "position": {
+              "x": 115.4513,
+              "y": 0.8925,
+              "z": 63.4841
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.9731,
+              "y": 0.0297,
+              "z": -0.2243,
+              "w": -0.0437
+            },
+            "parent": 517
+          }
+        },
+        "521": {
+          "json": {
+            "position": {
+              "x": 96.6853,
+              "y": 0.8244,
+              "z": 62.3524
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.2687,
+              "y": -0.0711,
+              "z": -0.9451,
+              "w": -0.1719
+            },
+            "parent": 517
+          }
+        },
+        "522": {
+          "json": {
+            "position": {
+              "x": 83.9896,
+              "y": 0.858,
+              "z": 54.6525
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.6805,
+              "y": -0.0895,
+              "z": -0.7045,
+              "w": 0.1807
+            },
+            "parent": 517
+          }
+        },
+        "523": {
+          "json": {
+            "position": {
+              "x": 102.1603,
+              "y": 0.8734,
+              "z": 81.9157
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.6527,
+              "y": 0.0516,
+              "z": -0.7549,
+              "w": -0.039
+            },
+            "parent": 517
+          }
+        },
+        "524": {
+          "json": {
+            "position": {
+              "x": 96.5411,
+              "y": 0.6612,
+              "z": 69.4313
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.2195,
+              "y": -0.1322,
+              "z": -0.9665,
+              "w": 0.0172
+            },
+            "parent": 517
+          }
+        },
+        "525": {
+          "json": {
+            "position": {
+              "x": 69.0656,
+              "y": 0.911,
+              "z": 93.5572
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.8752,
+              "y": 0.052,
+              "z": -0.4798,
+              "w": 0.0326
+            },
+            "parent": 517
+          }
+        },
+        "526": {
+          "json": {
+            "position": {
+              "x": 90.166,
+              "y": 0.719,
+              "z": 65.4977
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.8661,
+              "y": 0.1867,
+              "z": -0.4634,
+              "w": -0.0161
+            },
+            "parent": 517
+          }
+        },
+        "527": {
+          "json": {
+            "position": {
+              "x": 94.2769,
+              "y": 0.7812,
+              "z": 47.7875
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.8628,
+              "y": -0.0727,
+              "z": -0.4968,
+              "w": 0.0594
+            },
+            "parent": 517
+          }
+        },
+        "528": {
+          "json": {
+            "position": {
+              "x": 90.5475,
+              "y": 0.6626,
+              "z": 82.8163
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.8762,
+              "y": -0.0883,
+              "z": -0.4312,
+              "w": 0.196
+            },
+            "parent": 517
+          }
+        },
+        "529": {
+          "json": {
+            "position": {
+              "x": 89.5466,
+              "y": 0.7204,
+              "z": 68.7953
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.8567,
+              "y": 0.1114,
+              "z": -0.4874,
+              "w": 0.1269
+            },
+            "parent": 517
+          }
+        },
+        "530": {
+          "json": {
+            "position": {
+              "x": 78.7069,
+              "y": 0.748,
+              "z": 75.9362
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.3694,
+              "y": -0.1991,
+              "z": -0.9025,
+              "w": -0.0974
+            },
+            "parent": 517
+          }
+        },
+        "531": {
+          "json": {
+            "position": {
+              "x": 68.5049,
+              "y": 0.7188,
+              "z": 75.995
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.9733,
+              "y": 0.0509,
+              "z": -0.1849,
+              "w": -0.1264
+            },
+            "parent": 517
+          }
+        },
+        "532": {
+          "json": {
+            "position": {
+              "x": 103.2862,
+              "y": 0.8646,
+              "z": 87.7422
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.5164,
+              "y": 0.064,
+              "z": -0.8359,
+              "w": 0.1747
+            },
+            "parent": 517
+          }
+        },
+        "533": {
+          "json": {
+            "position": {
+              "x": 98.5456,
+              "y": 0.7401,
+              "z": 55.6192
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.3153,
+              "y": -0.0458,
+              "z": -0.9465,
+              "w": -0.0516
+            },
+            "parent": 517
+          }
+        },
+        "534": {
+          "json": {
+            "position": {
+              "x": 91.7356,
+              "y": 0.8194,
+              "z": 76.1182
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.2805,
+              "y": -0.1574,
+              "z": -0.9348,
+              "w": 0.1506
+            },
+            "parent": 517
+          }
+        },
+        "535": {
+          "json": {
+            "position": {
+              "x": 81.286,
+              "y": 0.6075,
+              "z": 92.1307
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.4064,
+              "y": -0.0819,
+              "z": -0.8864,
+              "w": 0.206
+            },
+            "parent": 517
+          }
+        },
+        "536": {
+          "json": {
+            "position": {
+              "x": 97.1537,
+              "y": 0.691,
+              "z": 72.1698
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.9237,
+              "y": 0.147,
+              "z": -0.3382,
+              "w": 0.1034
+            },
+            "parent": 517
+          }
+        },
+        "537": {
+          "json": {
+            "position": {
+              "x": 96.2001,
+              "y": 0.8439,
+              "z": 78.5578
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.54,
+              "y": 0.1853,
+              "z": -0.8169,
+              "w": -0.0823
+            },
+            "parent": 517
+          }
+        },
+        "538": {
+          "json": {
+            "position": {
+              "x": 83.3125,
+              "y": 0.7521,
+              "z": 88.352
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.943,
+              "y": 0.081,
+              "z": -0.3227,
+              "w": 0.0114
+            },
+            "parent": 517
+          }
+        },
+        "539": {
+          "json": {
+            "position": {
+              "x": 87.8974,
+              "y": 0.6615,
+              "z": 90.89
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.9015,
+              "y": -0.1753,
+              "z": -0.3837,
+              "w": -0.0962
+            },
+            "parent": 517
+          }
+        },
+        "540": {
+          "json": {
+            "position": {
+              "x": 99.6123,
+              "y": 0.7965,
+              "z": 84.2477
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.9521,
+              "y": -0.1308,
+              "z": -0.2065,
+              "w": -0.1838
+            },
+            "parent": 517
+          }
+        },
+        "541": {
+          "json": {
+            "position": {
+              "x": 112.4222,
+              "y": 0.9016,
+              "z": 50.1925
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.988,
+              "y": -0.114,
+              "z": -0.0371,
+              "w": -0.0974
+            },
+            "parent": 517
+          }
+        },
+        "542": {
+          "json": {
+            "position": {
+              "x": 98.6717,
+              "y": 0.8701,
+              "z": 93.3945
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.4235,
+              "y": -0.0371,
+              "z": -0.9047,
+              "w": -0.0293
+            },
+            "parent": 517
+          }
+        },
+        "543": {
+          "json": {
+            "position": {
+              "x": 88.147,
+              "y": 0.6573,
+              "z": 95.1401
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.4794,
+              "y": -0.0037,
+              "z": -0.867,
+              "w": -0.1358
+            },
+            "parent": 517
+          }
+        },
+        "544": {
+          "json": {
+            "position": {
+              "x": 108.3897,
+              "y": 0.6942,
+              "z": 67.933
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.868,
+              "y": -0.1078,
+              "z": -0.4841,
+              "w": -0.0235
+            },
+            "parent": 517
+          }
+        },
+        "545": {
+          "json": {
+            "position": {
+              "x": 95.1423,
+              "y": 0.6503,
+              "z": 90.9494
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.8851,
+              "y": -0.0553,
+              "z": -0.4529,
+              "w": -0.0918
+            },
+            "parent": 517
+          }
+        },
+        "546": {
+          "json": {
+            "position": {
+              "x": 70.3248,
+              "y": 0.7323,
+              "z": 80.3919
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.2998,
+              "y": -0.0679,
+              "z": -0.9284,
+              "w": -0.2089
+            },
+            "parent": 517
+          }
+        },
+        "547": {
+          "json": {
+            "position": {
+              "x": 85.3441,
+              "y": 0.78,
+              "z": 70.7401
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.6895,
+              "y": 0.0145,
+              "z": -0.7146,
+              "w": -0.1177
+            },
+            "parent": 517
+          }
+        },
+        "548": {
+          "json": {
+            "position": {
+              "x": 123.5807,
+              "y": 0.785,
+              "z": 95.4148
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.9473,
+              "y": -0.1657,
+              "z": -0.2158,
+              "w": -0.1693
+            },
+            "parent": 517
+          }
+        },
+        "549": {
+          "json": {
+            "position": {
+              "x": 76.712,
+              "y": 0.8028,
+              "z": 78.8559
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.2592,
+              "y": -0.0093,
+              "z": -0.9486,
+              "w": -0.1811
+            },
+            "parent": 517
+          }
+        },
+        "550": {
+          "json": {
+            "position": {
+              "x": 107.5118,
+              "y": 0.8588,
+              "z": 42.9547
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.2172,
+              "y": -0.0047,
+              "z": -0.9716,
+              "w": 0.0935
+            },
+            "parent": 517
+          }
+        },
+        "551": {
+          "json": {
+            "position": {
+              "x": 74.9574,
+              "y": 0.7564,
+              "z": 82.6869
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.1832,
+              "y": -0.1933,
+              "z": -0.9579,
+              "w": -0.1075
+            },
+            "parent": 517
+          }
+        },
+        "552": {
+          "json": {
+            "position": {
+              "x": 104.5929,
+              "y": 0.7231,
+              "z": 97.3688
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.8707,
+              "y": -0.1002,
+              "z": -0.4436,
+              "w": 0.1871
+            },
+            "parent": 517
+          }
+        },
+        "553": {
+          "json": {
+            "position": {
+              "x": 94.8362,
+              "y": 0.9318,
+              "z": 86.9131
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": -0.781,
+              "y": -0.0614,
+              "z": -0.6212,
+              "w": -0.0174
+            },
+            "parent": 517
+          }
+        },
+        "554": {
+          "json": {
+            "position": {
+              "x": 79.535,
+              "y": 0.677,
+              "z": 44.2501
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.183,
+              "y": -0.1037,
+              "z": -0.977,
+              "w": 0.0351
+            },
+            "parent": 517
+          }
+        },
+        "555": {
+          "json": {
+            "position": {
+              "x": 73.1145,
+              "y": 0.8548,
+              "z": 91.7682
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.0255,
+              "y": -0.0981,
+              "z": -0.9891,
+              "w": 0.107
+            },
+            "parent": 517
+          }
+        },
+        "556": {
+          "json": {
+            "position": {
+              "x": 115.4936,
+              "y": 0.8349,
+              "z": 61.008
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.293,
+              "y": 0.022,
+              "z": -0.9512,
+              "w": -0.0949
+            },
+            "parent": 517
+          }
+        },
+        "557": {
+          "json": {
+            "position": {
+              "x": 82.2162,
+              "y": 0.8896,
+              "z": 40.3452
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0.3019,
+              "y": 0.109,
+              "z": -0.9461,
+              "w": -0.0438
+            },
+            "parent": 517
+          }
         }
       }
     },
@@ -180,6 +1041,286 @@
             "visibleMeshesCollisionMask": 0,
             "invisibleMeshesCollisionMask": 3
           }
+        },
+        "518": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "519": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "520": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "521": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "522": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "523": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "524": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "525": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "526": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "527": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "528": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "529": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "530": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "531": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "532": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "533": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "534": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "535": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "536": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "537": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "538": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "539": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "540": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "541": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "542": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "543": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "544": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "545": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "546": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "547": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "548": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "549": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "550": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "551": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "552": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "553": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "554": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "555": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "556": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
+        },
+        "557": {
+          "json": {
+            "src": "assets/models/stages/start/sword.gltf",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
         }
       }
     },
@@ -214,6 +1355,211 @@
         "516": {
           "json": {
             "value": "Arena Rocks"
+          }
+        },
+        "517": {
+          "json": {
+            "value": "Fallen Swords"
+          }
+        },
+        "518": {
+          "json": {
+            "value": "Fallen Sword 1"
+          }
+        },
+        "519": {
+          "json": {
+            "value": "Fallen Sword 2"
+          }
+        },
+        "520": {
+          "json": {
+            "value": "Fallen Sword 3"
+          }
+        },
+        "521": {
+          "json": {
+            "value": "Fallen Sword 4"
+          }
+        },
+        "522": {
+          "json": {
+            "value": "Fallen Sword 5"
+          }
+        },
+        "523": {
+          "json": {
+            "value": "Fallen Sword 6"
+          }
+        },
+        "524": {
+          "json": {
+            "value": "Fallen Sword 7"
+          }
+        },
+        "525": {
+          "json": {
+            "value": "Fallen Sword 8"
+          }
+        },
+        "526": {
+          "json": {
+            "value": "Fallen Sword 9"
+          }
+        },
+        "527": {
+          "json": {
+            "value": "Fallen Sword 10"
+          }
+        },
+        "528": {
+          "json": {
+            "value": "Fallen Sword 11"
+          }
+        },
+        "529": {
+          "json": {
+            "value": "Fallen Sword 12"
+          }
+        },
+        "530": {
+          "json": {
+            "value": "Fallen Sword 13"
+          }
+        },
+        "531": {
+          "json": {
+            "value": "Fallen Sword 14"
+          }
+        },
+        "532": {
+          "json": {
+            "value": "Fallen Sword 15"
+          }
+        },
+        "533": {
+          "json": {
+            "value": "Fallen Sword 16"
+          }
+        },
+        "534": {
+          "json": {
+            "value": "Fallen Sword 17"
+          }
+        },
+        "535": {
+          "json": {
+            "value": "Fallen Sword 18"
+          }
+        },
+        "536": {
+          "json": {
+            "value": "Fallen Sword 19"
+          }
+        },
+        "537": {
+          "json": {
+            "value": "Fallen Sword 20"
+          }
+        },
+        "538": {
+          "json": {
+            "value": "Fallen Sword 21"
+          }
+        },
+        "539": {
+          "json": {
+            "value": "Fallen Sword 22"
+          }
+        },
+        "540": {
+          "json": {
+            "value": "Fallen Sword 23"
+          }
+        },
+        "541": {
+          "json": {
+            "value": "Fallen Sword 24"
+          }
+        },
+        "542": {
+          "json": {
+            "value": "Fallen Sword 25"
+          }
+        },
+        "543": {
+          "json": {
+            "value": "Fallen Sword 26"
+          }
+        },
+        "544": {
+          "json": {
+            "value": "Fallen Sword 27"
+          }
+        },
+        "545": {
+          "json": {
+            "value": "Fallen Sword 28"
+          }
+        },
+        "546": {
+          "json": {
+            "value": "Fallen Sword 29"
+          }
+        },
+        "547": {
+          "json": {
+            "value": "Fallen Sword 30"
+          }
+        },
+        "548": {
+          "json": {
+            "value": "Fallen Sword 31"
+          }
+        },
+        "549": {
+          "json": {
+            "value": "Fallen Sword 32"
+          }
+        },
+        "550": {
+          "json": {
+            "value": "Fallen Sword 33"
+          }
+        },
+        "551": {
+          "json": {
+            "value": "Fallen Sword 34"
+          }
+        },
+        "552": {
+          "json": {
+            "value": "Fallen Sword 35"
+          }
+        },
+        "553": {
+          "json": {
+            "value": "Fallen Sword 36"
+          }
+        },
+        "554": {
+          "json": {
+            "value": "Fallen Sword 37"
+          }
+        },
+        "555": {
+          "json": {
+            "value": "Fallen Sword 38"
+          }
+        },
+        "556": {
+          "json": {
+            "value": "Fallen Sword 39"
+          }
+        },
+        "557": {
+          "json": {
+            "value": "Fallen Sword 40"
           }
         }
       }
@@ -295,7 +1641,8 @@
                 "children": [
                   512,
                   514,
-                  516
+                  516,
+                  517
                 ]
               },
               {
@@ -323,6 +1670,211 @@
               },
               {
                 "entity": 516,
+                "children": []
+              },
+              {
+                "entity": 517,
+                "children": [
+                  518,
+                  519,
+                  520,
+                  521,
+                  522,
+                  523,
+                  524,
+                  525,
+                  526,
+                  527,
+                  528,
+                  529,
+                  530,
+                  531,
+                  532,
+                  533,
+                  534,
+                  535,
+                  536,
+                  537,
+                  538,
+                  539,
+                  540,
+                  541,
+                  542,
+                  543,
+                  544,
+                  545,
+                  546,
+                  547,
+                  548,
+                  549,
+                  550,
+                  551,
+                  552,
+                  553,
+                  554,
+                  555,
+                  556,
+                  557
+                ]
+              },
+              {
+                "entity": 518,
+                "children": []
+              },
+              {
+                "entity": 519,
+                "children": []
+              },
+              {
+                "entity": 520,
+                "children": []
+              },
+              {
+                "entity": 521,
+                "children": []
+              },
+              {
+                "entity": 522,
+                "children": []
+              },
+              {
+                "entity": 523,
+                "children": []
+              },
+              {
+                "entity": 524,
+                "children": []
+              },
+              {
+                "entity": 525,
+                "children": []
+              },
+              {
+                "entity": 526,
+                "children": []
+              },
+              {
+                "entity": 527,
+                "children": []
+              },
+              {
+                "entity": 528,
+                "children": []
+              },
+              {
+                "entity": 529,
+                "children": []
+              },
+              {
+                "entity": 530,
+                "children": []
+              },
+              {
+                "entity": 531,
+                "children": []
+              },
+              {
+                "entity": 532,
+                "children": []
+              },
+              {
+                "entity": 533,
+                "children": []
+              },
+              {
+                "entity": 534,
+                "children": []
+              },
+              {
+                "entity": 535,
+                "children": []
+              },
+              {
+                "entity": 536,
+                "children": []
+              },
+              {
+                "entity": 537,
+                "children": []
+              },
+              {
+                "entity": 538,
+                "children": []
+              },
+              {
+                "entity": 539,
+                "children": []
+              },
+              {
+                "entity": 540,
+                "children": []
+              },
+              {
+                "entity": 541,
+                "children": []
+              },
+              {
+                "entity": 542,
+                "children": []
+              },
+              {
+                "entity": 543,
+                "children": []
+              },
+              {
+                "entity": 544,
+                "children": []
+              },
+              {
+                "entity": 545,
+                "children": []
+              },
+              {
+                "entity": 546,
+                "children": []
+              },
+              {
+                "entity": 547,
+                "children": []
+              },
+              {
+                "entity": 548,
+                "children": []
+              },
+              {
+                "entity": 549,
+                "children": []
+              },
+              {
+                "entity": 550,
+                "children": []
+              },
+              {
+                "entity": 551,
+                "children": []
+              },
+              {
+                "entity": 552,
+                "children": []
+              },
+              {
+                "entity": 553,
+                "children": []
+              },
+              {
+                "entity": 554,
+                "children": []
+              },
+              {
+                "entity": 555,
+                "children": []
+              },
+              {
+                "entity": 556,
+                "children": []
+              },
+              {
+                "entity": 557,
                 "children": []
               }
             ]
@@ -357,6 +1909,129 @@
           "json": {}
         },
         "516": {
+          "json": {}
+        },
+        "517": {
+          "json": {}
+        },
+        "518": {
+          "json": {}
+        },
+        "519": {
+          "json": {}
+        },
+        "520": {
+          "json": {}
+        },
+        "521": {
+          "json": {}
+        },
+        "522": {
+          "json": {}
+        },
+        "523": {
+          "json": {}
+        },
+        "524": {
+          "json": {}
+        },
+        "525": {
+          "json": {}
+        },
+        "526": {
+          "json": {}
+        },
+        "527": {
+          "json": {}
+        },
+        "528": {
+          "json": {}
+        },
+        "529": {
+          "json": {}
+        },
+        "530": {
+          "json": {}
+        },
+        "531": {
+          "json": {}
+        },
+        "532": {
+          "json": {}
+        },
+        "533": {
+          "json": {}
+        },
+        "534": {
+          "json": {}
+        },
+        "535": {
+          "json": {}
+        },
+        "536": {
+          "json": {}
+        },
+        "537": {
+          "json": {}
+        },
+        "538": {
+          "json": {}
+        },
+        "539": {
+          "json": {}
+        },
+        "540": {
+          "json": {}
+        },
+        "541": {
+          "json": {}
+        },
+        "542": {
+          "json": {}
+        },
+        "543": {
+          "json": {}
+        },
+        "544": {
+          "json": {}
+        },
+        "545": {
+          "json": {}
+        },
+        "546": {
+          "json": {}
+        },
+        "547": {
+          "json": {}
+        },
+        "548": {
+          "json": {}
+        },
+        "549": {
+          "json": {}
+        },
+        "550": {
+          "json": {}
+        },
+        "551": {
+          "json": {}
+        },
+        "552": {
+          "json": {}
+        },
+        "553": {
+          "json": {}
+        },
+        "554": {
+          "json": {}
+        },
+        "555": {
+          "json": {}
+        },
+        "556": {
+          "json": {}
+        },
+        "557": {
           "json": {}
         }
       }
