@@ -49,9 +49,13 @@ export const COLOSSUS_CLIP_FOREARM_SLAP = 'ForearmSlap'
  * once and settles still by the last frame.
  */
 export const COLOSSUS_CLIP_DEATH = 'Death'
-/** Seconds into Death when the knees hit the ground (frame 90) and when the chest does (frame 180), at 24 fps. */
+/**
+ * Seconds into Death when the knees hit the ground (frame 90), when the chest does (frame 180), and when the head does
+ * (its last frame, 216), at 24 fps.
+ */
 export const COLOSSUS_DEATH_KNEES_IMPACT_TIME = (90 - 1) / 24
 export const COLOSSUS_DEATH_CHEST_IMPACT_TIME = (180 - 1) / 24
+export const COLOSSUS_DEATH_HEAD_IMPACT_TIME = (216 - 1) / 24
 
 /** Every clip the Animator knows. All play once (non-looping); a clip must be listed here to be played. */
 export const COLOSSUS_CLIPS = [
@@ -147,8 +151,9 @@ export const POWER_CORE_MAX_HEALTH = 3
 
 /**
  * Played on every hit, globally (same volume anywhere): a metallic impact, "Heavy Metal Impact 2" by magnuswaker
- * (Freesound 614063, CC0; see ATTRIBUTIONS.md), trimmed to 0.95 s and compressed/limited to about -12 LUFS. Hits can
- * overlap, so it has a voice per hit.
+ * (Freesound 614063, CC0; see ATTRIBUTIONS.md), trimmed to 0.95 s, slowed to 70% (about 6 semitones lower, 1.36 s) and
+ * darkened to suit a player-sized core, then compressed/limited to about -13 LUFS. Hits can overlap, so it has a voice
+ * per hit.
  */
 export const POWER_CORE_HIT_SOUND = 'assets/audio/sfx/power_core_hit.ogg'
 export const POWER_CORE_HIT_VOLUME = 1
@@ -156,10 +161,12 @@ export const POWER_CORE_HIT_VOICES = POWER_CORE_MAX_HEALTH
 /** Each hit's pitch is varied by up to this much either way (0.06 = 0.94 to 1.06), so repeats sound less mechanical. */
 export const POWER_CORE_HIT_PITCH_SPREAD = 0.06
 /**
- * Played globally when the last hit destroys the core, on top of that hit's sound: "Sc-fi Machine Power-Down" by
- * astrand (Freesound 318782, CC0; see ATTRIBUTIONS.md). 4.8 s long.
+ * Played globally when the last hit destroys the core, instead of that hit's sound: a sword striking the crystal and
+ * the crystal shattering. Layers a sword clang, a glass smash, a slow-motion glass shatter's tail and
+ * POWER_CORE_HIT_SOUND underneath (all Freesound CC0; see ATTRIBUTIONS.md), slowed to 72-78% and darkened like the
+ * hit, at about -13 LUFS. 3.6 s long.
  */
-export const POWER_CORE_DESTROYED_SOUND = 'assets/audio/sfx/power_core_power_down.ogg'
+export const POWER_CORE_DESTROYED_SOUND = 'assets/audio/sfx/power_core_break.ogg'
 export const POWER_CORE_DESTROYED_VOLUME = 1
 
 /**

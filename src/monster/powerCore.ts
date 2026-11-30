@@ -13,8 +13,8 @@ import {
 } from './constants'
 
 /**
- * The colossus's power core: how many sword hits it has left, and its sounds (a metallic hit on every hit, plus a
- * power-down when it is destroyed; both global). Stages decide when it can be hit (damagePowerCore); the game reset
+ * The colossus's power core: how many sword hits it has left, and its sounds (a metallic hit on every hit but the
+ * last, which plays the crystal breaking instead; both global). Stages decide when it can be hit (damagePowerCore); the game reset
  * puts it back to full (resetPowerCore, from the monster's reset).
  */
 let health = POWER_CORE_MAX_HEALTH
@@ -39,14 +39,16 @@ export function getPowerCoreHealth(): number {
 }
 
 /**
- * Take one sword hit, with its sound (and the power-down too if it is the last). Returns true if this hit destroyed
- * the core. Hits on an already destroyed core are ignored (and return false).
+ * Take one sword hit, with its sound: the hit sound, or the break sound (which includes it) if it is the last.
+ * Returns true if this hit destroyed the core. Hits on an already destroyed core are ignored (and return false).
  */
 export function damagePowerCore(): boolean {
   if (health <= 0) return false
   health -= 1
-  playHitSound()
-  if (health > 0) return false
+  if (health > 0) {
+    playHitSound()
+    return false
+  }
   playDestroyedSound()
   return true
 }
