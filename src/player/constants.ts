@@ -41,6 +41,16 @@ export const DEATH_TEXT_FADE_SECONDS = 0.6
 export const DEATH_HOLD_SECONDS = 3
 /** Fade back in after the reset. */
 export const DEATH_RECOVER_SECONDS = 1
+export const DEATH_TEXT = 'You Died'
+export const DEATH_TEXT_COLOR = { r: 0.75, g: 0.08, b: 0.08 }
+
+/**
+ * The end of the game (the player touched the dead colossus's eye): input frozen and the same fade to black as death
+ * (DEATH_FADE_SECONDS, eased the same way, then the text fading in over DEATH_TEXT_FADE_SECONDS), with no emote first
+ * and no reset after: the screen stays black.
+ */
+export const GAME_END_TEXT = 'Thank You For Playing!'
+export const GAME_END_TEXT_COLOR = { r: 1, g: 1, b: 1 }
 
 /**
  * Sword swing: the "Sword Attack" clip from the Creator Hub Avatar Animations pack.

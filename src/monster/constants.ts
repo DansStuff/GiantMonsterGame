@@ -110,6 +110,16 @@ export const COLOSSUS_PINKY_TRIGGER_ROTATION = Quaternion.create(0.0377, -0.2099
 export const COLOSSUS_PINKY_TRIGGER_SCALE = Vector3.create(3.539, 9.232, 5.64)
 
 /**
+ * Click box over the colossus's eye once it lies dead. In the colossus's local space, like
+ * COLOSSUS_PINKY_TRIGGER_POSITION. Measured from "_eyeTrigger" in blender/stages/start/sandstorm.blend (a 1 m cube
+ * bone-parented to DEF-spine.006, the head; its object scale is the box size) at Death's last frame (216), and
+ * converted the same way. Re-measure if the box is moved or resized, or Death's end pose changes.
+ */
+export const COLOSSUS_EYE_BOX_POSITION = Vector3.create(-74.634, 3.939, 20.929)
+export const COLOSSUS_EYE_BOX_ROTATION = Quaternion.create(0.0127, -0.0385, 0.9988, 0.0268)
+export const COLOSSUS_EYE_BOX_SCALE = Vector3.create(3.946, 3.946, 3.946)
+
+/**
  * Centre of the power core (colossus_chest_core in sandstorm.blend, a 2 m block bone-parented to DEF-spine.003) with
  * the fist raised: FistLift's last frame, the pose Fist Raised holds. In the colossus's local space, like
  * COLOSSUS_PINKY_TRIGGER_POSITION, and converted the same way. Re-measure if the core moves or that pose changes.

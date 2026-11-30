@@ -20,7 +20,7 @@ import {
 // colossus hands over with its fist raised (every clip here ends in that pose).
 // The power core in its chest takes POWER_CORE_MAX_HEALTH sword hits (a swing within POWER_CORE_HIT_RANGE of it);
 // the last one sets PowerCoreDestroyed, and the colossus dies (colossusDeath.ts): it falls to its knees, then onto its
-// chest, and the fight is won once it lies still. The core's damage carries over a fall back to an earlier stage; the
+// chest; once it lies still the fight moves on to Colossus Eye. The core's damage carries over a fall back to an earlier stage; the
 // game reset restores it.
 export const fistRaisedStage = defineStage({
   id: 'fistRaised',

@@ -11,7 +11,7 @@ import { swordSwingSystem } from './swordSwing'
 export * from './constants'
 export { equipSword, isSwordEquipped } from './sword'
 export { damagePlayer, getPlayerHealth, killPlayer } from './health'
-export { isPlayerDying } from './death'
+export { endGame, isPlayerDying } from './death'
 export { onSwordSwing } from './swordSwing'
 
 export function setupPlayer() {
