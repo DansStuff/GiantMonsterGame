@@ -1,4 +1,4 @@
-# SDK7 Empty Scene Template
+# Return To Dust
 
 The empty scene template used by the Creator Hub when you create a new scene. It contains the minimal files for a Decentraland SDK7 scene project.
 
@@ -42,3 +42,10 @@ See [Vibe Coding with AI](https://docs.decentraland.org/creator/scenes-sdk7/gett
 
 Every third-party asset, including the public-domain sounds, is listed with its source and changes in
 [ATTRIBUTIONS.md](ATTRIBUTIONS.md).
+
+## License
+
+This project is licensed under the [Mozilla Public License 2.0](LICENSE).
+
+The third-party assets listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md) are not covered by it: each keeps its own licence
+(the music and heart icon are CC BY; the sounds are CC0).

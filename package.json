@@ -2,6 +2,7 @@
   "name": "giant-monster-game",
   "version": "1.0.0",
   "description": "Single-player giant monster game for Decentraland",
+  "license": "MPL-2.0",
   "scripts": {
     "start": "sdk-commands start",
     "deploy": "sdk-commands deploy",
