@@ -15,7 +15,7 @@ export { endGame, isPlayerDying } from './death'
 export { onSwordSwing } from './swordSwing'
 
 export function setupPlayer() {
-  // No gliding anywhere in the scene (the Explorer lifts this once the player leaves the scene's bounds).
+  // No double jump or gliding anywhere in the scene (the Explorer lifts this once the player leaves the scene's bounds).
   applyPlayerInput(false)
   resetPlayerHealth()
   setupDeath()

@@ -31,12 +31,14 @@ let elapsed = 0
 const clamp01 = (x: number) => Math.min(Math.max(x, 0), 1)
 
 /**
- * The player's input restrictions: gliding is off everywhere in the scene; while dying, all movement is off too, so
- * the knock-out can't be walked out of.
+ * The player's input restrictions: double jump and gliding are off everywhere in the scene; while dying, all movement
+ * is off too, so the knock-out can't be walked out of.
  */
 export function applyPlayerInput(frozen: boolean) {
   InputModifier.createOrReplace(engine.PlayerEntity, {
-    mode: InputModifier.Mode.Standard(frozen ? { disableAll: true } : { disableGliding: true })
+    mode: InputModifier.Mode.Standard(
+      frozen ? { disableAll: true } : { disableDoubleJump: true, disableGliding: true }
+    )
   })
 }
 
