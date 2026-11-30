@@ -13,3 +13,6 @@ export const REVEAL_COLOSSUS_SEQUENCE = [COLOSSUS_CLIP_WALK, COLOSSUS_CLIP_WALK,
  * its fist raised, and holds that pose.
  */
 export const REVEAL_WALK_IN_FROM = 'start'
+
+/** Title card shown as the sandstorm clears and the colossus walks in (only then, not on a return from the fight). */
+export const REVEAL_TITLE_TEXT = 'Claim The Eye'

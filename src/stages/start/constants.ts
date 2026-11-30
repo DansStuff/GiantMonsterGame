@@ -25,7 +25,7 @@ export const SWORD_PICKUP_BOX_SCALE = Vector3.create(3.524, 1.144, 2.305)
 /** Outline the sword while the click box is hovered (the Explorer's standard pointer highlight). */
 export const SWORD_PICKUP_HIGHLIGHT = true
 /** Hover text of the interaction that equips the sword. */
-export const SWORD_EQUIP_HOVER_TEXT = 'Face Your Destiny'
+export const SWORD_EQUIP_HOVER_TEXT = 'Face Your Destruction'
 /** How close the player must be to pick up the sword (metres). */
 export const SWORD_EQUIP_MAX_DISTANCE = 4
 

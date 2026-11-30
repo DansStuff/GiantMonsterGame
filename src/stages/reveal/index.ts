@@ -1,9 +1,11 @@
+import { showTitleCard } from '../../intro'
 import { colossusSequenceDone, playColossusSequence, stopColossusSequence } from '../../monster'
 import { isPlayerInFistRing } from '../fistRing'
 import { defineStage } from '../types'
-import { REVEAL_COLOSSUS_SEQUENCE, REVEAL_WALK_IN_FROM } from './constants'
+import { REVEAL_COLOSSUS_SEQUENCE, REVEAL_TITLE_TEXT, REVEAL_WALK_IN_FROM } from './constants'
 
-// Reveal: follows the sword pickup. The Start stage's sandstorm is gone, so the boss can be seen. Also returned to from
+// Reveal: follows the sword pickup. The Start stage's sandstorm is gone, so the boss can be seen, and the goal appears as
+// a title card (REVEAL_TITLE_TEXT) as it walks in. Also returned to from
 // the fight when the player leaves the fist ring: then the colossus just holds its raised fist until they come back.
 export const revealStage = defineStage({
   id: 'reveal',
@@ -13,7 +15,10 @@ export const revealStage = defineStage({
   camera: { kind: 'free' },
   enter(ctx) {
     const walkIn = ctx.enteredFrom === undefined || ctx.enteredFrom === REVEAL_WALK_IN_FROM
-    if (walkIn) playColossusSequence(REVEAL_COLOSSUS_SEQUENCE)
+    if (walkIn) {
+      playColossusSequence(REVEAL_COLOSSUS_SEQUENCE)
+      showTitleCard(REVEAL_TITLE_TEXT)
+    }
   },
   update(_dt, ctx) {
     if (isPlayerInFistRing()) ctx.setFlag('PlayerInRange')

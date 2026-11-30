@@ -6,6 +6,7 @@ import { STAGE_ORDER } from './stageList'
 import { registerStageHud } from './stageHud'
 import { START_AT } from './constants'
 import { setupFistRing } from './fistRing'
+import { setupRingGuide } from './ringGuide'
 import { clearSandstorm } from './start/sandstorm'
 
 export { restartStage, getStageProgress } from './stageManager'
@@ -17,6 +18,7 @@ export * from './constants'
 export function setupStages() {
   registerStageHud()
   setupFistRing()
+  setupRingGuide()
   startStages(STAGE_ORDER, START_AT)
   // Registered last of all the domains, so the player, sword and colossus are already back at the start
   // when the first stage enters again.

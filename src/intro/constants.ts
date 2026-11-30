@@ -1,4 +1,4 @@
-/** Text of the title card shown once when the game first loads. */
+/** Text of the title card shown once when the game first loads. Timings below apply to every title card. */
 export const INTRO_TITLE_TEXT = 'You Are The Last Of Us'
 
 /** Seconds after load before the title starts fading in (lets the scene settle). */
