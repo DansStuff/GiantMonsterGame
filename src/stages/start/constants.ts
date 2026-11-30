@@ -29,6 +29,13 @@ export const SWORD_EQUIP_HOVER_TEXT = 'Face Your Destiny'
 /** How close the player must be to pick up the sword (metres). */
 export const SWORD_EQUIP_MAX_DISTANCE = 4
 
+/**
+ * Invisible wall that keeps the player inside the sandstorm until it starts to fade: a closed ring, inner radius
+ * 9 m (just inside the innermost sand layer, 9.09 m at the ground), 1 m thick, 10 m tall, centred on VORTEX_CENTER.
+ * Its only mesh is "sandstormWall_collider" (collection "sandstormWall" in blender/stages/start/sandstorm.blend).
+ */
+export const SANDSTORM_COLLIDER_MODEL = `${MODEL_DIR}/sandstormWall.gltf`
+
 /** Sand texture for the scrolling layers (generated in blender/stages/start/sandstorm.blend). Tiles in U and V. */
 export const SANDSTORM_TEXTURE = `${MODEL_DIR}/sandstormStreaks.png`
 

@@ -1,4 +1,5 @@
 import {
+  ColliderLayer,
   engine,
   Entity,
   GltfContainer,
@@ -12,6 +13,7 @@ import {
 import { Color4, Vector2 } from '@dcl/sdk/math'
 import { Spin, TextureScroll } from '../../motion'
 import {
+  SANDSTORM_COLLIDER_MODEL,
   SANDSTORM_FADE_EASE_POWER,
   SANDSTORM_FADE_SECONDS,
   SANDSTORM_LAYERS,
@@ -35,9 +37,23 @@ type Ring = {
 let active: Ring[] = []
 /** Rings fading out, with seconds elapsed since their fade began. */
 let fading: { rings: Ring[]; elapsed: number }[] = []
+/** The invisible wall keeping the player inside the live sandstorm (SANDSTORM_COLLIDER_MODEL), or undefined. */
+let barrier: Entity | undefined
 
-/** Spawn the swirling sand walls around the vortex centre. They stay until fadeOutSandstorm(). */
+/**
+ * Spawn the swirling sand walls around the vortex centre, and the invisible wall that keeps the player inside them.
+ * They stay until fadeOutSandstorm().
+ */
 export function spawnSandstorm() {
+  removeBarrier()
+  barrier = engine.addEntity()
+  Transform.create(barrier, { position: VORTEX_CENTER })
+  // Collider only: the model's one mesh is a "_collider" mesh, so it blocks walking and draws nothing.
+  GltfContainer.create(barrier, {
+    src: SANDSTORM_COLLIDER_MODEL,
+    visibleMeshesCollisionMask: 0,
+    invisibleMeshesCollisionMask: ColliderLayer.CL_PHYSICS
+  })
   for (const layer of SANDSTORM_LAYERS) {
     // Parent spins; the child carries the model and the scrolling texture.
     // Kept apart so the texture tween and the spin system never both drive one Transform.
@@ -72,6 +88,8 @@ export function spawnSandstorm() {
  * walls stop their tween and hold the offset it had reached, computed from elapsed time, for the whole fade.
  */
 export function fadeOutSandstorm() {
+  // The player is free to leave as soon as the fade begins.
+  removeBarrier()
   if (active.length === 0) return
   const now = Date.now()
   for (const r of active) {
@@ -92,6 +110,7 @@ export function fadeOutSandstorm() {
 
 /** Remove every sand wall at once, live or fading (for a game reset; the Start stage then spawns a fresh one). */
 export function clearSandstorm() {
+  removeBarrier()
   for (const { rings } of fading) active.push(...rings)
   for (const { ring, wall } of active) {
     engine.removeEntity(wall)
@@ -118,6 +137,11 @@ function sandstormFadeSystem(dt: number) {
   }
   fading = fading.filter((fade) => fade.elapsed < SANDSTORM_FADE_SECONDS)
   if (fading.length === 0) engine.removeSystem('start-sandstorm-fade')
+}
+
+function removeBarrier() {
+  if (barrier !== undefined) engine.removeEntity(barrier)
+  barrier = undefined
 }
 
 function wrap01(v: number): number {
