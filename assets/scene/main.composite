@@ -2439,9 +2439,9 @@
       "data": {
         "0": {
           "json": {
-            "name": "GiantMonsterGame",
+            "name": "Return To Dust",
             "description": "",
-            "thumbnail": "",
+            "thumbnail": "assets/images/return-to-dust-thumbnail.jpg",
             "ageRating": "A",
             "categories": [],
             "author": "DanL",

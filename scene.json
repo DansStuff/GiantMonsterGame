@@ -2,8 +2,9 @@
   "ecs7": true,
   "runtimeVersion": "7",
   "display": {
-    "title": "GiantMonsterGame",
+    "title": "Return To Dust",
     "description": "",
+    "navmapThumbnail": "assets/images/return-to-dust-thumbnail.jpg",
     "favicon": "favicon_asset"
   },
   "owner": "",
