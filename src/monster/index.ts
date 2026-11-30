@@ -4,13 +4,14 @@
 import { engine, Entity, Transform, GltfContainer, ColliderLayer, Animator } from '@dcl/sdk/ecs'
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 import { onGameReset } from '../core'
-import { ColossusAnimSequence, RootMotion } from './components'
+import { ClipClock, ColossusAnimSequence, RootMotion } from './components'
 import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotion'
 import { colossusAnimSequenceSystem } from './animSequenceSystem'
 import { clipEnded, playClip } from './clipClock'
 import { resetPowerCore, setupPowerCore } from './powerCore'
 import {
   COLOSSUS_CLIP_TPOSE,
+  COLOSSUS_CLIP_DURATIONS,
   COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
   COLOSSUS_MODEL,
@@ -156,6 +157,16 @@ export function colossusSequenceDone(): boolean {
   return !colossus || !ColossusAnimSequence.has(colossus)
 }
 
+/**
+ * Where a point given in the colossus's local space (like COLOSSUS_FOREARM_SLAP_POINT) is in the scene, following the
+ * colossus's position, rotation and scale. Undefined before setupMonster.
+ */
+export function colossusPointToWorld(local: Vector3): Vector3 | undefined {
+  if (!colossus) return undefined
+  const t = Transform.get(colossus)
+  return Vector3.add(t.position, Vector3.rotate(Vector3.multiply(local, t.scale), t.rotation))
+}
+
 /** The colossus's entity, to parent things that move with it (undefined before setupMonster). */
 export function getColossusEntity(): Entity | undefined {
   return colossus
@@ -165,6 +176,17 @@ export function getColossusEntity(): Entity | undefined {
 export function isColossusClipPlaying(clip: string): boolean {
   if (!colossus) return false
   return !clipEnded(colossus, clip)
+}
+
+/**
+ * Seconds since `clip` was last started on the colossus (by a sequence or a reset), or -1 if it isn't the clip most
+ * recently started. Restarts count: playing a clip straight after itself starts it again from 0. Read-only.
+ */
+export function getColossusClipTime(clip: string): number {
+  if (!colossus) return -1
+  const clock = ClipClock.getOrNull(colossus)
+  if (!clock || clock.clip !== clip) return -1
+  return (COLOSSUS_CLIP_DURATIONS[clip] ?? 0) - clock.left
 }
 
 /** Stop a running sequence; the current clip plays out and the colossus holds its last frame. */

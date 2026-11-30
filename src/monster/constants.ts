@@ -24,6 +24,13 @@ export const COLOSSUS_CLIP_WALK_TO_RAISE = 'WalkToRaise'
 export const COLOSSUS_CLIP_RAISE_FIST = 'RaiseFist'
 export const COLOSSUS_CLIP_FIST_SLAM = 'FistSlam'
 export const COLOSSUS_CLIP_FIST_LIFT = 'FistLift'
+/**
+ * Loops while the fist is raised (96 frames, 4 s): starts and ends on FistLift's last frame. The left hand rises in
+ * front of the face and slaps down flat onto the right forearm at COLOSSUS_FOREARM_SLAP_POINT (impact on frame 40),
+ * holds there, then lifts and drops back to its side. Only the left arm, left shoulder and neck move, so the power
+ * core (on the chest) and the right arm the player stands on stay exactly where FistLift left them.
+ */
+export const COLOSSUS_CLIP_FOREARM_SLAP = 'ForearmSlap'
 
 /** Every clip the Animator knows. All play once (non-looping); a clip must be listed here to be played. */
 export const COLOSSUS_CLIPS = [
@@ -33,7 +40,8 @@ export const COLOSSUS_CLIPS = [
   COLOSSUS_CLIP_WALK_TO_RAISE,
   COLOSSUS_CLIP_RAISE_FIST,
   COLOSSUS_CLIP_FIST_SLAM,
-  COLOSSUS_CLIP_FIST_LIFT
+  COLOSSUS_CLIP_FIST_LIFT,
+  COLOSSUS_CLIP_FOREARM_SLAP
 ]
 
 /**
@@ -48,8 +56,19 @@ export const COLOSSUS_CLIP_DURATIONS: Record<string, number> = {
   [COLOSSUS_CLIP_WALK_TO_RAISE]: 27 / 24,
   [COLOSSUS_CLIP_RAISE_FIST]: 72 / 24,
   [COLOSSUS_CLIP_FIST_SLAM]: 72 / 24,
-  [COLOSSUS_CLIP_FIST_LIFT]: 63 / 24
+  [COLOSSUS_CLIP_FIST_LIFT]: 63 / 24,
+  [COLOSSUS_CLIP_FOREARM_SLAP]: 96 / 24
 }
+
+/**
+ * Centre and radius of the forearm slap's hit sphere, in the colossus's local space (like
+ * COLOSSUS_POWER_CORE_POSITION). Measured from "_forearmRef" in blender/stages/start/sandstorm.blend (a sphere
+ * bone-parented to DEF-forearm.R, sitting on the forearm's top surface) at FistLift's last frame, the pose the right
+ * arm holds throughout ForearmSlap. Converted from Blender axes: position (-x, z, -y); its radius is its world scale
+ * (a unit sphere). Re-measure if the sphere is moved or resized, or the fist-raised pose changes.
+ */
+export const COLOSSUS_FOREARM_SLAP_POINT = Vector3.create(16.345, 66.714, 21.971)
+export const COLOSSUS_FOREARM_SLAP_RADIUS = 4.948
 
 /**
  * Where the right fist lands in FistSlam (impact frame 48), on the ground under the fist's centre, in the colossus

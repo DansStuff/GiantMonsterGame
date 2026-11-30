@@ -1,8 +1,27 @@
 // Constants for the Fist Raised stage (positions, sizes, timings, asset paths).
-import { COLOSSUS_CLIP_FIST_LIFT } from '../../monster'
+import { COLOSSUS_CLIP_FIST_LIFT, COLOSSUS_CLIP_FOREARM_SLAP } from '../../monster'
 
-/** Lift the fist, with the player on it, from FistSlam's down pose; then hold FistLift's last frame (fist raised). */
-export const FIST_RAISED_SEQUENCE = [COLOSSUS_CLIP_FIST_LIFT]
+/**
+ * Lift the fist, with the player on it, from FistSlam's down pose; then, with the fist raised, keep slapping the left
+ * hand down onto the right forearm (ForearmSlap, which starts and ends on FistLift's last frame).
+ */
+export const FIST_RAISED_SEQUENCE = [COLOSSUS_CLIP_FIST_LIFT, COLOSSUS_CLIP_FOREARM_SLAP]
+
+/** Index in FIST_RAISED_SEQUENCE the loop restarts from: ForearmSlap repeats for as long as the stage lasts. */
+export const FIST_RAISED_LOOP_FROM = 1
+
+/** Seconds into ForearmSlap when the hand lands on the forearm: frame 40 of a clip starting at frame 1, at 24 fps. */
+export const FOREARM_SLAP_IMPACT_TIME = (40 - 1) / 24
+
+/**
+ * Height of the player's body above their feet (metres), for the slap's hit test: they are hit if any point from
+ * their feet up to this height is inside the slap sphere (COLOSSUS_FOREARM_SLAP_RADIUS).
+ */
+export const FOREARM_SLAP_PLAYER_HEIGHT = 1.8
+
+/** Knockback impulse on a hit: pushed away from the slap sphere's centre, tilted up by this much. Tune in-world. */
+export const FOREARM_SLAP_KNOCKBACK = 30
+export const FOREARM_SLAP_KNOCKBACK_UP = 0.4
 
 /**
  * The player has fallen off once their feet are below this height (metres; the ground is at y 0). The pinky's top is
