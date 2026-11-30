@@ -12,7 +12,7 @@ export const SPAWN_POINT = Vector3.create(96, 0, 20)
 export const SCENE_CENTER = Vector3.create(96, 0, 120)
 
 /** Enables developer shortcuts (e.g. skip stage). Turn off before deploying. */
-export const DEBUG = true
+export const DEBUG = false
 
 /**
  * Fixed time of day, in seconds after midnight: 7:21 AM (7 * 3600 + 21 * 60). The day/night cycle is off.
