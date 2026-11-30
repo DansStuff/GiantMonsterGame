@@ -1002,6 +1002,27 @@
             },
             "parent": 517
           }
+        },
+        "558": {
+          "json": {
+            "position": {
+              "x": 95.1,
+              "y": 95.5,
+              "z": 211.25
+            },
+            "scale": {
+              "x": 1,
+              "y": 1,
+              "z": 1
+            },
+            "rotation": {
+              "x": 0,
+              "y": 0,
+              "z": 0,
+              "w": 1
+            },
+            "parent": 0
+          }
         }
       }
     },
@@ -1321,6 +1342,13 @@
             "visibleMeshesCollisionMask": 0,
             "invisibleMeshesCollisionMask": 0
           }
+        },
+        "558": {
+          "json": {
+            "src": "assets/models/birds/birds.glb",
+            "visibleMeshesCollisionMask": 0,
+            "invisibleMeshesCollisionMask": 0
+          }
         }
       }
     },
@@ -1561,6 +1589,11 @@
           "json": {
             "value": "Fallen Sword 40"
           }
+        },
+        "558": {
+          "json": {
+            "value": "Birds"
+          }
         }
       }
     },
@@ -1642,7 +1675,8 @@
                   512,
                   514,
                   516,
-                  517
+                  517,
+                  558
                 ]
               },
               {
@@ -1876,6 +1910,10 @@
               {
                 "entity": 557,
                 "children": []
+              },
+              {
+                "entity": 558,
+                "children": []
               }
             ]
           }
@@ -2032,6 +2070,9 @@
           "json": {}
         },
         "557": {
+          "json": {}
+        },
+        "558": {
           "json": {}
         }
       }

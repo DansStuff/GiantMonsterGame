@@ -9,7 +9,8 @@ in the outliner (and everything nested in them), hidden objects, cameras, lights
 whose name starts with "_" (scratch / reference). A nested collection exports as its own model.
 Textures are referenced from where they are saved, so keep them inside assets/models/.
 
-Rigged models (a collection holding an armature) export every action in the file as its own clip, using each
+Rigged models (a collection holding an armature) export, as its own clip, every action in the file that keys only
+bones this armature has (so two rigs in one file never get each other's clips), using each
 action's own frame range (set a manual frame range on an action to fix its length), and only the armature's deform
 bones (Rigify's DEF-* bones), so control and mechanism bones stay out of the model.
 In a collection holding a Rigify-generated rig, only that rig is exported: its metarig (and any other armature) is
@@ -27,14 +28,16 @@ Use it three ways:
 bl_info = {
     "name": "Decentraland scene export",
     "author": "GiantMonsterGame",
-    "version": (2, 2, 0),
+    "version": (2, 3, 0),
     "blender": (4, 2, 0),
     "location": "File > Export > Decentraland scene models (Ctrl+Shift+E)",
     "description": "Export each collection of the open .blend as one model to the matching assets/models folder",
     "category": "Import-Export",
 }
 
+import contextlib
 import os
+import re
 import sys
 
 import bpy
@@ -45,6 +48,7 @@ SKIP_PREFIX = "_"
 # The scene code loads these exact files (e.g. COLOSSUS_MODEL in src/monster/constants.ts).
 MODEL_PATHS = {
     "colossus": "colossus/colossus.glb",
+    "birds": "birds/birds.glb",
 }
 
 
@@ -138,6 +142,62 @@ def model_path(coll, root, out_dir):
     return os.path.join(out_dir, coll.name + ".gltf")
 
 
+BONE_PATH = re.compile(r'pose\.bones\["(.+?)"\]')
+
+
+def animated_bones(action):
+    """Names of the bones an action keys (slotted actions: every layer, strip and channelbag)."""
+    names = set()
+    for layer in action.layers:
+        for strip in layer.strips:
+            for bag in getattr(strip, "channelbags", []):
+                for fc in bag.fcurves:
+                    m = BONE_PATH.match(fc.data_path)
+                    if m:
+                        names.add(m.group(1))
+    return names
+
+
+class rig_action_filter:
+    """While exporting one rig, skip every action that keys a bone the rig does not have.
+
+    The glTF exporter exports all actions in the file for a lone armature, so without this each rig's model would
+    carry every other rig's clips too. It honours a per-scene skip list (Scene.gltf_action_filter, normally created
+    by the "Action Filter" option in its export dialog); this fills that list and removes it again afterwards.
+    """
+
+    def __init__(self, rig):
+        self.bones = {b.name for b in rig.data.bones}
+
+    def __enter__(self):
+        scene = bpy.data.scenes[0]
+        self.created = not hasattr(scene, "gltf_action_filter")
+        if self.created:
+            import io_scene_gltf2  # the bundled glTF add-on, which defines the list's item type
+            bpy.types.Scene.gltf_action_filter = bpy.props.CollectionProperty(type=io_scene_gltf2.GLTF2_filter_action)
+            bpy.types.Scene.gltf_action_filter_active = bpy.props.IntProperty()
+        self.saved = [(i.action, i.keep) for i in scene.gltf_action_filter]
+        scene.gltf_action_filter.clear()
+        for action in bpy.data.actions:
+            item = scene.gltf_action_filter.add()
+            item.action = action
+            bones = animated_bones(action)
+            item.keep = bool(bones) and bones <= self.bones
+        return [i.action.name for i in scene.gltf_action_filter if i.keep]
+
+    def __exit__(self, *exc):
+        scene = bpy.data.scenes[0]
+        scene.gltf_action_filter.clear()
+        if self.created:
+            del bpy.types.Scene.gltf_action_filter
+            del bpy.types.Scene.gltf_action_filter_active
+        else:
+            for action, keep in self.saved:
+                item = scene.gltf_action_filter.add()
+                item.action, item.keep = action, keep
+        return False
+
+
 def export_all(context):
     blend = bpy.data.filepath
     if not blend:
@@ -173,20 +233,23 @@ def export_all(context):
             context.view_layer.objects.active = rigs[0] if rigs else objs[0]
             path = model_path(coll, root, out_dir)
             os.makedirs(os.path.dirname(path), exist_ok=True)
-            bpy.ops.export_scene.gltf(
-                filepath=path,
-                export_format="GLB" if path.lower().endswith(".glb") else "GLTF_SEPARATE",
-                use_selection=True,
-                export_yup=True,
-                export_apply=True,
-                export_cameras=False,
-                export_lights=False,
-                export_keep_originals=True,
-                # Rigged: every action as a clip, each over its own frame range, deform bones only.
-                export_animation_mode="ACTIONS" if rigs else "ACTIVE_ACTIONS",
-                export_def_bones=bool(rigs),
-                export_frame_range=False,
-            )
+            # Rigged: only this rig's own actions (see rig_action_filter).
+            action_filter = rig_action_filter(rigs[0]) if rigs else contextlib.nullcontext()
+            with action_filter:
+                bpy.ops.export_scene.gltf(
+                    filepath=path,
+                    export_format="GLB" if path.lower().endswith(".glb") else "GLTF_SEPARATE",
+                    use_selection=True,
+                    export_yup=True,
+                    export_apply=True,
+                    export_cameras=False,
+                    export_lights=False,
+                    export_keep_originals=True,
+                    # Rigged: every action as a clip, each over its own frame range, deform bones only.
+                    export_animation_mode="ACTIONS" if rigs else "ACTIVE_ACTIONS",
+                    export_def_bones=bool(rigs),
+                    export_frame_range=False,
+                )
             exported.append(coll.name)
     finally:
         scene.frame_set(frame)

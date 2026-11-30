@@ -24,3 +24,13 @@ export const TextureScroll = engine.defineComponent('motion::TextureScroll', {
   /** UV units per second. */
   speed: Schemas.Number
 })
+
+/**
+ * Keeps the entity at a fixed offset from another entity, every frame. The offset is in the target's own axes (it turns
+ * with the target; its scale is ignored). Only the position is set, so the entity can Spin at the same time. Both
+ * must share a parent space, e.g. both unparented.
+ */
+export const Follow = engine.defineComponent('motion::Follow', {
+  target: Schemas.Entity,
+  offset: Schemas.Vector3
+})

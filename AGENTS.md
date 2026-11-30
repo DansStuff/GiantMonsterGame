@@ -30,6 +30,7 @@ src/
   motion/           generic movement components and their systems (e.g. Spin)
   player/           local player state, input, abilities
   monster/          the stone colossus itself: model, animation, behaviour shared across stages
+  birds/            the ring of birds circling above the colossus
   audio/            music and scene-wide sound
   stages/           the boss fight's stage machine; one sub-folder per stage (example/ is the template)
   ui/               screen UI (React-ECS), see note below

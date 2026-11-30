@@ -3,6 +3,7 @@ import { setupCamera } from './camera'
 import { setupMotion } from './motion'
 import { setupPlayer } from './player'
 import { setupMonster } from './monster'
+import { setupBirds } from './birds'
 import { setupStages } from './stages'
 import { setupUi } from './ui'
 import { setupIntro } from './intro'
@@ -14,6 +15,7 @@ export function main() {
   setupMotion()
   setupPlayer()
   setupMonster()
+  setupBirds() // after setupMonster: the birds follow the colossus
   setupUi()
   setupIntro()
   setupAudio()
