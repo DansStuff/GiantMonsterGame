@@ -1,3 +1,4 @@
+import { Vector3 } from '@dcl/sdk/math'
 import { SPAWN_POINT } from '../../core'
 
 /** The sand vortex is centred on the player's spawn point. */
@@ -10,6 +11,19 @@ const MODEL_DIR = 'assets/models/stages/start'
 
 /** Name of the sword entity in main.composite (it rests on the "Sword Slab" in front of the spawn point). */
 export const SWORD_ENTITY_NAME = 'Sword'
+/** Name of the slab the sword rests on, in main.composite. */
+export const SWORD_SLAB_ENTITY_NAME = 'Sword Slab'
+
+/**
+ * Click target for picking up the sword: an invisible pointer-only box (no physics), parented to the slab, so the
+ * sword is easy to click. Same footprint as the slab (swordSlab.gltf spans x -1.88..1.65, y -0.20..0.38,
+ * z -1.23..1.07 in the slab's local space, X mirrored from the glTF) and twice its height, standing on its base, so it
+ * also covers the sword lying on top. Re-measure if the slab model changes.
+ */
+export const SWORD_PICKUP_BOX_POSITION = Vector3.create(-0.115, 0.376, -0.079)
+export const SWORD_PICKUP_BOX_SCALE = Vector3.create(3.524, 1.144, 2.305)
+/** Outline the sword while the click box is hovered (the Explorer's standard pointer highlight). */
+export const SWORD_PICKUP_HIGHLIGHT = true
 /** Hover text of the interaction that equips the sword. */
 export const SWORD_EQUIP_HOVER_TEXT = 'Face Your Destiny'
 /** How close the player must be to pick up the sword (metres). */
