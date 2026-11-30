@@ -12,6 +12,7 @@ import {
   MaterialTransparencyMode
 } from '@dcl/sdk/ecs'
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
+import { isMobile } from '@dcl/sdk/platform'
 import { onGameReset } from '../core'
 import { ClipClock, ColossusAnimSequence, RootMotion } from './components'
 import { cancelRootMotion, rootMotionSystem, startRootMotion } from './rootMotion'
@@ -127,9 +128,14 @@ function resetColossus() {
  * Make one part of the colossus's model invisible (`path` is its node path in the GLB, e.g. COLOSSUS_EYE_NODE): a
  * fully transparent material override, casting no shadow. There is no way to remove a node from a loaded model, so it
  * stays there (and keeps its collider). Hidden parts add up; the game reset shows them all again.
+ *
+ * The mobile (Godot) Explorer builds node paths from its own scene tree, where bones aren't nodes, so a full path
+ * through the rig's bones never matches there and the part stays visible. It does match a node by its bare name, so
+ * mobile gets the last path segment instead. (Reported to the SDK team: gltf-node-modifiers-bone-path-mobile.)
  */
-export function hideColossusPart(path: string) {
+export function hideColossusPart(fullPath: string) {
   if (!colossus) return
+  const path = isMobile() ? fullPath.slice(fullPath.lastIndexOf('/') + 1) : fullPath
   const modifiers = GltfNodeModifiers.getOrNull(colossus)?.modifiers ?? []
   if (modifiers.some((m) => m.path === path)) return
   GltfNodeModifiers.createOrReplace(colossus, {
