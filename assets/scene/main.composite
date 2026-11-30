@@ -2440,13 +2440,20 @@
         "0": {
           "json": {
             "name": "GiantMonsterGame",
-            "description": "Music: \"Daydream of a Deity\" by Fablefly Music (https://fablefly-music.itch.io/daydream-of-a-deity), CC BY 4.0.\nHeart icon: \"Hearts\" by Skoll (https://game-icons.net/1x1/skoll/hearts.html), CC BY 3.0, recoloured.",
+            "description": "",
             "thumbnail": "",
+            "ageRating": "A",
             "categories": [],
-            "author": "SDK",
+            "author": "DanL",
             "email": "",
-            "tags": [],
+            "tags": [
+              ""
+            ],
             "layout": {
+              "base": {
+                "x": 0,
+                "y": 0
+              },
               "parcels": [
                 {
                   "x": 0,
@@ -3168,11 +3175,7 @@
                   "x": 11,
                   "y": 14
                 }
-              ],
-              "base": {
-                "x": 0,
-                "y": 0
-              }
+              ]
             },
             "silenceVoiceChat": false,
             "disablePortableExperiences": false,
@@ -3202,7 +3205,8 @@
               }
             ],
             "skyboxConfig": {
-              "fixedTime": 26460
+              "fixedTime": 26460,
+              "transitionMode": 0
             },
             "creator": "",
             "disableNearbyVoiceChat": false,

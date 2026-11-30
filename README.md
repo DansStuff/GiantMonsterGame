@@ -32,3 +32,13 @@ npx skills add decentraland/sdk-skills
 ```
 
 See [Vibe Coding with AI](https://docs.decentraland.org/creator/scenes-sdk7/getting-started/vibe-coding) for the full guide.
+
+## Credits
+
+- Music: "Daydream of a Deity" by Fablefly Music (https://fablefly-music.itch.io/daydream-of-a-deity),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Heart icon: "Hearts" by Skoll (https://game-icons.net/1x1/skoll/hearts.html),
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), recoloured.
+
+Every third-party asset, including the public-domain sounds, is listed with its source and changes in
+[ATTRIBUTIONS.md](ATTRIBUTIONS.md).

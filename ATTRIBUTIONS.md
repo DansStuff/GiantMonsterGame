@@ -3,8 +3,8 @@
 Third-party assets used in this scene, with the credit each licence asks for.
 Each entry: title, author, source, licence, and what was changed.
 
-Note: `.dclignore` excludes `*.md`, so this file is not deployed. CC BY assets also need a credit players can see
-(scene description or an in-game credits screen).
+Note: `.dclignore` excludes `*.md`, so this file is not deployed. The CC BY assets' credits are also listed in the
+Credits section of README.md (the repository's front page).
 
 ## Music
 

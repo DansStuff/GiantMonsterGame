@@ -3,12 +3,12 @@
   "runtimeVersion": "7",
   "display": {
     "title": "GiantMonsterGame",
-    "description": "Music: \"Daydream of a Deity\" by Fablefly Music (https://fablefly-music.itch.io/daydream-of-a-deity), CC BY 4.0.\nHeart icon: \"Hearts\" by Skoll (https://game-icons.net/1x1/skoll/hearts.html), CC BY 3.0, recoloured.",
+    "description": "",
     "favicon": "favicon_asset"
   },
   "owner": "",
   "contact": {
-    "name": "SDK",
+    "name": "DanL",
     "email": ""
   },
   "main": "bin/index.js",
@@ -221,6 +221,8 @@
   "featureToggles": {},
   "landscapeTerrain": false,
   "skyboxConfig": {
-    "fixedTime": 26460
-  }
+    "fixedTime": 26460,
+    "transitionMode": 0
+  },
+  "rating": "A"
 }
