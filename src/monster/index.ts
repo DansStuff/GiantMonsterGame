@@ -27,12 +27,15 @@ import {
   COLOSSUS_HAND_IMPACT_VOLUME,
   COLOSSUS_CLIPS,
   COLOSSUS_CLIP_WALK,
+  COLOSSUS_CLIP_WALK_STOP,
   COLOSSUS_EYE_NODE,
   COLOSSUS_MODEL,
   COLOSSUS_POSITION,
   COLOSSUS_ROTATION,
   COLOSSUS_WALK_DISTANCE,
-  COLOSSUS_WALK_DURATION
+  COLOSSUS_WALK_DURATION,
+  COLOSSUS_WALK_STOP_DURATION,
+  COLOSSUS_WALK_STOP_EASE_OUT
 } from './constants'
 
 export * from './constants'
@@ -49,10 +52,23 @@ export function setupMonster() {
     // Every clip plays once (non-looping). It rests in the TPose until a stage plays something.
     states: COLOSSUS_CLIPS.map((clip) => ({ clip, playing: clip === COLOSSUS_CLIP_TPOSE, loop: false }))
   })
-  // Walk is in place; root motion carries the colossus forward as it plays.
+  // Walk and WalkStop are in place; root motion carries the colossus forward as they play.
   RootMotion.create(colossus, {
     moves: [
-      { clip: COLOSSUS_CLIP_WALK, distance: COLOSSUS_WALK_DISTANCE, duration: COLOSSUS_WALK_DURATION, smooth: false }
+      {
+        clip: COLOSSUS_CLIP_WALK,
+        distance: COLOSSUS_WALK_DISTANCE,
+        duration: COLOSSUS_WALK_DURATION,
+        smooth: false,
+        easeOut: 0
+      },
+      {
+        clip: COLOSSUS_CLIP_WALK_STOP,
+        distance: COLOSSUS_WALK_DISTANCE,
+        duration: COLOSSUS_WALK_STOP_DURATION,
+        smooth: false,
+        easeOut: COLOSSUS_WALK_STOP_EASE_OUT
+      }
     ],
     current: -1,
     elapsed: 0

@@ -26,6 +26,12 @@ export const COLOSSUS_CLIP_IDLE = 'Idle'
  * planted forward, left foot at the back just as it lifts. So it loops onto itself and RaiseFist follows it directly.
  */
 export const COLOSSUS_CLIP_WALK = 'Walk'
+/**
+ * Walk's last cycle, easing to a stop (151 frames): Walk's frames 1-91 as they are, then its frames 91-121 stretched
+ * over 60 frames, slowing steadily to a standstill on Walk's last frame (RaiseFist's first pose). Baked from Walk in
+ * Blender, so re-bake it if Walk changes. See COLOSSUS_WALK_STOP_EASE_OUT for its root motion.
+ */
+export const COLOSSUS_CLIP_WALK_STOP = 'WalkStop'
 export const COLOSSUS_CLIP_RAISE_FIST = 'RaiseFist'
 export const COLOSSUS_CLIP_FIST_SLAM = 'FistSlam'
 export const COLOSSUS_CLIP_FIST_LIFT = 'FistLift'
@@ -51,6 +57,7 @@ export const COLOSSUS_DEATH_CHEST_IMPACT_TIME = (180 - 1) / 24
 export const COLOSSUS_CLIPS = [
   COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIP_WALK,
+  COLOSSUS_CLIP_WALK_STOP,
   COLOSSUS_CLIP_IDLE,
   COLOSSUS_CLIP_RAISE_FIST,
   COLOSSUS_CLIP_FIST_SLAM,
@@ -67,6 +74,7 @@ export const COLOSSUS_CLIPS = [
 export const COLOSSUS_CLIP_DURATIONS: Record<string, number> = {
   [COLOSSUS_CLIP_TPOSE]: 1 / 24,
   [COLOSSUS_CLIP_WALK]: 121 / 24,
+  [COLOSSUS_CLIP_WALK_STOP]: 151 / 24,
   [COLOSSUS_CLIP_IDLE]: 73 / 24,
   [COLOSSUS_CLIP_RAISE_FIST]: 72 / 24,
   [COLOSSUS_CLIP_FIST_SLAM]: 72 / 24,
@@ -90,7 +98,7 @@ export const COLOSSUS_FOREARM_SLAP_RADIUS = 4.948
  * model's own space in the scene (+Z is its front, +X its right). Measured in Blender, where it is at x -8.6: the
  * glTF loader mirrors X into the scene's left-handed space, so it is +8.6 here. Re-measure if FistSlam's impact pose changes.
  * FIST_RING_CENTER (src/stages/constants.ts) sits on this point for where the colossus stands once it has walked
- * Reveal's two Walks (rotated 180 degrees, so both signs flip):
+ * Reveal's Walk and WalkStop, which cover the same ground (rotated 180 degrees, so both signs flip):
  * (96 - 8.6, 0, 216 - 2 x COLOSSUS_WALK_DISTANCE - 57.22) = (87.4, 0, 121.58).
  * Move it if any of those change.
  */
@@ -177,3 +185,10 @@ export const COLOSSUS_WALK_SPEED = 3.72
 export const COLOSSUS_WALK_DURATION = 120 / 24
 /** Ground covered by one Walk cycle: 18.6 m. */
 export const COLOSSUS_WALK_DISTANCE = COLOSSUS_WALK_SPEED * COLOSSUS_WALK_DURATION
+/** WalkStop's length: frames 1-151 at 24 fps. It covers COLOSSUS_WALK_DISTANCE, like Walk. */
+export const COLOSSUS_WALK_STOP_DURATION = 150 / 24
+/**
+ * WalkStop's last 60 frames, where it slows steadily to a stop: its root motion slows the same way over this long
+ * (starting at COLOSSUS_WALK_SPEED), so the body and the legs come to rest together.
+ */
+export const COLOSSUS_WALK_STOP_EASE_OUT = 60 / 24

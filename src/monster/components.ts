@@ -4,6 +4,8 @@ import { engine, Schemas } from '@dcl/sdk/ecs'
  * Root motion for in-place clips: each entry in `moves` carries the entity `distance` metres straight ahead (its own
  * +Z) over `duration` seconds whenever its `clip` is started (see startRootMotion), so its planted foot stays put.
  * `smooth` eases the move in and out (smoothstep) instead of a constant speed.
+ * `easeOut` (seconds, 0: none) instead keeps a constant speed, then slows steadily to a stop over its last `easeOut`
+ * seconds; the speed is set so the move still covers `distance` in `duration`.
  * `current` is the index of the move under way (-1: none) and `elapsed` its seconds so far.
  */
 export const RootMotion = engine.defineComponent('monster:RootMotion', {
@@ -12,7 +14,8 @@ export const RootMotion = engine.defineComponent('monster:RootMotion', {
       clip: Schemas.String,
       distance: Schemas.Number,
       duration: Schemas.Number,
-      smooth: Schemas.Boolean
+      smooth: Schemas.Boolean,
+      easeOut: Schemas.Number
     })
   ),
   current: Schemas.Number,
