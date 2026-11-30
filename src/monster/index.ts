@@ -22,6 +22,8 @@ import { createOneShot } from '../audio/oneShot'
 import {
   COLOSSUS_CLIP_TPOSE,
   COLOSSUS_CLIP_DURATIONS,
+  COLOSSUS_DEATH_MOAN_SOUND,
+  COLOSSUS_DEATH_MOAN_VOLUME,
   COLOSSUS_HAND_IMPACT_PITCH_SPREAD,
   COLOSSUS_HAND_IMPACT_SOUND,
   COLOSSUS_HAND_IMPACT_VOLUME,
@@ -43,6 +45,7 @@ export { damagePowerCore, getPowerCoreHealth, getPowerCoreWorldPosition } from '
 
 let colossus: Entity | undefined
 let playHandImpactSound = () => {}
+let playDeathMoanSound = () => {}
 
 export function setupMonster() {
   colossus = engine.addEntity()
@@ -81,6 +84,7 @@ export function setupMonster() {
     voices: 2,
     pitchSpread: COLOSSUS_HAND_IMPACT_PITCH_SPREAD
   })
+  playDeathMoanSound = createOneShot(COLOSSUS_DEATH_MOAN_SOUND, { volume: COLOSSUS_DEATH_MOAN_VOLUME })
   onGameReset(resetColossus)
 }
 
@@ -228,10 +232,15 @@ export function colossusPointToWorld(local: Vector3): Vector3 | undefined {
 
 /**
  * The deep stone thud of the colossus hitting stone (global): its hand landing (FistSlam, ForearmSlap) or its knees and
- * chest hitting the ground (Death). Call at the impact moment.
+ * chest and head hitting the ground (Death). Call at the impact moment.
  */
 export function playColossusHandImpact() {
   playHandImpactSound()
+}
+
+/** The colossus's long, deep dying moan (global). Call as Death starts. */
+export function playColossusDeathMoan() {
+  playDeathMoanSound()
 }
 
 /** The colossus's entity, to parent things that move with it (undefined before setupMonster). */

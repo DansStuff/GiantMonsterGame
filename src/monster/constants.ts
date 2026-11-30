@@ -177,6 +177,15 @@ export const POWER_CORE_DESTROYED_VOLUME = 1
  * is about 80 ms in. Already at full volume: to make it louder still, the file has to be re-mastered.
  */
 export const COLOSSUS_HAND_IMPACT_SOUND = 'assets/audio/sfx/stone_thud.ogg'
+
+/**
+ * The colossus's dying moan, played globally as Death starts (10 s, so its reverb tail runs past Death's 9 s and the
+ * thuds land on top of it). A human groan, "Male long groan hIgher reverb" by Ivan_Bjorkman (Freesound 457450), slowed
+ * from 0.52x to 0.40x so its pitch sinks as it plays (about 64 Hz down to 49 Hz), low-passed and run through a long,
+ * dark hall reverb (CC0; see ATTRIBUTIONS.md). About -16 LUFS, under the thuds.
+ */
+export const COLOSSUS_DEATH_MOAN_SOUND = 'assets/audio/sfx/colossus_death_moan.ogg'
+export const COLOSSUS_DEATH_MOAN_VOLUME = 1
 export const COLOSSUS_HAND_IMPACT_VOLUME = 1
 export const COLOSSUS_HAND_IMPACT_PITCH_SPREAD = 0.05
 

@@ -15,6 +15,11 @@ Note: `.dclignore` excludes `*.md`, so this file is not deployed. CC BY assets a
 
 ## Sound effects
 
+- `assets/audio/sfx/colossus_death_moan.ogg` — "Male long groan hIgher reverb.mp3" by Ivan_Bjorkman,
+  https://freesound.org/people/Ivan_Bjorkman/sounds/457450/, public domain
+  ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required. Modified: slowed with the speed
+  easing from 52% to 40% (so its pitch sinks as it plays), low-passed, run through a synthetic hall reverb, faded out
+  at 10 s, compressed and limited (about -16 LUFS), and converted from the Freesound HQ MP3 preview to Ogg Vorbis.
 - `assets/audio/sfx/power_core_break.ogg` — built from three sounds, all public domain
   ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)); no credit required:
   "Badass Sword Clang!.wav" by ethanchase7744, https://freesound.org/people/ethanchase7744/sounds/439508/, leading
