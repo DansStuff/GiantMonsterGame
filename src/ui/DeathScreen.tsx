@@ -10,10 +10,12 @@ export interface State {
   /** Opacity of the message, 0 to 1. */
   text: number
   message: string
+  /** A smaller line under the message, fading in with it ('' = none). */
+  subtitle: string
   color: { r: number; g: number; b: number }
 }
 
-export const state: State = { overlay: 0, text: 0, message: '', color: { r: 1, g: 1, b: 1 } }
+export const state: State = { overlay: 0, text: 0, message: '', subtitle: '', color: { r: 1, g: 1, b: 1 } }
 
 export function DeathScreen() {
   // No listeners, so it never takes the pointer; hidden entirely while the overlay is fully transparent.
@@ -23,6 +25,7 @@ export function DeathScreen() {
         width: '100%',
         height: '100%',
         positionType: 'absolute',
+        flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
         display: state.overlay > 0 ? 'flex' : 'none'
@@ -37,6 +40,16 @@ export function DeathScreen() {
         textWrap="nowrap"
         color={{ ...state.color, a: state.text }}
       />
+      {state.subtitle !== '' && (
+        <Label
+          uiTransform={{ width: '90%', height: 100, margin: { top: 12 } }}
+          value={state.subtitle}
+          fontSize={36}
+          textAlign="top-center"
+          textWrap="wrap"
+          color={{ ...state.color, a: state.text }}
+        />
+      )}
     </UiEntity>
   )
 }

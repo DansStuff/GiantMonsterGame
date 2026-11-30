@@ -50,6 +50,8 @@ export const DEATH_TEXT_COLOR = { r: 0.75, g: 0.08, b: 0.08 }
  * Then, like death, the game reset behind the black screen (back to the start) and the fade back in.
  */
 export const GAME_END_TEXT = 'Thank You For Playing!'
+/** A smaller line under GAME_END_TEXT. */
+export const GAME_END_SUBTITLE = 'Made for the Game Over 2026: The Final Boss Fight Game Jam!'
 export const GAME_END_TEXT_COLOR = { r: 1, g: 1, b: 1 }
 /** How long the message stays up (from fully shown) before the reset. */
 export const GAME_END_HOLD_SECONDS = 5

@@ -2440,20 +2440,16 @@
         "0": {
           "json": {
             "name": "Return To Dust",
-            "description": "",
+            "description": "Made for Game Over 2026: The Final Boss Fight",
             "thumbnail": "assets/images/return-to-dust-thumbnail.jpg",
             "ageRating": "A",
-            "categories": [],
+            "categories": [
+              "game"
+            ],
             "author": "DanL",
             "email": "",
-            "tags": [
-              ""
-            ],
+            "tags": [],
             "layout": {
-              "base": {
-                "x": 0,
-                "y": 0
-              },
               "parcels": [
                 {
                   "x": 0,
@@ -3175,7 +3171,11 @@
                   "x": 11,
                   "y": 14
                 }
-              ]
+              ],
+              "base": {
+                "x": 0,
+                "y": 0
+              }
             },
             "silenceVoiceChat": false,
             "disablePortableExperiences": false,
@@ -3208,7 +3208,7 @@
               "fixedTime": 26460,
               "transitionMode": 0
             },
-            "creator": "",
+            "creator": "0x7fD5D7DE9C3Cb5040977f76cE9c47FF956420035",
             "disableNearbyVoiceChat": false,
             "hideLandscapeTerrain": true,
             "multiplayerServer": false,

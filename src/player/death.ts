@@ -13,6 +13,7 @@ import {
   DEATH_TEXT_COLOR,
   DEATH_TEXT_FADE_SECONDS,
   GAME_END_HOLD_SECONDS,
+  GAME_END_SUBTITLE,
   GAME_END_TEXT,
   GAME_END_TEXT_COLOR
 } from './constants'
@@ -54,6 +55,7 @@ export function startDeath() {
   phase = 'dying'
   elapsed = 0
   screen.message = DEATH_TEXT
+  screen.subtitle = ''
   screen.color = DEATH_TEXT_COLOR
   applyPlayerInput(true)
   void triggerEmote({ predefinedEmote: DEATH_EMOTE })
@@ -69,6 +71,7 @@ export function endGame() {
   phase = 'ended'
   elapsed = 0
   screen.message = GAME_END_TEXT
+  screen.subtitle = GAME_END_SUBTITLE
   screen.color = GAME_END_TEXT_COLOR
   applyPlayerInput(true)
 }

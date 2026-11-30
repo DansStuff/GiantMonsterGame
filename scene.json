@@ -3,7 +3,7 @@
   "runtimeVersion": "7",
   "display": {
     "title": "Return To Dust",
-    "description": "",
+    "description": "Made for Game Over 2026: The Final Boss Fight",
     "navmapThumbnail": "assets/images/return-to-dust-thumbnail.jpg",
     "favicon": "favicon_asset"
   },
@@ -13,8 +13,11 @@
     "email": ""
   },
   "main": "bin/index.js",
-  "tags": [],
+  "tags": [
+    "game"
+  ],
   "scene": {
+    "base": "0,0",
     "parcels": [
       "0,0",
       "0,1",
@@ -196,8 +199,7 @@
       "9,14",
       "10,14",
       "11,14"
-    ],
-    "base": "0,0"
+    ]
   },
   "spawnPoints": [
     {
@@ -225,5 +227,9 @@
     "fixedTime": 26460,
     "transitionMode": 0
   },
-  "rating": "A"
+  "rating": "A",
+  "creator": "0x7fD5D7DE9C3Cb5040977f76cE9c47FF956420035",
+  "worldConfiguration": {
+    "name": "danl.dcl.eth"
+  }
 }
