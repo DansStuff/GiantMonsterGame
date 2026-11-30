@@ -1,6 +1,8 @@
 # Return To Dust
 
-The empty scene template used by the Creator Hub when you create a new scene. It contains the minimal files for a Decentraland SDK7 scene project.
+A single-player boss fight for Decentraland. You are the last human, alone in a sand-swept, post-apocalyptic desert,
+and a stone colossus stands between you and the one thing left worth claiming: its eye. Take up the sword, brave its
+slamming fist, climb onto it as it rises, and strike the power core in its chest until the giant falls.
 
 ## Try it out
 
