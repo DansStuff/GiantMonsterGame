@@ -12,6 +12,7 @@ import {
   DEATH_TEXT,
   DEATH_TEXT_COLOR,
   DEATH_TEXT_FADE_SECONDS,
+  GAME_END_HOLD_SECONDS,
   GAME_END_TEXT,
   GAME_END_TEXT_COLOR
 } from './constants'
@@ -19,7 +20,8 @@ import {
 /**
  * The player's death: input frozen and the knock-out emote played, a fade to black with "You Died", then the game
  * reset behind the black screen and a fade back in. Started by damagePlayer on the last heart, or killPlayer (debug).
- * The end of the game (endGame) uses the same fade with its own message, and stays black: no reset follows.
+ * The end of the game (endGame) uses the same fade with its own message, holds it GAME_END_HOLD_SECONDS, then resets
+ * and fades back in the same way.
  */
 type Phase = 'alive' | 'dying' | 'resetting' | 'recovering' | 'ended'
 let phase: Phase = 'alive'
@@ -55,9 +57,12 @@ export function startDeath() {
   void triggerEmote({ predefinedEmote: DEATH_EMOTE })
 }
 
-/** End the game: freeze the player and fade to black with GAME_END_TEXT, for good (once; repeat calls are ignored). */
+/**
+ * End the game: freeze the player and fade to black with GAME_END_TEXT, then reset back to the start (once; repeat
+ * calls are ignored).
+ */
 export function endGame() {
-  if (phase === 'ended' || isPlayerDying()) return
+  if (phase !== 'alive') return
   console.log('[player] game over')
   phase = 'ended'
   elapsed = 0
@@ -69,7 +74,7 @@ export function endGame() {
 export function setupDeath() {
   engine.addSystem(deathSystem, undefined, 'player-death')
   onGameReset(() => {
-    // The reset this death asked for (or any other reset while dying, or after the end, e.g. from the debug HUD):
+    // The reset this death or the game's end asked for (or any other reset during either, e.g. from the debug HUD):
     // fade back in with the player free again.
     if (!isPlayerDying() && phase !== 'ended') return
     phase = 'recovering'
@@ -91,9 +96,14 @@ function deathSystem(dt: number) {
       requestGameReset()
     }
   } else if (phase === 'ended') {
-    // Death's fade without the delay it leaves for the emote; it holds on black from then on.
+    // Death's fade without the delay it leaves for the emote; the message stays up GAME_END_HOLD_SECONDS once shown.
+    const shown = DEATH_FADE_SECONDS + DEATH_TEXT_FADE_SECONDS
     screen.overlay = Math.pow(clamp01(elapsed / DEATH_FADE_SECONDS), DEATH_FADE_EASE_POWER)
     screen.text = clamp01((elapsed - DEATH_FADE_SECONDS) / DEATH_TEXT_FADE_SECONDS)
+    if (elapsed >= shown + GAME_END_HOLD_SECONDS) {
+      phase = 'resetting'
+      requestGameReset()
+    }
   } else if (phase === 'recovering') {
     screen.overlay = 1 - clamp01(elapsed / DEATH_RECOVER_SECONDS)
     if (elapsed >= DEATH_RECOVER_SECONDS) {
